@@ -1,0 +1,520 @@
+{
+  "schema_version": "aidc.deck_spec.v1",
+  "scenario": {
+    "id": "scenario-2-7",
+    "title": "场景 2.7：全球安全运营与设备接入风险治理",
+    "summary": "从认证失败、异常连接到越权访问和可疑控制，构建全球 IoT 接入安全感知、研判、处置全闭环，让安全事件从“事后追溯”变为“实时感知+自动响应”。",
+    "audience": "客户管理层、业务负责人、IT/数据/AI 团队",
+    "presentation_goal": "将图片中的卡片组合转化为可讲解、可落地的端到端方案和架构。",
+    "duration_minutes": 20
+  },
+  "deck": {
+    "format": "ppt169",
+    "language": "zh-CN",
+    "slide_count": 8,
+    "style": "clean enterprise consulting / presales",
+    "theme": {
+      "primary": "14213D",
+      "secondary": "0F766E",
+      "accent": "F59E0B",
+      "light": "E0F2F1",
+      "bg": "F8FAFC"
+    },
+    "fonts": {
+      "zh": "Microsoft YaHei",
+      "en": "Arial"
+    }
+  },
+  "assets": {
+    "architecture_image_path": "/Users/zhangpeng/Projects/NEW_AIDC/projects/e2e_01_03_2_20260607_235716/scenario-2-7/artifacts/architecture.png",
+    "architecture_image": {
+      "exists": true,
+      "width": 1792,
+      "height": 1008,
+      "aspect_ratio": 1.7778
+    },
+    "logo_path": null,
+    "brand_assets": []
+  },
+  "slides": [
+    {
+      "slide_no": 1,
+      "type": "cover",
+      "title": "场景 2.7：全球安全运营与设备接入风险治理",
+      "key_message": "通过 EMQX/FlowMQ 接入全球设备安全事件，以 DataLayers、Microsoft Fabric、Sentinel 和 Azure AI Foundry 完成风险分析与智能研判，并将告警、工单和处置结果回写至消息流形成闭环。",
+      "content_points": [
+        "场景 2.7：全球安全运营与设备接入风险治理",
+        "从认证失败、异常连接到越权访问和可疑控制，构建全球 IoT 接入安全感知、研判、处置全闭环，让安全事件从“事后追溯”变为“实时感知+自动响应”。",
+        "将图片中的卡片组合转化为可讲解、可落地的端到端方案和架构。"
+      ],
+      "visual": {
+        "type": "title_system",
+        "data_ref": "scenario"
+      },
+      "speaker_notes": "开场先对齐场景和目标：围绕全球 IoT 设备接入、认证失败、异常连接、越权访问与可疑控制，构建从实时感知、风险研判、生成式交互到自动化处置回写的安全运营闭环。"
+    },
+    {
+      "slide_no": 2,
+      "type": "demand_summary",
+      "title": "输入卡片与需求摘要",
+      "key_message": "14 张卡片共同构成从业务牵引到执行闭环的 AI workflow。",
+      "content_points": [
+        "业务牵引: 预测风险或欺诈, 安全运营",
+        "输入感知: loT接入安全审计与风险治理, 设备安全接入, 规则引擎可与实时数据预处理",
+        "理解分析: 实时异常检测与预测性维护, 时序数据沉淀与运营分析, 识别数据模式",
+        "生成交互: AI诊断与运维助手, 生成上下文文本, 自然语言设备运营分析",
+        "执行闭环: 全球统一运维与自动化处置, 告警、工单与业务系统闭环, 对话式智能终端闭环"
+      ],
+      "visual": {
+        "type": "zone_cards",
+        "data_ref": "recognized_cards_by_zone",
+        "items": [
+          {
+            "zone": "1业务场景区",
+            "label": "业务牵引",
+            "count": 2,
+            "card_titles": [
+              "预测风险或欺诈",
+              "安全运营"
+            ]
+          },
+          {
+            "zone": "2输入感知区",
+            "label": "输入感知",
+            "count": 3,
+            "card_titles": [
+              "loT接入安全审计与风险治理",
+              "设备安全接入",
+              "规则引擎可与实时数据预处理"
+            ]
+          },
+          {
+            "zone": "3理解分析区",
+            "label": "理解分析",
+            "count": 3,
+            "card_titles": [
+              "实时异常检测与预测性维护",
+              "时序数据沉淀与运营分析",
+              "识别数据模式"
+            ]
+          },
+          {
+            "zone": "4生成交互区",
+            "label": "生成交互",
+            "count": 3,
+            "card_titles": [
+              "AI诊断与运维助手",
+              "生成上下文文本",
+              "自然语言设备运营分析"
+            ]
+          },
+          {
+            "zone": "5执行闭环区",
+            "label": "执行闭环",
+            "count": 3,
+            "card_titles": [
+              "全球统一运维与自动化处置",
+              "告警、工单与业务系统闭环",
+              "对话式智能终端闭环"
+            ]
+          }
+        ]
+      },
+      "speaker_notes": "这一页不逐张解释卡片，而是说明卡片组合出来的业务路径。"
+    },
+    {
+      "slide_no": 3,
+      "type": "pain_goals",
+      "title": "当前痛点与转型目标",
+      "key_message": "全球设备接入规模扩大后，安全团队需要在认证失败、异常连接、越权访问和可疑控制发生时快速定位风险、解释原因、协同处置并验证结果。",
+      "content_points": [
+        "设备接入来源多、协议与 Topic 治理复杂",
+        "认证失败、异常连接和越权访问难以及时聚合研判",
+        "安全告警、工单和处置结果容易停留在割裂系统中",
+        "AI 诊断与运营分析需要可信的数据底座和闭环反馈",
+        "实时发现设备接入风险"
+      ],
+      "visual": {
+        "type": "pain_goal_split",
+        "data_ref": "context",
+        "pain_points": [
+          "设备接入来源多、协议与 Topic 治理复杂",
+          "认证失败、异常连接和越权访问难以及时聚合研判",
+          "安全告警、工单和处置结果容易停留在割裂系统中",
+          "AI 诊断与运营分析需要可信的数据底座和闭环反馈"
+        ],
+        "desired_outcomes": [
+          "实时发现设备接入风险",
+          "统一安全运营研判",
+          "自动触发告警、工单和处置流程",
+          "将安全告警/处置结果回写至消息流"
+        ]
+      },
+      "speaker_notes": "用业务现状解释为什么需要这套 workflow，而不是直接进入产品堆叠。"
+    },
+    {
+      "slide_no": 4,
+      "type": "solution_overview",
+      "title": "方案总览",
+      "key_message": "通过 EMQX/FlowMQ 接入全球设备安全事件，以 DataLayers、Microsoft Fabric、Sentinel 和 Azure AI Foundry 完成风险分析与智能研判，并将告警、工单和处置结果回写至消息流形成闭环。",
+      "content_points": [
+        "设备安全接入审计",
+        "规则引擎实时预处理",
+        "时序数据沉淀与运营分析",
+        "实时异常检测与预测性维护",
+        "AI 诊断与运维助手"
+      ],
+      "visual": {
+        "type": "process_flow",
+        "data_ref": "solution.end_to_end_process",
+        "items": [
+          {
+            "zone": "1业务场景区",
+            "label": "业务牵引",
+            "purpose": "明确安全运营与风险治理业务目标，把设备接入风险、欺诈风险和安全运营纳入统一闭环。",
+            "card_titles": [
+              "预测风险或欺诈",
+              "安全运营"
+            ],
+            "outputs": [
+              "治理目标",
+              "运营场景边界",
+              "风险优先级"
+            ]
+          },
+          {
+            "zone": "2输入感知区",
+            "label": "输入感知",
+            "purpose": "采集设备连接、认证、Topic、Schema、规则引擎与实时消息流数据，形成可治理的安全输入。",
+            "card_titles": [
+              "loT接入安全审计与风险治理",
+              "设备安全接入",
+              "规则引擎可与实时数据预处理"
+            ],
+            "outputs": [
+              "认证与连接事件",
+              "设备数据规范",
+              "实时预处理结果"
+            ]
+          },
+          {
+            "zone": "3理解分析区",
+            "label": "理解分析",
+            "purpose": "沉淀时序与日志数据，识别异常模式并预测潜在安全事件与设备故障。",
+            "card_titles": [
+              "实时异常检测与预测性维护",
+              "时序数据沉淀与运营分析",
+              "识别数据模式"
+            ],
+            "outputs": [
+              "异常模式",
+              "风险评分",
+              "预测性维护洞察"
+            ]
+          },
+          {
+            "zone": "4生成交互区",
+            "label": "生成交互",
+            "purpose": "通过诊断助手、上下文生成和自然语言分析支持安全研判、解释和运营协同。",
+            "card_titles": [
+              "AI诊断与运维助手",
+              "生成上下文文本",
+              "自然语言设备运营分析"
+            ],
+            "outputs": [
+              "诊断建议",
+              "上下文说明",
+              "自然语言运营分析"
+            ]
+          },
+          {
+            "zone": "5执行闭环区",
+            "label": "执行闭环",
+            "purpose": "把告警、工单、自动化处置和对话式终端操作回写到消息流与业务系统。",
+            "card_titles": [
+              "全球统一运维与自动化处置",
+              "告警、工单与业务系统闭环",
+              "对话式智能终端闭环"
+            ],
+            "outputs": [
+              "安全告警与处置结果",
+              "工单状态",
+              "回写至消息流的闭环事件"
+            ]
+          }
+        ]
+      },
+      "speaker_notes": "按五个使用区讲清从输入到闭环的端到端流向。"
+    },
+    {
+      "slide_no": 5,
+      "type": "product_mapping",
+      "title": "产品与能力映射",
+      "key_message": "每个产品承担明确层次职责，让方案围绕业务闭环展开，而不是泛化堆叠。",
+      "content_points": [
+        "实时消息: EMQX, FlowMQ",
+        "数据底座: Microsoft Fabric, DataLayers, Power BI, Copilot for Power BI",
+        "AI 与分析: Azure AI Foundry, Azure Machine Learning, Azure AI Search, Azure AI Language",
+        "Copilot 交互: Microsoft 365 Copilot, Microsoft Security Copilot, Microsoft Copilot Studio, Microsoft Teams",
+        "业务应用: Dynamics 365 Fraud Protection, Dynamics 365"
+      ],
+      "visual": {
+        "type": "product_layer_matrix",
+        "data_ref": "products",
+        "items": [
+          {
+            "layer": "streaming",
+            "label": "实时消息",
+            "products": [
+              "EMQX",
+              "FlowMQ"
+            ],
+            "role": "EMQX支撑loT接入安全审计与风险治理、设备安全接入、规则引擎可与实时数据预处理等能力。；FlowMQ支撑规则引擎可与实时数据预处理、实时异常检测与预测性维护、全球统一运维与自动化处置等能力。"
+          },
+          {
+            "layer": "data_platform",
+            "label": "数据底座",
+            "products": [
+              "Microsoft Fabric",
+              "DataLayers",
+              "Power BI",
+              "Copilot for Power BI"
+            ],
+            "role": "Microsoft Fabric支撑预测风险或欺诈、规则引擎可与实时数据预处理、时序数据沉淀与运营分析等能力。；DataLayers支撑loT接入安全审计与风险治理、设备安全接入、规则引擎可与实时数据预处理等能力。"
+          },
+          {
+            "layer": "ai_analytics",
+            "label": "AI 与分析",
+            "products": [
+              "Azure AI Foundry",
+              "Azure Machine Learning",
+              "Azure AI Search",
+              "Azure AI Language",
+              "Azure AI Speech"
+            ],
+            "role": "Azure AI Foundry支撑预测风险或欺诈、安全运营、实时异常检测与预测性维护等能力。；Azure Machine Learning支撑预测风险或欺诈、实时异常检测与预测性维护、识别数据模式等能力。"
+          },
+          {
+            "layer": "copilot_interaction",
+            "label": "Copilot 交互",
+            "products": [
+              "Microsoft 365 Copilot",
+              "Microsoft Security Copilot",
+              "Microsoft Copilot Studio",
+              "Microsoft Teams"
+            ],
+            "role": "Microsoft 365 Copilot支撑安全运营、生成上下文文本等能力。；Microsoft Security Copilot支撑安全运营、loT接入安全审计与风险治理等能力。"
+          },
+          {
+            "layer": "business_application",
+            "label": "业务应用",
+            "products": [
+              "Dynamics 365 Fraud Protection",
+              "Dynamics 365"
+            ],
+            "role": "Dynamics 365 Fraud Protection支撑预测风险或欺诈等能力。；Dynamics 365支撑告警、工单与业务系统闭环等能力。"
+          },
+          {
+            "layer": "security_operations",
+            "label": "安全运营",
+            "products": [
+              "Azure Sentinel",
+              "Microsoft Sentinel"
+            ],
+            "role": "Azure Sentinel支撑预测风险或欺诈等能力。；Microsoft Sentinel支撑loT接入安全审计与风险治理、设备安全接入、全球统一运维与自动化处置等能力。"
+          },
+          {
+            "layer": "other",
+            "label": "其他能力",
+            "products": [
+              "Agent Service",
+              "Microsoft 365 Agents SDK"
+            ],
+            "role": "Agent Service支撑安全运营等能力。；Microsoft 365 Agents SDK支撑生成上下文文本等能力。"
+          }
+        ]
+      },
+      "speaker_notes": "把产品映射到职责层，强调保留卡片产品和实际落地角色。"
+    },
+    {
+      "slide_no": 6,
+      "type": "architecture",
+      "title": "技术架构图",
+      "key_message": "架构以设备安全接入和实时消息流为入口，经过规则预处理、数据沉淀、异常检测、AI 研判和 Copilot 交互，最终触发 Sentinel、Teams、Dynamics 365 与消息流回写。",
+      "content_points": [
+        "方案标题：场景 2.7：全球安全运营与设备接入风险治理",
+        "业务场景：全球安全运营与设备接入风险治理",
+        "图类型：end_to_end_product_architecture",
+        "图像输出：`/Users/zhangpeng/Projects/NEW_AIDC/projects/e2e_01_03_2_20260607_235716/scenario-2-7/artifacts/architecture.png`"
+      ],
+      "visual": {
+        "type": "architecture_image",
+        "image_path": "/Users/zhangpeng/Projects/NEW_AIDC/projects/e2e_01_03_2_20260607_235716/scenario-2-7/artifacts/architecture.png",
+        "data_ref": "architecture.png"
+      },
+      "speaker_notes": "架构图页只讲关键连接、边界和反馈回路，避免逐节点朗读。"
+    },
+    {
+      "slide_no": 7,
+      "type": "roadmap",
+      "title": "实施路径",
+      "key_message": "从 MVP 验证到规模化推广，分阶段降低集成和运营风险。",
+      "content_points": [
+        "阶段一：接入与基线治理: 建立设备身份、连接、Topic、Schema 与审计数据基线。",
+        "阶段二：数据底座与风险分析: 沉淀时序数据并建立异常检测、模式识别和预测分析能力。",
+        "阶段三：智能研判与协同交互: 让安全分析师通过 Copilot 生成诊断解释、上下文摘要和自然语言分析。",
+        "阶段四：自动化处置与回写闭环: 联通告警、工单、业务系统和消息流，形成可审计自动响应。"
+      ],
+      "visual": {
+        "type": "roadmap",
+        "data_ref": "solution.implementation_plan",
+        "items": [
+          {
+            "phase_no": 1,
+            "name": "阶段一：接入与基线治理",
+            "objective": "建立设备身份、连接、Topic、Schema 与审计数据基线。",
+            "deliverables": [
+              "设备接入治理清单",
+              "安全事件数据模型",
+              "实时消息预处理规则"
+            ]
+          },
+          {
+            "phase_no": 2,
+            "name": "阶段二：数据底座与风险分析",
+            "objective": "沉淀时序数据并建立异常检测、模式识别和预测分析能力。",
+            "deliverables": [
+              "风险特征库",
+              "异常检测模型",
+              "运营分析视图"
+            ]
+          },
+          {
+            "phase_no": 3,
+            "name": "阶段三：智能研判与协同交互",
+            "objective": "让安全分析师通过 Copilot 生成诊断解释、上下文摘要和自然语言分析。",
+            "deliverables": [
+              "AI 诊断助手",
+              "上下文生成模板",
+              "自然语言分析入口"
+            ]
+          },
+          {
+            "phase_no": 4,
+            "name": "阶段四：自动化处置与回写闭环",
+            "objective": "联通告警、工单、业务系统和消息流，形成可审计自动响应。",
+            "deliverables": [
+              "闭环处置流程",
+              "工单与通知集成",
+              "回写事件与审计报表"
+            ]
+          }
+        ]
+      },
+      "speaker_notes": "强调每个阶段的可验证交付物和依赖关系。"
+    },
+    {
+      "slide_no": 8,
+      "type": "summary_next_steps",
+      "title": "价值总结与下一步",
+      "key_message": "把 AI workflow 从一次共创结果推进到可验证、可部署、可运营的闭环方案。",
+      "content_points": [
+        "高危接入事件平均发现时间",
+        "告警到工单创建耗时",
+        "自动化处置成功率",
+        "误报率与漏报率",
+        "处置结果回写完整率"
+      ],
+      "visual": {
+        "type": "value_next_steps",
+        "data_ref": "success_metrics_and_open_questions",
+        "metrics": [
+          "高危接入事件平均发现时间",
+          "告警到工单创建耗时",
+          "自动化处置成功率",
+          "误报率与漏报率",
+          "处置结果回写完整率"
+        ],
+        "next_steps": [
+          "建立设备身份、连接、Topic、Schema 与审计数据基线。",
+          "沉淀时序数据并建立异常检测、模式识别和预测分析能力。",
+          "让安全分析师通过 Copilot 生成诊断解释、上下文摘要和自然语言分析。"
+        ]
+      },
+      "speaker_notes": "用指标和下一步收束，明确后续需要确认的业务与技术边界。"
+    }
+  ],
+  "coverage": {
+    "card_titles": [
+      "预测风险或欺诈",
+      "安全运营",
+      "loT接入安全审计与风险治理",
+      "设备安全接入",
+      "规则引擎可与实时数据预处理",
+      "实时异常检测与预测性维护",
+      "时序数据沉淀与运营分析",
+      "识别数据模式",
+      "AI诊断与运维助手",
+      "生成上下文文本",
+      "自然语言设备运营分析",
+      "全球统一运维与自动化处置",
+      "告警、工单与业务系统闭环",
+      "对话式智能终端闭环"
+    ],
+    "product_names": [
+      "Microsoft Fabric",
+      "Azure AI Foundry",
+      "Azure Sentinel",
+      "Azure Machine Learning",
+      "Dynamics 365 Fraud Protection",
+      "Microsoft 365 Copilot",
+      "Microsoft Security Copilot",
+      "Agent Service",
+      "EMQX",
+      "DataLayers",
+      "Microsoft Sentinel",
+      "FlowMQ",
+      "Power BI",
+      "Copilot for Power BI",
+      "Azure AI Search",
+      "Microsoft Copilot Studio",
+      "Azure AI Language",
+      "Microsoft 365 Agents SDK",
+      "Dynamics 365",
+      "Microsoft Teams",
+      "Azure AI Speech",
+      "Microsoft Security Copilt"
+    ],
+    "business_value": [
+      "高危接入事件平均发现时间",
+      "告警到工单创建耗时",
+      "自动化处置成功率",
+      "误报率与漏报率",
+      "处置结果回写完整率"
+    ],
+    "risks": [
+      "{\"risk\": \"全球设备身份和权限不一致导致越权访问识别困难。\", \"mitigation\": \"建立统一设备身份、Topic 权限和连接审计策略，并在 Sentinel 中持续监控异常。\"}",
+      "{\"risk\": \"实时消息流高峰期丢失或延迟影响安全响应。\", \"mitigation\": \"为 EMQX/FlowMQ 配置容量基线、重试策略和关键事件落盘校验。\"}",
+      "{\"risk\": \"AI 异常检测误报影响安全团队信任。\", \"mitigation\": \"采用历史事件回放、人工反馈和分级阈值持续校准模型。\"}",
+      "{\"risk\": \"自动化处置误触发可能影响设备可用性。\", \"mitigation\": \"对高风险动作设置审批点、回滚策略和完整审计。\"}",
+      "{\"risk\": \"跨系统工单与消息回写字段不一致。\", \"mitigation\": \"在阶段一固定事件模型、工单状态枚举和回写 Schema。\"}"
+    ],
+    "next_steps": [
+      "建立设备身份、连接、Topic、Schema 与审计数据基线。",
+      "沉淀时序数据并建立异常检测、模式识别和预测分析能力。",
+      "让安全分析师通过 Copilot 生成诊断解释、上下文摘要和自然语言分析。"
+    ]
+  },
+  "source_files": {
+    "cards": "/Users/zhangpeng/Projects/NEW_AIDC/projects/e2e_01_03_2_20260607_235716/scenario-2-7/artifacts/cards.json",
+    "solution": "/Users/zhangpeng/Projects/NEW_AIDC/projects/e2e_01_03_2_20260607_235716/scenario-2-7/artifacts/solution.json",
+    "workflow_context": "/Users/zhangpeng/Projects/NEW_AIDC/projects/e2e_01_03_2_20260607_235716/scenario-2-7/artifacts/workflow_context.md",
+    "architecture_spec": "/Users/zhangpeng/Projects/NEW_AIDC/projects/e2e_01_03_2_20260607_235716/scenario-2-7/artifacts/architecture_spec.md",
+    "architecture_image": "/Users/zhangpeng/Projects/NEW_AIDC/projects/e2e_01_03_2_20260607_235716/scenario-2-7/artifacts/architecture.png"
+  },
+  "generation_notes": [
+    "deck_spec is the canonical slide-ready contract for Stage 03.2.",
+    "Renderer should letterbox non-16:9 architecture images rather than stretching them.",
+    "Coverage lists preserve all recognized cards and products; slides use representative summaries to avoid text overflow."
+  ]
+}

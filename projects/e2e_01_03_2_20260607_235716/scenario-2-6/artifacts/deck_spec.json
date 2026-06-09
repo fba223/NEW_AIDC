@@ -1,0 +1,526 @@
+{
+  "schema_version": "aidc.deck_spec.v1",
+  "scenario": {
+    "id": "scenario-2-6",
+    "title": "场景 2.6：跨语言全球客服与区域协同",
+    "summary": "以多语言实时翻译和语音转写为交互层，以全球设备时序数据为上下文底座，让总部专家、区域团队和渠道共享统一服务视图，实现跨语言、跨时区的协同诊断与闭环处置。",
+    "audience": "客户管理层、业务负责人、IT/数据/AI 团队",
+    "presentation_goal": "形成从设备接入、数据分析、多语言诊断、工单协同到知识回写的端到端解决方案，用于咨询/售前方案共创。",
+    "duration_minutes": 20
+  },
+  "deck": {
+    "format": "ppt169",
+    "language": "zh-CN",
+    "slide_count": 8,
+    "style": "clean enterprise consulting / presales",
+    "theme": {
+      "primary": "14213D",
+      "secondary": "0F766E",
+      "accent": "F59E0B",
+      "light": "E0F2F1",
+      "bg": "F8FAFC"
+    },
+    "fonts": {
+      "zh": "Microsoft YaHei",
+      "en": "Arial"
+    }
+  },
+  "assets": {
+    "architecture_image_path": "/Users/zhangpeng/Projects/NEW_AIDC/projects/e2e_01_03_2_20260607_235716/scenario-2-6/artifacts/architecture.png",
+    "architecture_image": {
+      "exists": true,
+      "width": 1792,
+      "height": 1008,
+      "aspect_ratio": 1.7778
+    },
+    "logo_path": null,
+    "brand_assets": []
+  },
+  "slides": [
+    {
+      "slide_no": 1,
+      "type": "cover",
+      "title": "场景 2.6：跨语言全球客服与区域协同",
+      "key_message": "构建一个以多语言智能体为交互入口、以全球设备时序数据和知识库为上下文底座、以工单/协同/设备控制为闭环出口的全球客服协同平台。",
+      "content_points": [
+        "场景 2.6：跨语言全球客服与区域协同",
+        "以多语言实时翻译和语音转写为交互层，以全球设备时序数据为上下文底座，让总部专家、区域团队和渠道共享统一服务视图，实现跨语言、跨时区的协同诊断与闭环处置。",
+        "形成从设备接入、数据分析、多语言诊断、工单协同到知识回写的端到端解决方案，用于咨询/售前方案共创。"
+      ],
+      "visual": {
+        "type": "title_system",
+        "data_ref": "scenario"
+      },
+      "speaker_notes": "开场先对齐场景和目标：以多语言实时翻译、语音转写和对话式智能体作为统一交互层，连接全球设备实时消息、时序数据、故障知识、客服工单和区域协同流程，帮助总部专家、区域团队与渠道共享同一服务上下文，并将处置经验回写知识库。"
+    },
+    {
+      "slide_no": 2,
+      "type": "demand_summary",
+      "title": "输入卡片与需求摘要",
+      "key_message": "14 张卡片共同构成从业务牵引到执行闭环的 AI workflow。",
+      "content_points": [
+        "业务牵引: 客户服务, 全球客户洞察与精细化运营",
+        "输入感知: 跨域集群与主题级数据互通, 设备日志、故障码与AI数据检索, 规则引擎可与实时数据预处理",
+        "理解分析: 了解用户意图, 实时异常检测与预测性维护, 时序数据沉淀与运营分析",
+        "生成交互: 翻译文本, AI诊断与运维助手, 自然语言设备运营分析",
+        "执行闭环: 全球统一运维与自动化处置, 告警、工单与业务系统闭环, 对话式智能终端闭环"
+      ],
+      "visual": {
+        "type": "zone_cards",
+        "data_ref": "recognized_cards_by_zone",
+        "items": [
+          {
+            "zone": "1业务场景区",
+            "label": "业务牵引",
+            "count": 2,
+            "card_titles": [
+              "客户服务",
+              "全球客户洞察与精细化运营"
+            ]
+          },
+          {
+            "zone": "2输入感知区",
+            "label": "输入感知",
+            "count": 3,
+            "card_titles": [
+              "跨域集群与主题级数据互通",
+              "设备日志、故障码与AI数据检索",
+              "规则引擎可与实时数据预处理"
+            ]
+          },
+          {
+            "zone": "3理解分析区",
+            "label": "理解分析",
+            "count": 3,
+            "card_titles": [
+              "了解用户意图",
+              "实时异常检测与预测性维护",
+              "时序数据沉淀与运营分析"
+            ]
+          },
+          {
+            "zone": "4生成交互区",
+            "label": "生成交互",
+            "count": 3,
+            "card_titles": [
+              "翻译文本",
+              "AI诊断与运维助手",
+              "自然语言设备运营分析"
+            ]
+          },
+          {
+            "zone": "5执行闭环区",
+            "label": "执行闭环",
+            "count": 3,
+            "card_titles": [
+              "全球统一运维与自动化处置",
+              "告警、工单与业务系统闭环",
+              "对话式智能终端闭环"
+            ]
+          }
+        ]
+      },
+      "speaker_notes": "这一页不逐张解释卡片，而是说明卡片组合出来的业务路径。"
+    },
+    {
+      "slide_no": 3,
+      "type": "pain_goals",
+      "title": "当前痛点与转型目标",
+      "key_message": "全球设备售后服务需要同时处理语言差异、区域数据割裂、设备诊断复杂、专家协同滞后和处理经验难复用等问题。",
+      "content_points": [
+        "客户、渠道、区域团队与总部专家语言不同，问题描述和诊断结论难以一致传递。",
+        "全球设备数据分散在不同区域和系统，客服缺少统一实时上下文。",
+        "设备日志、故障码、手册、FAQ、工单记录未充分转化为 AI 可检索知识。",
+        "告警、工单、供应链和人工协同闭环割裂，处理经验难以沉淀复用。",
+        "多语言客服请求可实时转写、翻译和识别意图。"
+      ],
+      "visual": {
+        "type": "pain_goal_split",
+        "data_ref": "context",
+        "pain_points": [
+          "客户、渠道、区域团队与总部专家语言不同，问题描述和诊断结论难以一致传递。",
+          "全球设备数据分散在不同区域和系统，客服缺少统一实时上下文。",
+          "设备日志、故障码、手册、FAQ、工单记录未充分转化为 AI 可检索知识。",
+          "告警、工单、供应链和人工协同闭环割裂，处理经验难以沉淀复用。"
+        ],
+        "desired_outcomes": [
+          "多语言客服请求可实时转写、翻译和识别意图。",
+          "总部、区域团队和渠道共享统一服务视图。",
+          "AI 基于设备时序数据、知识库和相似案例生成诊断建议。",
+          "告警、工单、协同通知、设备控制和知识回写形成闭环。"
+        ]
+      },
+      "speaker_notes": "用业务现状解释为什么需要这套 workflow，而不是直接进入产品堆叠。"
+    },
+    {
+      "slide_no": 4,
+      "type": "solution_overview",
+      "title": "方案总览",
+      "key_message": "构建一个以多语言智能体为交互入口、以全球设备时序数据和知识库为上下文底座、以工单/协同/设备控制为闭环出口的全球客服协同平台。",
+      "content_points": [
+        "多语言语音转写、文本翻译和意图识别",
+        "跨域 MQTT/Topic 数据互通和 Kafka 实时消息集成",
+        "设备日志、故障码、FAQ、手册和工单的 RAG 检索",
+        "时序异常检测、预测性维护和自然语言运营分析",
+        "客服/运维诊断智能体与专家协同"
+      ],
+      "visual": {
+        "type": "process_flow",
+        "data_ref": "solution.end_to_end_process",
+        "items": [
+          {
+            "zone": "1业务场景区",
+            "label": "业务牵引",
+            "purpose": "定义全球客服、客户洞察和精细化运营目标。",
+            "card_titles": [
+              "客户服务",
+              "全球客户洞察与精细化运营"
+            ],
+            "outputs": [
+              "统一服务目标",
+              "客户与设备运营视图",
+              "区域服务策略"
+            ]
+          },
+          {
+            "zone": "2输入感知区",
+            "label": "输入感知",
+            "purpose": "接入跨区域设备主题、日志、故障码和知识资产。",
+            "card_titles": [
+              "跨域集群与主题级数据互通",
+              "设备日志、故障码与AI数据检索",
+              "规则引擎可与实时数据预处理"
+            ],
+            "outputs": [
+              "标准化设备事件",
+              "可检索知识资产",
+              "区域/总部共享主题数据"
+            ]
+          },
+          {
+            "zone": "3理解分析区",
+            "label": "理解分析",
+            "purpose": "理解用户意图并分析设备时序异常与运营趋势。",
+            "card_titles": [
+              "了解用户意图",
+              "实时异常检测与预测性维护",
+              "时序数据沉淀与运营分析"
+            ],
+            "outputs": [
+              "意图与上下文",
+              "异常评分",
+              "预测性维护建议"
+            ]
+          },
+          {
+            "zone": "4生成交互区",
+            "label": "生成交互",
+            "purpose": "生成翻译文本、诊断解释和自然语言分析结果。",
+            "card_titles": [
+              "翻译文本",
+              "AI诊断与运维助手",
+              "自然语言设备运营分析"
+            ],
+            "outputs": [
+              "跨语言回复",
+              "故障解释",
+              "下一步动作建议"
+            ]
+          },
+          {
+            "zone": "5执行闭环区",
+            "label": "执行闭环",
+            "purpose": "将建议落入工单、协同通知、自动化处置和知识回写。",
+            "card_titles": [
+              "全球统一运维与自动化处置",
+              "告警、工单与业务系统闭环",
+              "对话式智能终端闭环"
+            ],
+            "outputs": [
+              "工单与协同消息",
+              "自动化处置建议",
+              "设备控制回执"
+            ]
+          }
+        ]
+      },
+      "speaker_notes": "按五个使用区讲清从输入到闭环的端到端流向。"
+    },
+    {
+      "slide_no": 5,
+      "type": "product_mapping",
+      "title": "产品与能力映射",
+      "key_message": "每个产品承担明确层次职责，让方案围绕业务闭环展开，而不是泛化堆叠。",
+      "content_points": [
+        "设备接入: EMQX",
+        "实时消息: FlowMQ",
+        "数据底座: DataLayers, Microsoft Fabric, Power BI",
+        "AI 与分析: Azure AI Foundry, Azure Machine Learning, Azure AI Search, Azure AI Language",
+        "Copilot 交互: Microsoft 365 Copilot, Agent Service, Azure AI Bot Service, Microsoft Copilot Studio"
+      ],
+      "visual": {
+        "type": "product_layer_matrix",
+        "data_ref": "products",
+        "items": [
+          {
+            "layer": "device_connectivity",
+            "label": "设备接入",
+            "products": [
+              "EMQX"
+            ],
+            "role": "接入全球设备 MQTT 消息，支持跨域集群、主题互通和控制指令下发。"
+          },
+          {
+            "layer": "streaming",
+            "label": "实时消息",
+            "products": [
+              "FlowMQ"
+            ],
+            "role": "承接 Kafka/实时消息流，将告警、事件和业务系统集成解耦。"
+          },
+          {
+            "layer": "data_platform",
+            "label": "数据底座",
+            "products": [
+              "DataLayers",
+              "Microsoft Fabric",
+              "Power BI"
+            ],
+            "role": "沉淀设备遥测、日志、故障码、知识检索上下文与闭环回执。；承载湖仓、实时分析和跨区域运营数据汇聚。"
+          },
+          {
+            "layer": "ai_analytics",
+            "label": "AI 与分析",
+            "products": [
+              "Azure AI Foundry",
+              "Azure Machine Learning",
+              "Azure AI Search",
+              "Azure AI Language",
+              "Azure AI Translator",
+              "Azure AI Speech"
+            ],
+            "role": "承载多语言意图理解、RAG诊断、智能体编排与处置建议生成。；基于时序特征训练异常检测、故障预测和客户运营模型。"
+          },
+          {
+            "layer": "copilot_interaction",
+            "label": "Copilot 交互",
+            "products": [
+              "Microsoft 365 Copilot",
+              "Agent Service",
+              "Azure AI Bot Service",
+              "Microsoft Copilot Studio",
+              "Microsoft 365 Agents SDK",
+              "Microsoft Teams Premium",
+              "Copilot for Power BI"
+            ],
+            "role": "为总部专家、区域团队和客服主管提供统一办公与知识协作入口。；封装客服、诊断、运营协同等业务智能体任务。"
+          },
+          {
+            "layer": "business_application",
+            "label": "业务应用",
+            "products": [
+              "Dynamics 365 Supply Chain Management",
+              "Dynamics 365",
+              "Microsoft Teams"
+            ],
+            "role": "联动备件、库存、履约和区域服务资源规划。；承接客服、工单、客户和售后闭环流程。"
+          },
+          {
+            "layer": "security_operations",
+            "label": "安全运营",
+            "products": [
+              "Microsoft Sentinel",
+              "Microsoft Security Copilot"
+            ],
+            "role": "监控设备接入、安全事件、跨域链路和自动化处置风险。；生成安全调查、风险解释和处置建议。"
+          }
+        ]
+      },
+      "speaker_notes": "把产品映射到职责层，强调保留卡片产品和实际落地角色。"
+    },
+    {
+      "slide_no": 6,
+      "type": "architecture",
+      "title": "技术架构图",
+      "key_message": "架构由用户与协同入口、多语言对话与智能体编排、设备接入与实时消息、时序数据/知识/分析底座、业务闭环和安全治理六个区域组成，围绕真实产品节点和数据调用链路展开。",
+      "content_points": [
+        "方案标题：场景 2.6：跨语言全球客服与区域协同",
+        "业务场景：跨语言全球客服与区域协同",
+        "图类型：end_to_end_product_architecture",
+        "图像输出：`/Users/zhangpeng/Projects/NEW_AIDC/projects/e2e_01_03_2_20260607_235716/scenario-2-6/artifacts/architecture.png`"
+      ],
+      "visual": {
+        "type": "architecture_image",
+        "image_path": "/Users/zhangpeng/Projects/NEW_AIDC/projects/e2e_01_03_2_20260607_235716/scenario-2-6/artifacts/architecture.png",
+        "data_ref": "architecture.png"
+      },
+      "speaker_notes": "架构图页只讲关键连接、边界和反馈回路，避免逐节点朗读。"
+    },
+    {
+      "slide_no": 7,
+      "type": "roadmap",
+      "title": "实施路径",
+      "key_message": "从 MVP 验证到规模化推广，分阶段降低集成和运营风险。",
+      "content_points": [
+        "阶段 1：全球设备数据接入与治理: 建立跨区域设备主题互通、规则预处理和安全接入基线。",
+        "阶段 2：时序数据与知识检索底座: 把设备数据、文档和历史工单沉淀为 AI 可用上下文。",
+        "阶段 3：多语言客服与 AI 诊断助手: 上线跨语言客服入口、意图识别和诊断建议生成。",
+        "阶段 4：工单、协同与自动化闭环: 把告警和诊断建议落入业务系统并回写处理经验。"
+      ],
+      "visual": {
+        "type": "roadmap",
+        "data_ref": "solution.implementation_plan",
+        "items": [
+          {
+            "phase_no": 1,
+            "name": "阶段 1：全球设备数据接入与治理",
+            "objective": "建立跨区域设备主题互通、规则预处理和安全接入基线。",
+            "deliverables": [
+              "跨域消息链路设计",
+              "设备数据字典与主题规范",
+              "接入安全和监控基线"
+            ]
+          },
+          {
+            "phase_no": 2,
+            "name": "阶段 2：时序数据与知识检索底座",
+            "objective": "把设备数据、文档和历史工单沉淀为 AI 可用上下文。",
+            "deliverables": [
+              "时序数据模型",
+              "RAG 知识索引",
+              "相似案例召回能力"
+            ]
+          },
+          {
+            "phase_no": 3,
+            "name": "阶段 3：多语言客服与 AI 诊断助手",
+            "objective": "上线跨语言客服入口、意图识别和诊断建议生成。",
+            "deliverables": [
+              "多语言客服助手",
+              "AI 诊断与运维助手",
+              "专家协同流程"
+            ]
+          },
+          {
+            "phase_no": 4,
+            "name": "阶段 4：工单、协同与自动化闭环",
+            "objective": "把告警和诊断建议落入业务系统并回写处理经验。",
+            "deliverables": [
+              "工单闭环流程",
+              "协同通知模板",
+              "自动化处置治理策略"
+            ]
+          }
+        ]
+      },
+      "speaker_notes": "强调每个阶段的可验证交付物和依赖关系。"
+    },
+    {
+      "slide_no": 8,
+      "type": "summary_next_steps",
+      "title": "价值总结与下一步",
+      "key_message": "把 AI workflow 从一次共创结果推进到可验证、可部署、可运营的闭环方案。",
+      "content_points": [
+        "跨语言客服平均响应时间下降 30% 以上",
+        "高频故障一次定位率提升 25% 以上",
+        "重复告警压降比例达到 20% 以上",
+        "知识库命中率和相似案例召回命中率持续提升",
+        "工单闭环时长和跨区域升级次数下降"
+      ],
+      "visual": {
+        "type": "value_next_steps",
+        "data_ref": "success_metrics_and_open_questions",
+        "metrics": [
+          "跨语言客服平均响应时间下降 30% 以上",
+          "高频故障一次定位率提升 25% 以上",
+          "重复告警压降比例达到 20% 以上",
+          "知识库命中率和相似案例召回命中率持续提升",
+          "工单闭环时长和跨区域升级次数下降"
+        ],
+        "next_steps": [
+          "需要确认首批试点国家/区域、产品线和高频故障场景。",
+          "需要确认跨区域数据合规要求和哪些数据可共享到总部。",
+          "需要确认现有工单/CRM/供应链系统接口与字段模型。",
+          "需要确认自动化设备控制允许范围、审批策略和回滚机制。"
+        ]
+      },
+      "speaker_notes": "用指标和下一步收束，明确后续需要确认的业务与技术边界。"
+    }
+  ],
+  "coverage": {
+    "card_titles": [
+      "客户服务",
+      "全球客户洞察与精细化运营",
+      "跨域集群与主题级数据互通",
+      "设备日志、故障码与AI数据检索",
+      "规则引擎可与实时数据预处理",
+      "了解用户意图",
+      "实时异常检测与预测性维护",
+      "时序数据沉淀与运营分析",
+      "翻译文本",
+      "AI诊断与运维助手",
+      "自然语言设备运营分析",
+      "全球统一运维与自动化处置",
+      "告警、工单与业务系统闭环",
+      "对话式智能终端闭环"
+    ],
+    "product_names": [
+      "Azure AI Foundry",
+      "Microsoft 365 Copilot",
+      "Agent Service",
+      "Azure Machine Learning",
+      "DataLayers",
+      "EMQX",
+      "Dynamics 365 Supply Chain Management",
+      "Microsoft Fabric",
+      "Microsoft Sentinel",
+      "Azure AI Search",
+      "FlowMQ",
+      "Azure AI Bot Service",
+      "Azure AI Language",
+      "Microsoft Copilot Studio",
+      "Microsoft 365 Agents SDK",
+      "Power BI",
+      "Azure AI Translator",
+      "Microsoft Teams Premium",
+      "Copilot for Power BI",
+      "Microsoft Security Copilot",
+      "Dynamics 365",
+      "Microsoft Teams",
+      "Azure AI Speech",
+      "Microsoft Security Copilt"
+    ],
+    "business_value": [
+      "跨语言客服平均响应时间下降 30% 以上",
+      "高频故障一次定位率提升 25% 以上",
+      "重复告警压降比例达到 20% 以上",
+      "知识库命中率和相似案例召回命中率持续提升",
+      "工单闭环时长和跨区域升级次数下降"
+    ],
+    "risks": [
+      "{\"risk\": \"跨区域数据合规差异导致原始设备数据无法直接汇聚。\", \"mitigation\": \"采用区域本地留存、主题级授权同步、脱敏聚合和审计策略。\"}",
+      "{\"risk\": \"设备日志、故障码和历史工单质量不一致，影响 RAG 和诊断准确率。\", \"mitigation\": \"建立字段标准、知识入库审核、相似案例评测和持续回写机制。\"}",
+      "{\"risk\": \"实时消息链路出现桥接失败、消费者积压或重连风暴，影响客服上下文时效。\", \"mitigation\": \"用 Sentinel/EMQX 指标监控连接数、延迟、积压和桥接状态，并定义扩容/限流/回滚预案。\"}",
+      "{\"risk\": \"AI 诊断建议可能存在幻觉或过度自动化风险。\", \"mitigation\": \"强制引用来源、置信度、人工复核和高风险动作审批；设备控制需权限与状态校验。\"}",
+      "{\"risk\": \"工单、供应链、Teams 和区域系统集成复杂，影响闭环落地。\", \"mitigation\": \"优先选取高频故障和 1-2 个区域做 PoC，明确接口、字段映射和责任边界。\"}"
+    ],
+    "next_steps": [
+      "需要确认首批试点国家/区域、产品线和高频故障场景。",
+      "需要确认跨区域数据合规要求和哪些数据可共享到总部。",
+      "需要确认现有工单/CRM/供应链系统接口与字段模型。",
+      "需要确认自动化设备控制允许范围、审批策略和回滚机制。"
+    ]
+  },
+  "source_files": {
+    "cards": "/Users/zhangpeng/Projects/NEW_AIDC/projects/e2e_01_03_2_20260607_235716/scenario-2-6/artifacts/cards.json",
+    "solution": "/Users/zhangpeng/Projects/NEW_AIDC/projects/e2e_01_03_2_20260607_235716/scenario-2-6/artifacts/solution.json",
+    "workflow_context": "/Users/zhangpeng/Projects/NEW_AIDC/projects/e2e_01_03_2_20260607_235716/scenario-2-6/artifacts/workflow_context.md",
+    "architecture_spec": "/Users/zhangpeng/Projects/NEW_AIDC/projects/e2e_01_03_2_20260607_235716/scenario-2-6/artifacts/architecture_spec.md",
+    "architecture_image": "/Users/zhangpeng/Projects/NEW_AIDC/projects/e2e_01_03_2_20260607_235716/scenario-2-6/artifacts/architecture.png"
+  },
+  "generation_notes": [
+    "deck_spec is the canonical slide-ready contract for Stage 03.2.",
+    "Renderer should letterbox non-16:9 architecture images rather than stretching them.",
+    "Coverage lists preserve all recognized cards and products; slides use representative summaries to avoid text overflow."
+  ]
+}

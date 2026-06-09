@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <linearGradient id="headerGradient" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#0E2841" /><stop offset="100%" stop-color="#156082" /></linearGradient>
+    <linearGradient id="accentGradient" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#E97132" /><stop offset="100%" stop-color="#F39C12" /></linearGradient>
+    <filter id="softShadow" x="-15%" y="-15%" width="140%" height="140%"><feGaussianBlur in="SourceAlpha" stdDeviation="10" /><feOffset dx="0" dy="5" result="offsetBlur" /><feFlood flood-color="#0E2841" flood-opacity="0.14" result="shadowColor" /><feComposite in="shadowColor" in2="offsetBlur" operator="in" result="shadow" /><feMerge><feMergeNode in="shadow" /><feMergeNode in="SourceGraphic" /></feMerge></filter>
+  </defs>
+  <rect x="0" y="0" width="1280" height="720" fill="#FFFFFF" />
+  <g id="header"><rect x="0" y="0" width="1280" height="100" fill="#F5F7FA" /><rect x="0" y="0" width="10" height="100" fill="url(#headerGradient)" /><text x="40" y="60" font-family="Microsoft YaHei, Arial, sans-serif" font-size="32" font-weight="bold" fill="#1F2937">“听得懂”只解决入口，真正价值来自后续动作</text><text x="1220" y="60" text-anchor="end" font-family="Microsoft YaHei, Arial, sans-serif" font-size="14" fill="#64748B">03 / 12</text><rect x="0" y="100" width="1280" height="3" fill="url(#accentGradient)" /></g>
+  <g id="takeaway"><path fill="#FFF4EC" stroke="#F7D4BD" d="M48,122 H1232 A8,8 0 0 1 1240,130 V164 A8,8 0 0 1 1232,172 H48 A8,8 0 0 1 40,164 V130 A8,8 0 0 1 48,122 Z" /><text x="65" y="154" font-family="Microsoft YaHei, Arial, sans-serif" font-size="16" font-weight="bold" fill="#7C2D12">结论：智能终端的竞争力不在“识别一句话”，而在理解上下文后能安全、可追溯地完成下一步。</text></g>
+  <g id="cards">
+    <g id="card-voice"><path fill="#FFFFFF" stroke="#D8E0EA" filter="url(#softShadow)" d="M63,220 H317 A8,8 0 0 1 325,228 V467 A8,8 0 0 1 317,475 H63 A8,8 0 0 1 55,467 V228 A8,8 0 0 1 63,220 Z" />
+  <g transform="translate(85.0, 248.0) scale(2.625)" fill="#156082">
+    <path d="M5 3C5 1.34315 6.34315 0 8 0C9.65685 0 11 1.34315 11 3V7C11 8.65685 9.65685 10 8 10C6.34315 10 5 8.65685 5 7V3Z" />
+    <path d="M9 13.9291V16H7V13.9291C3.60771 13.4439 1 10.5265 1 7V6H3V7C3 9.76142 5.23858 12 8 12C10.7614 12 13 9.76142 13 7V6H15V7C15 10.5265 12.3923 13.4439 9 13.9291Z" />
+  </g><text x="85" y="330" font-family="Microsoft YaHei, Arial, sans-serif" font-size="24" font-weight="bold" fill="#0E2841">听见</text><text x="85" y="370" font-family="Microsoft YaHei, Arial, sans-serif" font-size="17" fill="#1F2937">语音命令转文本</text><text x="85" y="405" font-family="Microsoft YaHei, Arial, sans-serif" font-size="15" fill="#64748B">Azure AI Speech</text><text x="85" y="434" font-family="Microsoft YaHei, Arial, sans-serif" font-size="15" fill="#64748B">终端语音入口</text></g>
+    <polygon points="345,345 372,330 372,360" fill="#CBD5E1" />
+    <g id="card-intent"><path fill="#FFFFFF" stroke="#D8E0EA" filter="url(#softShadow)" d="M388,220 H642 A8,8 0 0 1 650,228 V467 A8,8 0 0 1 642,475 H388 A8,8 0 0 1 380,467 V228 A8,8 0 0 1 388,220 Z" />
+  <g transform="translate(410.0, 248.0) scale(2.625)" fill="#0078D4">
+    <path fill-rule="evenodd" clip-rule="evenodd" d="M8 4C5.79086 4 4 5.79086 4 8C4 10.2091 5.79086 12 8 12C10.2091 12 12 10.2091 12 8C12 5.79086 10.2091 4 8 4ZM6 8C6 6.89543 6.89543 6 8 6C9.10457 6 10 6.89543 10 8C10 9.10457 9.10457 10 8 10C6.89543 10 6 9.10457 6 8Z" />
+    <path fill-rule="evenodd" clip-rule="evenodd" d="M8 0C3.58172 0 0 3.58172 0 8C0 12.4183 3.58172 16 8 16C12.4183 16 16 12.4183 16 8C16 3.58172 12.4183 0 8 0ZM2 8C2 4.68629 4.68629 2 8 2C11.3137 2 14 4.68629 14 8C14 11.3137 11.3137 14 8 14C4.68629 14 2 11.3137 2 8Z" />
+  </g><text x="410" y="330" font-family="Microsoft YaHei, Arial, sans-serif" font-size="24" font-weight="bold" fill="#0E2841">理解</text><text x="410" y="370" font-family="Microsoft YaHei, Arial, sans-serif" font-size="17" fill="#1F2937">意图、槽位、业务规则</text><text x="410" y="405" font-family="Microsoft YaHei, Arial, sans-serif" font-size="15" fill="#64748B">Azure AI Foundry</text><text x="410" y="434" font-family="Microsoft YaHei, Arial, sans-serif" font-size="15" fill="#64748B">Bot Service / Language</text></g>
+    <polygon points="670,345 697,330 697,360" fill="#CBD5E1" />
+    <g id="card-context"><path fill="#FFFFFF" stroke="#D8E0EA" filter="url(#softShadow)" d="M713,220 H967 A8,8 0 0 1 975,228 V467 A8,8 0 0 1 967,475 H713 A8,8 0 0 1 705,467 V228 A8,8 0 0 1 713,220 Z" />
+  <g transform="translate(735.0, 248.0) scale(2.625)" fill="#10B981">
+    <path d="M13.1371 6.91018C13.4184 6.7695 13.7123 6.59981 14 6.40001V8C14 9.65685 11.3137 11 8 11C4.68629 11 2 9.65685 2 8V6.40001C2.28772 6.59981 2.58158 6.7695 2.86293 6.91018C4.28096 7.61919 6.09998 8 8 8C9.90002 8 11.719 7.61919 13.1371 6.91018Z" />
+    <path d="M2 11.4V13C2 14.6569 4.68629 16 8 16C11.3137 16 14 14.6569 14 13V11.4C13.7123 11.5998 13.4184 11.7695 13.1371 11.9102C11.719 12.6192 9.90002 13 8 13C6.09998 13 4.28096 12.6192 2.86293 11.9102C2.58158 11.7695 2.28772 11.5998 2 11.4Z" />
+    <path d="M8 0C11.3137 0 14 1.34315 14 3C14 4.65685 11.3137 6 8 6C4.68629 6 2 4.65685 2 3C2 1.34315 4.68629 0 8 0Z" />
+  </g><text x="735" y="330" font-family="Microsoft YaHei, Arial, sans-serif" font-size="24" font-weight="bold" fill="#0E2841">判断</text><text x="735" y="370" font-family="Microsoft YaHei, Arial, sans-serif" font-size="17" fill="#1F2937">设备状态和知识依据</text><text x="735" y="405" font-family="Microsoft YaHei, Arial, sans-serif" font-size="15" fill="#64748B">DataLayers / Fabric</text><text x="735" y="434" font-family="Microsoft YaHei, Arial, sans-serif" font-size="15" fill="#64748B">AI Search / ML</text></g>
+    <polygon points="995,345 1022,330 1022,360" fill="#CBD5E1" />
+    <g id="card-action"><path fill="#0E2841" stroke="#0E2841" filter="url(#softShadow)" d="M1038,220 H1217 A8,8 0 0 1 1225,228 V467 A8,8 0 0 1 1217,475 H1038 A8,8 0 0 1 1030,467 V228 A8,8 0 0 1 1038,220 Z" />
+  <g transform="translate(1060.0, 248.0) scale(2.625)" fill="#E97132">
+    <path d="M9 7L10 0H8L2 7V9H7L6 16H8L14 9L14 7H9Z" />
+  </g><text x="1060" y="330" font-family="Microsoft YaHei, Arial, sans-serif" font-size="24" font-weight="bold" fill="#FFFFFF">执行</text><text x="1060" y="370" font-family="Microsoft YaHei, Arial, sans-serif" font-size="17" fill="#E5E7EB">控制 / 工单</text><text x="1060" y="405" font-family="Microsoft YaHei, Arial, sans-serif" font-size="15" fill="#BBD7E8">IoT Operations</text><text x="1060" y="434" font-family="Microsoft YaHei, Arial, sans-serif" font-size="15" fill="#BBD7E8">Dynamics / Teams</text></g>
+  </g>
+  <g id="bottom-note"><path fill="#F5F7FA" stroke="#D8E0EA" d="M218,535 H1062 A8,8 0 0 1 1070,543 V585 A8,8 0 0 1 1062,593 H218 A8,8 0 0 1 210,585 V543 A8,8 0 0 1 218,535 Z" /><text x="640" y="570" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="18" font-weight="bold" fill="#0E2841">Workshop 讨论提示：你的终端场景中，“听懂”之后最关键的动作是什么？</text></g>
+  <g id="footer"><rect x="0" y="680" width="1280" height="40" fill="#F5F7FA" /><text x="40" y="705" font-family="Microsoft YaHei, Arial, sans-serif" font-size="12" fill="#64748B">Scenario Problem</text><text x="1220" y="705" text-anchor="end" font-family="Microsoft YaHei, Arial, sans-serif" font-size="12" fill="#64748B">Source: solution.context.pain_points</text></g>
+</svg>

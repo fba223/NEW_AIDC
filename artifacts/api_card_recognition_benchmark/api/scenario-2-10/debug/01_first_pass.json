@@ -1,0 +1,94 @@
+{
+  "cards": [
+    {
+      "zone": "1业务场景区",
+      "title_text": "生产力",
+      "visual_order": 1,
+      "confidence": "high"
+    },
+    {
+      "zone": "1业务场景区",
+      "title_text": "决策制定",
+      "visual_order": 2,
+      "confidence": "high"
+    },
+    {
+      "zone": "2输入感知区",
+      "title_text": "视觉增强的安装、质检与现场诊断",
+      "visual_order": 1,
+      "confidence": "medium"
+    },
+    {
+      "zone": "2输入感知区",
+      "title_text": "设备日志、故障码与 AI 数据检索",
+      "visual_order": 2,
+      "confidence": "medium"
+    },
+    {
+      "zone": "2输入感知区",
+      "title_text": "识别和理解表单",
+      "visual_order": 3,
+      "confidence": "high"
+    },
+    {
+      "zone": "2输入感知区",
+      "title_text": "分析图像",
+      "visual_order": 4,
+      "confidence": "high"
+    },
+    {
+      "zone": "3理解分析区",
+      "title_text": "汇总文本",
+      "visual_order": 1,
+      "confidence": "high"
+    },
+    {
+      "zone": "3理解分析区",
+      "title_text": "识别数据模式",
+      "visual_order": 2,
+      "confidence": "high"
+    },
+    {
+      "zone": "3理解分析区",
+      "title_text": "排序整理预设与适配分析",
+      "visual_order": 3,
+      "confidence": "low"
+    },
+    {
+      "zone": "3理解分析区",
+      "title_text": "了解用户意图",
+      "visual_order": 4,
+      "confidence": "high"
+    },
+    {
+      "zone": "4生成交互区",
+      "title_text": "自动回答",
+      "visual_order": 1,
+      "confidence": "high"
+    },
+    {
+      "zone": "4生成交互区",
+      "title_text": "AI 诊断与运维助手",
+      "visual_order": 2,
+      "confidence": "high"
+    },
+    {
+      "zone": "4生成交互区",
+      "title_text": "生成上下文文本",
+      "visual_order": 3,
+      "confidence": "high"
+    },
+    {
+      "zone": "5执行闭环区",
+      "title_text": "对话式智能终端闭环",
+      "visual_order": 1,
+      "confidence": "high"
+    },
+    {
+      "zone": "5执行闭环区",
+      "title_text": "全域统一运维与自动化处置",
+      "visual_order": 2,
+      "confidence": "medium"
+    }
+  ]
+}

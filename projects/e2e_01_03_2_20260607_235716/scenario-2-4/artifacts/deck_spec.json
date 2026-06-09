@@ -1,0 +1,527 @@
+{
+  "schema_version": "aidc.deck_spec.v1",
+  "scenario": {
+    "id": "scenario-2-4",
+    "title": "场景 2.4：全球客户洞察与精细化运营",
+    "summary": "把设备活跃度、功能使用、故障频率、地域分布、订阅服务状态和售后记录转化为客户经营数据，支撑客户分群、流失预测、增购推荐、服务续费和区域市场策略。",
+    "audience": "客户管理层、业务负责人、IT/数据/AI 团队",
+    "presentation_goal": "基于卡片组合形成可落地的端到端方案，用于售前交流、方案架构讲解和后续PPT输出。",
+    "duration_minutes": 20
+  },
+  "deck": {
+    "format": "ppt169",
+    "language": "zh-CN",
+    "slide_count": 8,
+    "style": "clean enterprise consulting / presales",
+    "theme": {
+      "primary": "14213D",
+      "secondary": "0F766E",
+      "accent": "F59E0B",
+      "light": "E0F2F1",
+      "bg": "F8FAFC"
+    },
+    "fonts": {
+      "zh": "Microsoft YaHei",
+      "en": "Arial"
+    }
+  },
+  "assets": {
+    "architecture_image_path": "/Users/zhangpeng/Projects/NEW_AIDC/projects/e2e_01_03_2_20260607_235716/scenario-2-4/artifacts/architecture.png",
+    "architecture_image": {
+      "exists": true,
+      "width": 1792,
+      "height": 1008,
+      "aspect_ratio": 1.7778
+    },
+    "logo_path": null,
+    "brand_assets": []
+  },
+  "slides": [
+    {
+      "slide_no": 1,
+      "type": "cover",
+      "title": "场景 2.4：全球客户洞察与精细化运营",
+      "key_message": "以EMQX、FlowMQ和DataLayers承接全球设备数据，以Microsoft Fabric、Azure Machine Learning和Azure AI Foundry构建客户洞察与预测模型，并通过Copilot、Dynamics 365、Teams和工单闭环把洞察回写至客户数据平台。",
+      "content_points": [
+        "场景 2.4：全球客户洞察与精细化运营",
+        "把设备活跃度、功能使用、故障频率、地域分布、订阅服务状态和售后记录转化为客户经营数据，支撑客户分群、流失预测、增购推荐、服务续费和区域市场策略。",
+        "基于卡片组合形成可落地的端到端方案，用于售前交流、方案架构讲解和后续PPT输出。"
+      ],
+      "visual": {
+        "type": "title_system",
+        "data_ref": "scenario"
+      },
+      "speaker_notes": "开场先对齐场景和目标：围绕全球智能设备运营，将设备接入、实时消息流、时序数据、AI分析、自然语言洞察、告警工单和客户经营系统串成闭环，把设备活跃度、功能使用、故障频率、地域分布、订阅状态和售后记录转化为客户分群、流失预测、增购推荐、服务续费和区域市场策略。"
+    },
+    {
+      "slide_no": 2,
+      "type": "demand_summary",
+      "title": "输入卡片与需求摘要",
+      "key_message": "15 张卡片共同构成从业务牵引到执行闭环的 AI workflow。",
+      "content_points": [
+        "业务牵引: 全球客户洞察与精细化运营, 了解客户, 预测客户流失",
+        "输入感知: 设备安全接入, Kafka生态与企业数据平台集成, 设备日志、故障码与AI数据检索",
+        "理解分析: 时序数据沉淀与运营分析, 实时异常检测与预测性维护, 分析情绪",
+        "生成交互: AI诊断与运维助手, 自然语言设备运营分析, 生成上下文文本",
+        "执行闭环: 告警、工单与业务系统闭环, 对话式智能终端闭环, 全球统一运维与自动化处置"
+      ],
+      "visual": {
+        "type": "zone_cards",
+        "data_ref": "recognized_cards_by_zone",
+        "items": [
+          {
+            "zone": "1业务场景区",
+            "label": "业务牵引",
+            "count": 3,
+            "card_titles": [
+              "全球客户洞察与精细化运营",
+              "了解客户",
+              "预测客户流失"
+            ]
+          },
+          {
+            "zone": "2输入感知区",
+            "label": "输入感知",
+            "count": 3,
+            "card_titles": [
+              "设备安全接入",
+              "Kafka生态与企业数据平台集成",
+              "设备日志、故障码与AI数据检索"
+            ]
+          },
+          {
+            "zone": "3理解分析区",
+            "label": "理解分析",
+            "count": 3,
+            "card_titles": [
+              "时序数据沉淀与运营分析",
+              "实时异常检测与预测性维护",
+              "分析情绪"
+            ]
+          },
+          {
+            "zone": "4生成交互区",
+            "label": "生成交互",
+            "count": 3,
+            "card_titles": [
+              "AI诊断与运维助手",
+              "自然语言设备运营分析",
+              "生成上下文文本"
+            ]
+          },
+          {
+            "zone": "5执行闭环区",
+            "label": "执行闭环",
+            "count": 3,
+            "card_titles": [
+              "告警、工单与业务系统闭环",
+              "对话式智能终端闭环",
+              "全球统一运维与自动化处置"
+            ]
+          }
+        ]
+      },
+      "speaker_notes": "这一页不逐张解释卡片，而是说明卡片组合出来的业务路径。"
+    },
+    {
+      "slide_no": 3,
+      "type": "pain_goals",
+      "title": "当前痛点与转型目标",
+      "key_message": "企业拥有大量全球设备运行与售后数据，但缺少贯通设备行为、客户经营、订阅服务、售后处理和市场动作的实时闭环，导致客户分群不准、流失预警滞后、增购推荐粗放、服务续费和区域策略缺乏数据依据。",
+      "content_points": [
+        "设备遥测、日志、故障码、订阅状态和售后记录分散，难以形成客户经营视图。",
+        "全球区域、产品型号、渠道和租户的连接治理与数据规范不统一。",
+        "客户分群、流失预测、增购推荐和服务续费缺少实时设备行为数据支撑。",
+        "告警、工单、客服、供应链和触达动作之间缺少可回写的闭环。",
+        "形成客户360洞察、客户分群和流失风险预测能力。"
+      ],
+      "visual": {
+        "type": "pain_goal_split",
+        "data_ref": "context",
+        "pain_points": [
+          "设备遥测、日志、故障码、订阅状态和售后记录分散，难以形成客户经营视图。",
+          "全球区域、产品型号、渠道和租户的连接治理与数据规范不统一。",
+          "客户分群、流失预测、增购推荐和服务续费缺少实时设备行为数据支撑。",
+          "告警、工单、客服、供应链和触达动作之间缺少可回写的闭环。"
+        ],
+        "desired_outcomes": [
+          "形成客户360洞察、客户分群和流失风险预测能力。",
+          "支撑增购推荐、服务续费、区域市场策略和售后资源规划。",
+          "构建从设备数据到AI洞察、业务触达、工单处理再回写客户数据平台的反馈回路。",
+          "提升全球运营标准化、异常处置效率和客户体验。"
+        ]
+      },
+      "speaker_notes": "用业务现状解释为什么需要这套 workflow，而不是直接进入产品堆叠。"
+    },
+    {
+      "slide_no": 4,
+      "type": "solution_overview",
+      "title": "方案总览",
+      "key_message": "以EMQX、FlowMQ和DataLayers承接全球设备数据，以Microsoft Fabric、Azure Machine Learning和Azure AI Foundry构建客户洞察与预测模型，并通过Copilot、Dynamics 365、Teams和工单闭环把洞察回写至客户数据平台。",
+      "content_points": [
+        "全球设备安全接入与多租户Topic治理",
+        "MQTT到Kafka生态的数据流集成",
+        "时序数据沉淀、客户经营特征构建和BI分析",
+        "流失预测、增购推荐、异常检测和预测性维护",
+        "RAG知识检索、AI诊断助手和自然语言设备运营分析"
+      ],
+      "visual": {
+        "type": "process_flow",
+        "data_ref": "solution.end_to_end_process",
+        "items": [
+          {
+            "zone": "1业务场景区",
+            "label": "业务牵引",
+            "purpose": "定义全球客户洞察、客户理解与流失预测的业务目标。",
+            "card_titles": [
+              "全球客户洞察与精细化运营",
+              "了解客户",
+              "预测客户流失"
+            ],
+            "outputs": [
+              "客户分群标签",
+              "流失风险评分",
+              "增购与续费推荐"
+            ]
+          },
+          {
+            "zone": "2输入感知区",
+            "label": "输入感知",
+            "purpose": "安全接入全球设备数据，并将设备消息、日志、故障码和企业数据平台集成。",
+            "card_titles": [
+              "设备安全接入",
+              "Kafka生态与企业数据平台集成",
+              "设备日志、故障码与AI数据检索"
+            ],
+            "outputs": [
+              "标准化设备事件流",
+              "Kafka消费主题",
+              "可检索知识与故障语料"
+            ]
+          },
+          {
+            "zone": "3理解分析区",
+            "label": "理解分析",
+            "purpose": "沉淀时序数据和客户经营特征，识别异常、预测维护风险并分析客户情绪。",
+            "card_titles": [
+              "时序数据沉淀与运营分析",
+              "实时异常检测与预测性维护",
+              "分析情绪"
+            ],
+            "outputs": [
+              "设备健康画像",
+              "客户活跃与体验特征",
+              "异常和故障风险评分"
+            ]
+          },
+          {
+            "zone": "4生成交互区",
+            "label": "生成交互",
+            "purpose": "通过AI助手和自然语言分析把复杂数据转化为可执行洞察与触达内容。",
+            "card_titles": [
+              "AI诊断与运维助手",
+              "自然语言设备运营分析",
+              "生成上下文文本"
+            ],
+            "outputs": [
+              "诊断解释与处置建议",
+              "经营分析图表和自然语言答案",
+              "客户触达文案"
+            ]
+          },
+          {
+            "zone": "5执行闭环区",
+            "label": "执行闭环",
+            "purpose": "将洞察、告警、工单、对话控制和自动化处置回写至客户数据平台，形成运营反馈闭环。",
+            "card_titles": [
+              "告警、工单与业务系统闭环",
+              "对话式智能终端闭环",
+              "全球统一运维与自动化处置"
+            ],
+            "outputs": [
+              "工单与处理结果",
+              "客户触达状态",
+              "设备控制回执"
+            ]
+          }
+        ]
+      },
+      "speaker_notes": "按五个使用区讲清从输入到闭环的端到端流向。"
+    },
+    {
+      "slide_no": 5,
+      "type": "product_mapping",
+      "title": "产品与能力映射",
+      "key_message": "每个产品承担明确层次职责，让方案围绕业务闭环展开，而不是泛化堆叠。",
+      "content_points": [
+        "设备接入: EMQX",
+        "实时消息: FlowMQ",
+        "数据底座: DataLayers, Microsoft Fabric",
+        "AI 与分析: Azure AI Search, Azure Machine Learning, Azure AI Foundry, Azure AI Language",
+        "Copilot 交互: Copilot for Power BI, Microsoft Copilot Studio, Microsoft 365 Agents SDK, Microsoft 365 Copilot"
+      ],
+      "visual": {
+        "type": "product_layer_matrix",
+        "data_ref": "products",
+        "items": [
+          {
+            "layer": "device_connectivity",
+            "label": "设备接入",
+            "products": [
+              "EMQX"
+            ],
+            "role": "全球MQTT设备接入、Topic隔离、ACL、连接治理和实时消息入口。"
+          },
+          {
+            "layer": "streaming",
+            "label": "实时消息",
+            "products": [
+              "FlowMQ"
+            ],
+            "role": "以Kafka兼容方式输出设备事件，支撑实时消费、AI管道和业务闭环。"
+          },
+          {
+            "layer": "data_platform",
+            "label": "数据底座",
+            "products": [
+              "DataLayers",
+              "Microsoft Fabric"
+            ],
+            "role": "承接时序遥测、日志、故障码、知识数据和运营分析数据。；构建客户经营分析模型、数据集成、BI语义模型和AI特征数据集。"
+          },
+          {
+            "layer": "ai_analytics",
+            "label": "AI 与分析",
+            "products": [
+              "Azure AI Search",
+              "Azure Machine Learning",
+              "Azure AI Foundry",
+              "Azure AI Language",
+              "Azure AI Custom Vision"
+            ],
+            "role": "对设备日志、故障码、维修记录和产品知识进行检索与召回。；训练和部署客户分群、流失预测、异常检测、预测性维护和推荐模型。"
+          },
+          {
+            "layer": "copilot_interaction",
+            "label": "Copilot 交互",
+            "products": [
+              "Copilot for Power BI",
+              "Microsoft Copilot Studio",
+              "Microsoft 365 Agents SDK",
+              "Microsoft 365 Copilot",
+              "Azure AI Speech"
+            ],
+            "role": "支撑业务人员用自然语言查询运营指标和生成分析摘要。；构建运营助手、客服助手、触达建议和业务闭环交互。"
+          },
+          {
+            "layer": "business_application",
+            "label": "业务应用",
+            "products": [
+              "Power Platform: AI Builder",
+              "Power BI",
+              "Dynamics 365 Customer Insights",
+              "Dynamics 365 Supply Chain Management",
+              "Dynamics 365",
+              "Microsoft Teams"
+            ],
+            "role": "支持低代码AI分析与业务应用内的情绪/文本处理。；展示设备运营、客户分群、区域市场和服务续费分析看板。"
+          },
+          {
+            "layer": "security_operations",
+            "label": "安全运营",
+            "products": [
+              "Microsoft Sentinel",
+              "Microsoft Security Copilot"
+            ],
+            "role": "监控设备接入安全事件、认证失败、异常连接和区域安全态势。；辅助安全运营、接入风险解释和自动化处置建议。"
+          }
+        ]
+      },
+      "speaker_notes": "把产品映射到职责层，强调保留卡片产品和实际落地角色。"
+    },
+    {
+      "slide_no": 6,
+      "type": "architecture",
+      "title": "技术架构图",
+      "key_message": "架构按设备接入、实时消息流、数据底座、AI分析、Copilot交互、业务闭环和安全治理分层。设备数据经EMQX安全接入，通过FlowMQ进入Kafka生态，同时沉淀到DataLayers和Microsoft Fabric；Azure Machine Learning、Azure AI Foundry、Azure AI Search和语言/视觉AI形成预测、检索和诊断能力；Copilot和Power BI面向运营人员交互；Dynamics 365、Teams和供应链系统承接闭环动作，结果回写客户数据平台。",
+      "content_points": [
+        "方案标题：场景 2.4：全球客户洞察与精细化运营",
+        "业务场景：全球客户洞察与精细化运营",
+        "图类型：end_to_end_product_architecture",
+        "图像输出：`/Users/zhangpeng/Projects/NEW_AIDC/projects/e2e_01_03_2_20260607_235716/scenario-2-4/artifacts/architecture.png`"
+      ],
+      "visual": {
+        "type": "architecture_image",
+        "image_path": "/Users/zhangpeng/Projects/NEW_AIDC/projects/e2e_01_03_2_20260607_235716/scenario-2-4/artifacts/architecture.png",
+        "data_ref": "architecture.png"
+      },
+      "speaker_notes": "架构图页只讲关键连接、边界和反馈回路，避免逐节点朗读。"
+    },
+    {
+      "slide_no": 7,
+      "type": "roadmap",
+      "title": "实施路径",
+      "key_message": "从 MVP 验证到规模化推广，分阶段降低集成和运营风险。",
+      "content_points": [
+        "阶段一：数据接入与治理基线: 建立全球设备安全接入、Topic规范、ACL和基础监控。",
+        "阶段二：实时数据流与数据底座: 打通FlowMQ、DataLayers、Microsoft Fabric和知识检索链路。",
+        "阶段三：AI洞察与业务模型: 构建客户分群、流失预测、异常检测、预测性维护和情绪分析能力。",
+        "阶段四：业务闭环与规模化推广: 把洞察动作接入Dynamics 365、Teams、工单和客户数据平台并形成闭环。"
+      ],
+      "visual": {
+        "type": "roadmap",
+        "data_ref": "solution.implementation_plan",
+        "items": [
+          {
+            "phase_no": 1,
+            "name": "阶段一：数据接入与治理基线",
+            "objective": "建立全球设备安全接入、Topic规范、ACL和基础监控。",
+            "deliverables": [
+              "设备接入规范",
+              "Topic与Schema治理清单",
+              "安全接入和监控基线"
+            ]
+          },
+          {
+            "phase_no": 2,
+            "name": "阶段二：实时数据流与数据底座",
+            "objective": "打通FlowMQ、DataLayers、Microsoft Fabric和知识检索链路。",
+            "deliverables": [
+              "实时数据流主题",
+              "时序与知识数据资产",
+              "客户经营特征数据集"
+            ]
+          },
+          {
+            "phase_no": 3,
+            "name": "阶段三：AI洞察与业务模型",
+            "objective": "构建客户分群、流失预测、异常检测、预测性维护和情绪分析能力。",
+            "deliverables": [
+              "客户分群和风险评分模型",
+              "异常检测与预测性维护模型",
+              "自然语言运营分析与诊断助手"
+            ]
+          },
+          {
+            "phase_no": 4,
+            "name": "阶段四：业务闭环与规模化推广",
+            "objective": "把洞察动作接入Dynamics 365、Teams、工单和客户数据平台并形成闭环。",
+            "deliverables": [
+              "告警工单闭环流程",
+              "客户触达与回写接口",
+              "区域运维模板与自动化处置手册"
+            ]
+          }
+        ]
+      },
+      "speaker_notes": "强调每个阶段的可验证交付物和依赖关系。"
+    },
+    {
+      "slide_no": 8,
+      "type": "summary_next_steps",
+      "title": "价值总结与下一步",
+      "key_message": "把 AI workflow 从一次共创结果推进到可验证、可部署、可运营的闭环方案。",
+      "content_points": [
+        "客户分群覆盖率和标签准确率",
+        "流失预测AUC、召回率和留存转化率",
+        "增购推荐点击率、转化率和服务续费率",
+        "设备在线率、连接成功率、消息延迟和消费者积压",
+        "告警误报率、平均排障时间和工单闭环时长"
+      ],
+      "visual": {
+        "type": "value_next_steps",
+        "data_ref": "success_metrics_and_open_questions",
+        "metrics": [
+          "客户分群覆盖率和标签准确率",
+          "流失预测AUC、召回率和留存转化率",
+          "增购推荐点击率、转化率和服务续费率",
+          "设备在线率、连接成功率、消息延迟和消费者积压",
+          "告警误报率、平均排障时间和工单闭环时长"
+        ],
+        "next_steps": [
+          "客户数据平台的具体产品、接口协议和主数据模型尚未确认。",
+          "全球区域的数据驻留、隐私合规和跨境同步策略尚未确认。",
+          "设备规模、消息吞吐、延迟目标、历史数据量和模型SLA尚未确认。",
+          "Dynamics 365、工单、订阅和供应链系统的现有流程边界尚未确认。"
+        ]
+      },
+      "speaker_notes": "用指标和下一步收束，明确后续需要确认的业务与技术边界。"
+    }
+  ],
+  "coverage": {
+    "card_titles": [
+      "全球客户洞察与精细化运营",
+      "了解客户",
+      "预测客户流失",
+      "设备安全接入",
+      "Kafka生态与企业数据平台集成",
+      "设备日志、故障码与AI数据检索",
+      "时序数据沉淀与运营分析",
+      "实时异常检测与预测性维护",
+      "分析情绪",
+      "AI诊断与运维助手",
+      "自然语言设备运营分析",
+      "生成上下文文本",
+      "告警、工单与业务系统闭环",
+      "对话式智能终端闭环",
+      "全球统一运维与自动化处置"
+    ],
+    "product_names": [
+      "EMQX",
+      "FlowMQ",
+      "DataLayers",
+      "Microsoft Fabric",
+      "Azure AI Search",
+      "Azure Machine Learning",
+      "Azure AI Foundry",
+      "Azure AI Language",
+      "Azure AI Custom Vision",
+      "Power Platform: AI Builder",
+      "Power BI",
+      "Copilot for Power BI",
+      "Microsoft Copilot Studio",
+      "Microsoft 365 Agents SDK",
+      "Microsoft 365 Copilot",
+      "Azure AI Speech",
+      "Dynamics 365 Customer Insights",
+      "Dynamics 365 Supply Chain Management",
+      "Dynamics 365",
+      "Microsoft Teams",
+      "Microsoft Sentinel",
+      "Microsoft Security Copilot",
+      "Microsoft Security Copilt"
+    ],
+    "business_value": [
+      "客户分群覆盖率和标签准确率",
+      "流失预测AUC、召回率和留存转化率",
+      "增购推荐点击率、转化率和服务续费率",
+      "设备在线率、连接成功率、消息延迟和消费者积压",
+      "告警误报率、平均排障时间和工单闭环时长"
+    ],
+    "risks": [
+      "{\"risk\": \"全球设备接入数据质量不一致，影响客户分群和模型预测。\", \"mitigation\": \"建立Topic、Schema、设备身份、区域和产品线标签治理，并在DataLayers和Microsoft Fabric中设置质量校验与缺失补齐规则。\"}",
+      "{\"risk\": \"跨区域实时数据链路延迟或消费者积压导致洞察滞后。\", \"mitigation\": \"用EMQX和FlowMQ监控吞吐、延迟、桥接失败和消费积压，设置分区、限流、重试和区域模板。\"}",
+      "{\"risk\": \"流失预测、增购推荐和异常检测模型准确率不足，业务团队不采纳。\", \"mitigation\": \"用历史售后、订阅、设备行为和触达反馈做闭环训练，按区域和产品线分层评估模型并设置人工审核阈值。\"}",
+      "{\"risk\": \"AI诊断或触达文本存在误导性建议。\", \"mitigation\": \"通过Azure AI Search提供可追溯知识来源，要求关键动作进入Copilot Studio审批流，并记录提示词、引用和执行结果。\"}",
+      "{\"risk\": \"工单、客服、供应链和客户数据平台接口复杂，闭环回写失败。\", \"mitigation\": \"先定义统一事件模型和回写状态机，分阶段对接Dynamics 365、Teams和客户数据平台，设置幂等、重试和死信处理。\"}"
+    ],
+    "next_steps": [
+      "客户数据平台的具体产品、接口协议和主数据模型尚未确认。",
+      "全球区域的数据驻留、隐私合规和跨境同步策略尚未确认。",
+      "设备规模、消息吞吐、延迟目标、历史数据量和模型SLA尚未确认。",
+      "Dynamics 365、工单、订阅和供应链系统的现有流程边界尚未确认。"
+    ]
+  },
+  "source_files": {
+    "cards": "/Users/zhangpeng/Projects/NEW_AIDC/projects/e2e_01_03_2_20260607_235716/scenario-2-4/artifacts/cards.json",
+    "solution": "/Users/zhangpeng/Projects/NEW_AIDC/projects/e2e_01_03_2_20260607_235716/scenario-2-4/artifacts/solution.json",
+    "workflow_context": "/Users/zhangpeng/Projects/NEW_AIDC/projects/e2e_01_03_2_20260607_235716/scenario-2-4/artifacts/workflow_context.md",
+    "architecture_spec": "/Users/zhangpeng/Projects/NEW_AIDC/projects/e2e_01_03_2_20260607_235716/scenario-2-4/artifacts/architecture_spec.md",
+    "architecture_image": "/Users/zhangpeng/Projects/NEW_AIDC/projects/e2e_01_03_2_20260607_235716/scenario-2-4/artifacts/architecture.png"
+  },
+  "generation_notes": [
+    "deck_spec is the canonical slide-ready contract for Stage 03.2.",
+    "Renderer should letterbox non-16:9 architecture images rather than stretching them.",
+    "Coverage lists preserve all recognized cards and products; slides use representative summaries to avoid text overflow."
+  ]
+}

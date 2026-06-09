@@ -1,0 +1,221 @@
+{
+  "image": "/Users/zhangpeng/Projects/NEW_AIDC/artifacts/scenario_images/scenario-2-7.jpg",
+  "catalog": "/Users/zhangpeng/Projects/NEW_AIDC/agents/01card_recognition/card-recognition/all.json",
+  "model": "gpt-5.4",
+  "base_url": "https://aiimage23.services.ai.azure.com/openai/v1",
+  "api_calls_used": 2,
+  "first_pass_recognitions": [
+    {
+      "zone": "1业务场景区",
+      "title_text": "预测风险或欺诈",
+      "visual_order": 1,
+      "confidence": "high",
+      "source": "first_pass"
+    },
+    {
+      "zone": "1业务场景区",
+      "title_text": "安全运营",
+      "visual_order": 2,
+      "confidence": "high",
+      "source": "first_pass"
+    },
+    {
+      "zone": "2输入感知区",
+      "title_text": "IoT 接入安全审计与风险治理",
+      "visual_order": 1,
+      "confidence": "high",
+      "source": "first_pass"
+    },
+    {
+      "zone": "2输入感知区",
+      "title_text": "设备安全接入",
+      "visual_order": 2,
+      "confidence": "high",
+      "source": "first_pass"
+    },
+    {
+      "zone": "2输入感知区",
+      "title_text": "规则引擎与实时数据预处理",
+      "visual_order": 3,
+      "confidence": "high",
+      "source": "first_pass"
+    },
+    {
+      "zone": "3理解分析区",
+      "title_text": "实时异常检测与预测性维护",
+      "visual_order": 1,
+      "confidence": "high",
+      "source": "first_pass"
+    },
+    {
+      "zone": "3理解分析区",
+      "title_text": "时序数据聚合与流量分析",
+      "visual_order": 2,
+      "confidence": "medium",
+      "source": "first_pass"
+    },
+    {
+      "zone": "3理解分析区",
+      "title_text": "识别预测模式",
+      "visual_order": 3,
+      "confidence": "high",
+      "source": "first_pass"
+    },
+    {
+      "zone": "4生成交互区",
+      "title_text": "AI 诊断与运维助手",
+      "visual_order": 1,
+      "confidence": "high",
+      "source": "first_pass"
+    },
+    {
+      "zone": "4生成交互区",
+      "title_text": "生成上下文文本",
+      "visual_order": 2,
+      "confidence": "high",
+      "source": "first_pass"
+    },
+    {
+      "zone": "4生成交互区",
+      "title_text": "自然语言设备流量分析",
+      "visual_order": 3,
+      "confidence": "medium",
+      "source": "first_pass"
+    },
+    {
+      "zone": "5执行闭环区",
+      "title_text": "全域统一运维与自动化处理",
+      "visual_order": 1,
+      "confidence": "high",
+      "source": "first_pass"
+    },
+    {
+      "zone": "5执行闭环区",
+      "title_text": "告警、工单与业务系统闭环",
+      "visual_order": 2,
+      "confidence": "high",
+      "source": "first_pass"
+    },
+    {
+      "zone": "5执行闭环区",
+      "title_text": "对话式智能终端闭环",
+      "visual_order": 3,
+      "confidence": "high",
+      "source": "first_pass"
+    }
+  ],
+  "final_matches": [
+    {
+      "title": "预测风险或欺诈",
+      "zone": "1业务场景区",
+      "score": 1.0,
+      "visual_order": 1,
+      "source": "verification",
+      "raw_title": "预测风险或欺诈"
+    },
+    {
+      "title": "安全运营",
+      "zone": "1业务场景区",
+      "score": 1.0,
+      "visual_order": 2,
+      "source": "verification",
+      "raw_title": "安全运营"
+    },
+    {
+      "title": "loT接入安全审计与风险治理",
+      "zone": "2输入感知区",
+      "score": 1.0,
+      "visual_order": 1,
+      "source": "verification",
+      "raw_title": "loT接入安全审计与风险治理"
+    },
+    {
+      "title": "设备安全接入",
+      "zone": "2输入感知区",
+      "score": 1.0,
+      "visual_order": 2,
+      "source": "verification",
+      "raw_title": "设备安全接入"
+    },
+    {
+      "title": "规则引擎可与实时数据预处理",
+      "zone": "2输入感知区",
+      "score": 1.0,
+      "visual_order": 3,
+      "source": "verification",
+      "raw_title": "规则引擎可与实时数据预处理"
+    },
+    {
+      "title": "实时异常检测与预测性维护",
+      "zone": "3理解分析区",
+      "score": 1.0,
+      "visual_order": 1,
+      "source": "verification",
+      "raw_title": "实时异常检测与预测性维护"
+    },
+    {
+      "title": "时序数据沉淀与运营分析",
+      "zone": "3理解分析区",
+      "score": 1.0,
+      "visual_order": 2,
+      "source": "verification",
+      "raw_title": "时序数据沉淀与运营分析"
+    },
+    {
+      "title": "识别数据模式",
+      "zone": "3理解分析区",
+      "score": 1.0,
+      "visual_order": 3,
+      "source": "verification",
+      "raw_title": "识别数据模式"
+    },
+    {
+      "title": "AI诊断与运维助手",
+      "zone": "4生成交互区",
+      "score": 1.0,
+      "visual_order": 1,
+      "source": "verification",
+      "raw_title": "AI诊断与运维助手"
+    },
+    {
+      "title": "生成上下文文本",
+      "zone": "4生成交互区",
+      "score": 1.0,
+      "visual_order": 2,
+      "source": "verification",
+      "raw_title": "生成上下文文本"
+    },
+    {
+      "title": "自然语言设备运营分析",
+      "zone": "4生成交互区",
+      "score": 1.0,
+      "visual_order": 3,
+      "source": "verification",
+      "raw_title": "自然语言设备运营分析"
+    },
+    {
+      "title": "全球统一运维与自动化处置",
+      "zone": "5执行闭环区",
+      "score": 1.0,
+      "visual_order": 1,
+      "source": "verification",
+      "raw_title": "全球统一运维与自动化处置"
+    },
+    {
+      "title": "告警、工单与业务系统闭环",
+      "zone": "5执行闭环区",
+      "score": 1.0,
+      "visual_order": 2,
+      "source": "verification",
+      "raw_title": "告警、工单与业务系统闭环"
+    },
+    {
+      "title": "对话式智能终端闭环",
+      "zone": "5执行闭环区",
+      "score": 1.0,
+      "visual_order": 3,
+      "source": "verification",
+      "raw_title": "对话式智能终端闭环"
+    }
+  ]
+}

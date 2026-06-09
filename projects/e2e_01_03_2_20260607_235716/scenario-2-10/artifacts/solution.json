@@ -1,0 +1,1347 @@
+{
+  "title": "场景 2.10：非结构化运营数据治理与 AI 知识中台",
+  "summary": "面向说明书、报修单、图片、维修报告和客服记录等非结构化运营资料，建设融合多模态理解、混合检索、RAG问答、智能体诊断和处置经验回写的组织级AI知识中台。",
+  "context": {
+    "industry": "智能设备/制造售后与运营服务（根据卡片中的设备、运维、客服和知识中台语义推断）",
+    "scenario": "非结构化运营数据治理与AI知识中台",
+    "workshop_goal": "将海量运营资料转化为可检索、可问答、可复用、可持续积累的知识资产，并支撑客服、运维和现场诊断。",
+    "pain_points": [
+      "资料分散在说明书、工单、维修报告、图片和客服记录中，难以统一检索。",
+      "设备日志、故障码和现场资料缺少统一语义关联，经验复用依赖人工。",
+      "客服与运维问答缺少可信引用，处置建议难以追溯。",
+      "处置结果没有稳定回写机制，知识库难以持续演进。"
+    ],
+    "desired_outcomes": [
+      "形成可治理的多模态知识资产。",
+      "通过RAG提升问答、诊断和相似案例召回效率。",
+      "将设备实时状态、历史故障、文档知识和工单上下文联动。",
+      "把处置结果与经验回写知识库，形成持续积累。"
+    ],
+    "existing_systems": [
+      "设备接入平台/EMQX",
+      "时序数据与知识底座/DataLayers",
+      "工单与客服系统（未指定，按API集成假设）",
+      "协同入口/Teams或企业门户（未指定）"
+    ],
+    "constraints": [
+      "仅基于识别卡片和workflow_context生成方案。",
+      "不假设未出现在卡片中的核心产品。",
+      "需要保留Microsoft Security Copilt原始卡片拼写，并在假设中说明规范化。"
+    ]
+  },
+  "solution": {
+    "one_sentence_solution": "用Azure AI Foundry、Azure AI Search、DataLayers、EMQX和Copilot入口构建多模态知识中台，让运营资料从“不可检索的文件”变成“可问答、可诊断、可闭环改进的组织知识”。",
+    "business_problem": "非结构化运营资料与设备实时/历史数据割裂，导致客服排障、现场维修、运维复盘和知识沉淀效率低，且难以规模化复用专家经验。",
+    "target_users": [
+      "一线客服",
+      "售后工程师",
+      "设备运维团队",
+      "知识运营/质量管理团队",
+      "区域服务管理者"
+    ],
+    "business_goals": [
+      "缩短问题定位和客服响应时间。",
+      "提高一次解决率和知识复用率。",
+      "降低重复排查和专家依赖。",
+      "建立持续回写、审核、发布的知识治理机制。",
+      "让管理层可量化查看故障趋势、知识缺口和服务效率。"
+    ],
+    "end_to_end_process": {
+      "business_scenarios": {
+        "purpose": "明确AI知识中台服务的核心业务目标：提升知识工作效率并支持上下文决策。",
+        "capabilities": [
+          "智能体处理重复性知识任务",
+          "基于上下文进行服务路径选择与处置建议",
+          "将专家经验转化为可复用知识流程"
+        ],
+        "card_titles": [
+          "生产力",
+          "决策制定"
+        ],
+        "outputs": [
+          "知识中台业务蓝图",
+          "目标用户和服务边界",
+          "关键KPI定义"
+        ]
+      },
+      "input_sensing": {
+        "purpose": "采集并解析多源非结构化资料和设备运行上下文。",
+        "capabilities": [
+          "图片/表单/文档多模态理解",
+          "设备日志、故障码、维修记录与产品手册统一入湖入库",
+          "字段抽取、元数据生成、质量标签和知识切片"
+        ],
+        "card_titles": [
+          "视觉增强的安装、质检与现场诊断",
+          "设备日志、故障码与AI数据检索",
+          "识别和理解表单",
+          "分析图像"
+        ],
+        "outputs": [
+          "结构化字段",
+          "文档切片和向量",
+          "设备上下文索引",
+          "知识治理元数据"
+        ]
+      },
+      "understanding_analysis": {
+        "purpose": "对文本、时序和运营数据进行摘要、模式识别、意图理解和分析沉淀。",
+        "capabilities": [
+          "文本摘要与要点提取",
+          "相似故障和数据模式识别",
+          "意图识别与上下文路由",
+          "设备健康与知识复用分析"
+        ],
+        "card_titles": [
+          "汇总文本",
+          "识别数据模式",
+          "时序数据沉淀与运营分析",
+          "了解用户意图"
+        ],
+        "outputs": [
+          "摘要和标签",
+          "相似案例集合",
+          "用户意图和任务类型",
+          "运营分析看板"
+        ]
+      },
+      "generation_interaction": {
+        "purpose": "通过RAG和智能体生成可信回答、诊断建议和上下文文本。",
+        "capabilities": [
+          "自动问答和引用溯源",
+          "AI诊断与运维助手",
+          "上下文相关回复、报告和处理建议生成"
+        ],
+        "card_titles": [
+          "自动回答",
+          "AI诊断与运维助手",
+          "生成上下文文本"
+        ],
+        "outputs": [
+          "带引用答案",
+          "故障解释",
+          "下一步动作建议",
+          "客服/维修回复草稿"
+        ]
+      },
+      "execution_closed_loop": {
+        "purpose": "将诊断建议转化为工单、控制、告警处置和知识回写。",
+        "capabilities": [
+          "对话式智能终端闭环",
+          "统一运维监控和自动化处置",
+          "处置结果、回执和经验复盘回写知识库"
+        ],
+        "card_titles": [
+          "对话式智能终端闭环",
+          "全球统一运维与自动化处置"
+        ],
+        "outputs": [
+          "工单/通知/控制动作",
+          "审计日志",
+          "经验条目",
+          "知识库更新草稿"
+        ]
+      }
+    },
+    "key_capabilities": [
+      "多模态资料接入与内容理解",
+      "设备日志/故障码/知识文档统一索引",
+      "全文+向量+结构化过滤的混合检索",
+      "RAG自动问答和相似案例召回",
+      "AI诊断与运维建议生成",
+      "自然语言意图识别和对话入口",
+      "处置闭环、审计和知识回写",
+      "运营指标分析与知识治理看板"
+    ],
+    "implementation_plan": [
+      {
+        "name": "阶段1：知识与数据盘点",
+        "objective": "明确资料来源、数据质量、权限边界和首批高价值场景。",
+        "key_tasks": [
+          "梳理说明书、维修报告、客服记录、图片和工单来源。",
+          "定义设备型号、故障码、批次、区域、知识类型等元数据。",
+          "确定知识审核、发布和回写责任人。"
+        ],
+        "deliverables": [
+          "数据源清单",
+          "知识分类与元数据规范",
+          "试点场景范围"
+        ],
+        "dependencies": [
+          "业务和IT提供样本数据",
+          "确认权限与脱敏要求"
+        ]
+      },
+      {
+        "name": "阶段2：多模态解析与知识索引",
+        "objective": "把非结构化资料转成可检索、可治理的数据资产。",
+        "key_tasks": [
+          "接入Azure AI Document Intelligence、Azure AI Vision和Azure AI Content Understanding。",
+          "构建文档切片、Embedding、全文索引和结构化过滤字段。",
+          "将设备日志、故障码和历史维修记录接入DataLayers与Azure AI Search。"
+        ],
+        "deliverables": [
+          "多模态解析流水线",
+          "知识索引",
+          "数据质量报告"
+        ],
+        "dependencies": [
+          "阶段1元数据规范",
+          "可用的历史资料样本"
+        ]
+      },
+      {
+        "name": "阶段3：RAG问答与AI诊断助手",
+        "objective": "上线面向客服、运维和现场工程师的可信问答与诊断能力。",
+        "key_tasks": [
+          "用Azure AI Foundry编排检索、重排、引用和答案生成。",
+          "在Microsoft Copilot Studio或Bot Service中构建对话入口。",
+          "接入EMQX实时状态和DataLayers历史趋势作为诊断上下文。"
+        ],
+        "deliverables": [
+          "知识问答助手",
+          "AI诊断流程",
+          "引用与反馈机制"
+        ],
+        "dependencies": [
+          "可用知识索引",
+          "用户入口和权限体系"
+        ]
+      },
+      {
+        "name": "阶段4：闭环处置与运营治理",
+        "objective": "将处置动作、经验沉淀和运营指标纳入持续改进。",
+        "key_tasks": [
+          "打通工单、告警、通知和设备控制回执。",
+          "建立处置结果回写、专家审核和知识发布流程。",
+          "用Fabric/Power BI建立知识复用率、一次解决率和故障趋势看板。"
+        ],
+        "deliverables": [
+          "闭环工作流",
+          "知识回写机制",
+          "运营治理看板"
+        ],
+        "dependencies": [
+          "业务系统API",
+          "安全审计要求"
+        ]
+      }
+    ],
+    "success_metrics": [
+      "知识检索命中率和有引用回答比例",
+      "客服平均响应时间下降幅度",
+      "一次解决率提升幅度",
+      "相似案例召回准确率",
+      "知识回写审核通过率",
+      "重复问题处理时长下降",
+      "设备故障平均定位时间下降",
+      "高风险告警闭环率"
+    ]
+  },
+  "recognized_cards": [
+    {
+      "title": "生产力",
+      "zone": "1业务场景区",
+      "category": "智能体",
+      "products": [
+        "Azure AI Foundry",
+        "Microsoft 365 Copilot",
+        "Agent Service"
+      ],
+      "solution_role": "定义知识工作提效目标，支撑自动总结、行动项生成和重复任务自动化。"
+    },
+    {
+      "title": "决策制定",
+      "zone": "1业务场景区",
+      "category": "智能体",
+      "products": [
+        "Microsoft 365 Copilot",
+        "Azure AI Foundry",
+        "Agent Service"
+      ],
+      "solution_role": "让智能体基于用户意图、设备状态和检索上下文选择最佳处置路径。"
+    },
+    {
+      "title": "视觉增强的安装、质检与现场诊断",
+      "zone": "2输入感知区",
+      "category": "时序数据与AI数据底座",
+      "products": [
+        "EMQX",
+        "Azure AI Foundry",
+        "Azure AI Vision",
+        "DataLayers",
+        "Azure AI Document Intelligence"
+      ],
+      "solution_role": "把现场图片、设备铭牌、质检照片和维修单纳入多模态理解。"
+    },
+    {
+      "title": "设备日志、故障码与AI数据检索",
+      "zone": "2输入感知区",
+      "category": "时序数据与AI数据底座",
+      "products": [
+        "Azure AI Foundry",
+        "DataLayers",
+        "Azure AI Search"
+      ],
+      "solution_role": "把日志、故障码、手册、FAQ和工单转化为RAG可检索数据资产。"
+    },
+    {
+      "title": "识别和理解表单",
+      "zone": "2输入感知区",
+      "category": "视觉感知",
+      "products": [
+        "Azure AI Document Intelligence",
+        "Azure AI Foundry",
+        "Azure AI Content Understanding",
+        "Power Platform :A Builder"
+      ],
+      "solution_role": "抽取报修单、维修报告、质检单等表单字段。"
+    },
+    {
+      "title": "分析图像",
+      "zone": "2输入感知区",
+      "category": "视觉感知",
+      "products": [
+        "Azure AI Vision",
+        "Azure AI Foundry",
+        "Azure Machine Learning",
+        "Azure AI Content Understanding",
+        "Bing Search API"
+      ],
+      "solution_role": "理解图片内容并生成标签、缺陷线索和诊断上下文。"
+    },
+    {
+      "title": "汇总文本",
+      "zone": "3理解分析区",
+      "category": "文本处理",
+      "products": [
+        "Azure AI Language",
+        "Azure AI Foundry",
+        "Microsoft Copilot Studio",
+        "Microsoft Teams Premium",
+        "Microsoft 365 Agents SDK"
+      ],
+      "solution_role": "对长文档、客服记录和维修报告生成摘要和关键点。"
+    },
+    {
+      "title": "识别数据模式",
+      "zone": "3理解分析区",
+      "category": "数据和预测分析",
+      "products": [
+        "Microsoft Fabric",
+        "Copilot for Power BI",
+        "Azure Machine Learning",
+        "Azure AI Search"
+      ],
+      "solution_role": "发现故障、日志和知识使用中的模式与关联。"
+    },
+    {
+      "title": "时序数据沉淀与运营分析",
+      "zone": "3理解分析区",
+      "category": "时序数据与AI数据底座",
+      "products": [
+        "DataLayers",
+        "Microsoft Fabric",
+        "Power BI"
+      ],
+      "solution_role": "承载设备时序数据、历史事件和运营指标分析。"
+    },
+    {
+      "title": "了解用户意图",
+      "zone": "3理解分析区",
+      "category": "交流",
+      "products": [
+        "Azure AI Bot Service",
+        "Azure AI Foundry",
+        "Azure AI Language",
+        "Microsoft Copilot Studio",
+        "Microsoft 365 Agents SDK"
+      ],
+      "solution_role": "识别客服、运维和现场工程师的问题意图并路由任务。"
+    },
+    {
+      "title": "自动回答",
+      "zone": "4生成交互区",
+      "category": "交流",
+      "products": [
+        "Azure AI Search",
+        "Azure AI Foundry",
+        "Azure AI Bot Service",
+        "Microsoft Copilot Studio",
+        "Microsoft 365 Agents SDK"
+      ],
+      "solution_role": "基于RAG提供即时、带引用的知识问答。"
+    },
+    {
+      "title": "AI诊断与运维助手",
+      "zone": "4生成交互区",
+      "category": "时序数据与AI数据底座",
+      "products": [
+        "EMQX",
+        "Azure AI Foundry",
+        "DataLayers",
+        "Microsoft Copilot Studio"
+      ],
+      "solution_role": "生成故障解释、风险摘要和下一步动作建议。"
+    },
+    {
+      "title": "生成上下文文本",
+      "zone": "4生成交互区",
+      "category": "文本处理",
+      "products": [
+        "Azure AI Foundry",
+        "Azure AI Language",
+        "Microsoft Copilot Studio",
+        "Microsoft 365 Agents SDK",
+        "Microsoft 365 Copilot"
+      ],
+      "solution_role": "生成客服回复、维修说明、复盘摘要和知识条目草稿。"
+    },
+    {
+      "title": "对话式智能终端闭环",
+      "zone": "5执行闭环区",
+      "category": "设备接入与数据治理",
+      "products": [
+        "DataLayers",
+        "Azure AI Foundry",
+        "Azure AI Speech",
+        "Microsoft Copilot Studio",
+        "EMQX"
+      ],
+      "solution_role": "把自然语言指令、权限、设备状态和执行反馈连接成闭环。"
+    },
+    {
+      "title": "全球统一运维与自动化处置",
+      "zone": "5执行闭环区",
+      "category": "设备接入与数据治理",
+      "products": [
+        "FlowMQ",
+        "EMQX",
+        "DataLayers",
+        "Microsoft Security Copilt",
+        "Azure AI Foundry",
+        "Microsoft Sentinel"
+      ],
+      "solution_role": "把跨区域接入治理、安全监控、告警和自动化处置纳入闭环。"
+    }
+  ],
+  "products": [
+    {
+      "name": "Azure AI Foundry",
+      "role": "承载多模态理解、智能体编排、RAG推理与诊断生成的核心AI平台。",
+      "mapped_card_titles": [
+        "生产力",
+        "决策制定",
+        "视觉增强的安装、质检与现场诊断",
+        "设备日志、故障码与AI数据检索",
+        "识别和理解表单",
+        "分析图像",
+        "汇总文本",
+        "了解用户意图",
+        "自动回答",
+        "AI诊断与运维助手",
+        "生成上下文文本",
+        "对话式智能终端闭环",
+        "全球统一运维与自动化处置"
+      ],
+      "layer": "ai_analytics"
+    },
+    {
+      "name": "Microsoft 365 Copilot",
+      "role": "为知识工作者提供组织知识入口和办公协同中的智能助手体验。",
+      "mapped_card_titles": [
+        "生产力",
+        "决策制定",
+        "生成上下文文本"
+      ],
+      "layer": "copilot_interaction"
+    },
+    {
+      "name": "Agent Service",
+      "role": "支撑多智能体任务分解、决策制定和流程自动化编排。",
+      "mapped_card_titles": [
+        "生产力",
+        "决策制定"
+      ],
+      "layer": "ai_analytics"
+    },
+    {
+      "name": "EMQX",
+      "role": "接入设备状态、日志、回执和告警事件，支撑实时消息流与控制链路。",
+      "mapped_card_titles": [
+        "视觉增强的安装、质检与现场诊断",
+        "AI诊断与运维助手",
+        "对话式智能终端闭环",
+        "全球统一运维与自动化处置"
+      ],
+      "layer": "streaming"
+    },
+    {
+      "name": "Azure AI Vision",
+      "role": "解析现场图片、质检照片、设备铭牌和维修图片中的视觉信息。",
+      "mapped_card_titles": [
+        "视觉增强的安装、质检与现场诊断",
+        "分析图像"
+      ],
+      "layer": "ai_analytics"
+    },
+    {
+      "name": "DataLayers",
+      "role": "沉淀时序数据、日志、事件、文档索引与知识资产，提供检索和分析底座。",
+      "mapped_card_titles": [
+        "视觉增强的安装、质检与现场诊断",
+        "设备日志、故障码与AI数据检索",
+        "时序数据沉淀与运营分析",
+        "AI诊断与运维助手",
+        "对话式智能终端闭环",
+        "全球统一运维与自动化处置"
+      ],
+      "layer": "data_platform"
+    },
+    {
+      "name": "Azure AI Document Intelligence",
+      "role": "抽取报修单、维修报告、票据、质检单和说明书中的结构化字段。",
+      "mapped_card_titles": [
+        "视觉增强的安装、质检与现场诊断",
+        "识别和理解表单"
+      ],
+      "layer": "ai_analytics"
+    },
+    {
+      "name": "Azure AI Search",
+      "role": "提供全文检索、向量检索和混合召回，支撑RAG问答与相似案例检索。",
+      "mapped_card_titles": [
+        "设备日志、故障码与AI数据检索",
+        "识别数据模式",
+        "自动回答"
+      ],
+      "layer": "data_platform"
+    },
+    {
+      "name": "Azure AI Content Understanding",
+      "role": "对图片、文本和混合文档进行内容理解与分类抽取。",
+      "mapped_card_titles": [
+        "识别和理解表单",
+        "分析图像"
+      ],
+      "layer": "ai_analytics"
+    },
+    {
+      "name": "Power Platform :A Builder",
+      "role": "用于低代码表单识别和业务应用中的AI抽取能力。",
+      "mapped_card_titles": [
+        "识别和理解表单"
+      ],
+      "layer": "business_application"
+    },
+    {
+      "name": "Azure Machine Learning",
+      "role": "训练和评估分类、异常检测、模式识别和推荐模型。",
+      "mapped_card_titles": [
+        "分析图像",
+        "识别数据模式"
+      ],
+      "layer": "ai_analytics"
+    },
+    {
+      "name": "Bing Search API",
+      "role": "在需要外部公开资料补充时提供受控搜索入口。",
+      "mapped_card_titles": [
+        "分析图像"
+      ],
+      "layer": "business_application"
+    },
+    {
+      "name": "Azure AI Language",
+      "role": "完成文本摘要、意图识别、实体抽取和上下文生成。",
+      "mapped_card_titles": [
+        "汇总文本",
+        "了解用户意图",
+        "生成上下文文本"
+      ],
+      "layer": "ai_analytics"
+    },
+    {
+      "name": "Microsoft Copilot Studio",
+      "role": "构建面向客服、运维和现场工程师的对话式知识助手。",
+      "mapped_card_titles": [
+        "汇总文本",
+        "了解用户意图",
+        "自动回答",
+        "AI诊断与运维助手",
+        "生成上下文文本",
+        "对话式智能终端闭环"
+      ],
+      "layer": "copilot_interaction"
+    },
+    {
+      "name": "Microsoft Teams Premium",
+      "role": "在会议、协同和服务复盘中沉淀摘要与行动项。",
+      "mapped_card_titles": [
+        "汇总文本"
+      ],
+      "layer": "copilot_interaction"
+    },
+    {
+      "name": "Microsoft 365 Agents SDK",
+      "role": "扩展企业智能体能力并接入业务工具。",
+      "mapped_card_titles": [
+        "汇总文本",
+        "了解用户意图",
+        "自动回答",
+        "生成上下文文本"
+      ],
+      "layer": "ai_analytics"
+    },
+    {
+      "name": "Microsoft Fabric",
+      "role": "承接运营数据分析、湖仓建模和跨域报表数据集。",
+      "mapped_card_titles": [
+        "识别数据模式",
+        "时序数据沉淀与运营分析"
+      ],
+      "layer": "data_platform"
+    },
+    {
+      "name": "Copilot for Power BI",
+      "role": "让业务用户用自然语言分析知识库与运营指标。",
+      "mapped_card_titles": [
+        "识别数据模式"
+      ],
+      "layer": "data_platform"
+    },
+    {
+      "name": "Power BI",
+      "role": "呈现设备健康、知识复用率、故障趋势和服务效率看板。",
+      "mapped_card_titles": [
+        "时序数据沉淀与运营分析"
+      ],
+      "layer": "data_platform"
+    },
+    {
+      "name": "Azure AI Bot Service",
+      "role": "提供对话入口和多渠道机器人服务。",
+      "mapped_card_titles": [
+        "了解用户意图",
+        "自动回答"
+      ],
+      "layer": "ai_analytics"
+    },
+    {
+      "name": "Azure AI Speech",
+      "role": "支持语音输入、语音命令和终端交互反馈。",
+      "mapped_card_titles": [
+        "对话式智能终端闭环"
+      ],
+      "layer": "copilot_interaction"
+    },
+    {
+      "name": "FlowMQ",
+      "role": "连接Kafka生态和业务系统，承载告警、工单、处置事件的流转。",
+      "mapped_card_titles": [
+        "全球统一运维与自动化处置"
+      ],
+      "layer": "streaming"
+    },
+    {
+      "name": "Microsoft Security Copilt",
+      "normalized_name": "Microsoft Security Copilot",
+      "role": "对安全告警、接入风险和处置建议进行智能辅助分析。",
+      "mapped_card_titles": [
+        "全球统一运维与自动化处置"
+      ],
+      "layer": "security_operations"
+    },
+    {
+      "name": "Microsoft Sentinel",
+      "role": "统一监控接入、认证、告警和安全事件。",
+      "mapped_card_titles": [
+        "全球统一运维与自动化处置"
+      ],
+      "layer": "security_operations"
+    }
+  ],
+  "architecture": {
+    "overview": "架构以多源资料和设备事件为输入，经多模态理解、知识索引、时序与运营分析、RAG智能体编排和Copilot对话入口，输出可追溯答案、诊断建议、处置动作和知识回写。",
+    "layers": [
+      {
+        "name": "数据源与接入层",
+        "products": [
+          "EMQX",
+          "FlowMQ"
+        ],
+        "capabilities": [
+          "接入设备日志、故障码、告警、控制回执以及业务系统事件。"
+        ]
+      },
+      {
+        "name": "多模态理解层",
+        "products": [
+          "Azure AI Vision",
+          "Azure AI Document Intelligence",
+          "Azure AI Content Understanding",
+          "Azure AI Language"
+        ],
+        "capabilities": [
+          "解析图片、表单、文档和客服文本，生成字段、标签、摘要和实体。"
+        ]
+      },
+      {
+        "name": "知识与数据底座层",
+        "products": [
+          "DataLayers",
+          "Azure AI Search",
+          "Microsoft Fabric"
+        ],
+        "capabilities": [
+          "沉淀时序数据、文档切片、向量索引、全文索引和运营分析数据集。"
+        ]
+      },
+      {
+        "name": "AI与智能体编排层",
+        "products": [
+          "Azure AI Foundry",
+          "Agent Service",
+          "Azure Machine Learning"
+        ],
+        "capabilities": [
+          "执行RAG、意图识别、模型评估、诊断推理和任务编排。"
+        ]
+      },
+      {
+        "name": "交互与业务协同层",
+        "products": [
+          "Microsoft Copilot Studio",
+          "Microsoft 365 Copilot",
+          "Azure AI Bot Service",
+          "Microsoft 365 Agents SDK",
+          "Azure AI Speech",
+          "Microsoft Teams Premium"
+        ],
+        "capabilities": [
+          "提供对话式问答、语音入口、协同沉淀和上下文文本生成。"
+        ]
+      },
+      {
+        "name": "运营治理与安全层",
+        "products": [
+          "Microsoft Sentinel",
+          "Microsoft Security Copilt",
+          "Power BI",
+          "Copilot for Power BI"
+        ],
+        "capabilities": [
+          "监控接入风险、告警处置、知识质量、服务效率和运营趋势。"
+        ]
+      }
+    ],
+    "data_flows": [
+      {
+        "source": "documents",
+        "target": "multimodal",
+        "data_type": "图片、PDF、表单、文本、客服记录",
+        "integration_mode": "批量上传/API/工作流触发",
+        "purpose": "抽取文本、字段、图像标签、实体和摘要。"
+      },
+      {
+        "source": "devices",
+        "target": "emqx",
+        "data_type": "设备日志、故障码、遥测、回执",
+        "integration_mode": "MQTT/Topic/ACL",
+        "purpose": "安全接入实时设备事件并保留可审计链路。"
+      },
+      {
+        "source": "emqx",
+        "target": "datalayers",
+        "data_type": "热数据、事件、告警、控制回执",
+        "integration_mode": "规则引擎/连接器",
+        "purpose": "沉淀时序数据与运行上下文。"
+      },
+      {
+        "source": "multimodal",
+        "target": "datalayers",
+        "data_type": "结构化字段、文档切片、元数据、质量标签",
+        "integration_mode": "数据管道",
+        "purpose": "将非结构化资料转为可治理知识资产。"
+      },
+      {
+        "source": "datalayers",
+        "target": "search",
+        "data_type": "文档切片、向量、全文索引、结构化过滤字段",
+        "integration_mode": "索引同步/Embedding pipeline",
+        "purpose": "支撑RAG、相似案例召回和可追溯检索。"
+      },
+      {
+        "source": "datalayers",
+        "target": "fabric",
+        "data_type": "历史聚合、知识使用指标、设备健康指标",
+        "integration_mode": "湖仓/数据集同步",
+        "purpose": "支撑运营分析、模式识别和管理看板。"
+      },
+      {
+        "source": "search",
+        "target": "foundry",
+        "data_type": "候选知识、相似事件、引用来源",
+        "integration_mode": "RAG检索调用",
+        "purpose": "为诊断、问答和文本生成提供可信上下文。"
+      },
+      {
+        "source": "fabric",
+        "target": "foundry",
+        "data_type": "趋势、异常、模式、指标摘要",
+        "integration_mode": "分析API/语义模型",
+        "purpose": "让智能体结合运营指标做判断。"
+      },
+      {
+        "source": "users",
+        "target": "copilot",
+        "data_type": "自然语言问题、语音命令、处置请求",
+        "integration_mode": "Web/Teams/语音/机器人入口",
+        "purpose": "提供统一问答、诊断和协同入口。"
+      },
+      {
+        "source": "copilot",
+        "target": "foundry",
+        "data_type": "用户意图、会话上下文、权限信息",
+        "integration_mode": "Agent调用",
+        "purpose": "进行意图识别、任务分解和答案生成。"
+      },
+      {
+        "source": "foundry",
+        "target": "closed_loop",
+        "data_type": "诊断建议、工单建议、控制动作、知识更新草稿",
+        "integration_mode": "工作流/API/消息流",
+        "purpose": "推动处置执行并形成反馈。"
+      },
+      {
+        "source": "closed_loop",
+        "target": "datalayers",
+        "data_type": "处置结果、经验总结、回执、复盘结论",
+        "integration_mode": "知识回写/审核发布",
+        "purpose": "持续积累可复用知识资产。"
+      },
+      {
+        "source": "security",
+        "target": "emqx",
+        "data_type": "认证失败、ACL风险、连接异常",
+        "integration_mode": "监控连接器",
+        "purpose": "治理接入安全与跨区域运行风险。"
+      },
+      {
+        "source": "security",
+        "target": "closed_loop",
+        "data_type": "安全告警、修复建议、审计记录",
+        "integration_mode": "SOAR/工单/API",
+        "purpose": "把安全事件纳入统一处置闭环。"
+      }
+    ],
+    "integrations": [
+      "EMQX Topic/ACL与DataLayers数据写入",
+      "Azure AI Search索引同步与RAG检索",
+      "Microsoft Fabric/Power BI运营分析数据集",
+      "Copilot Studio/Bot Service对话入口",
+      "FlowMQ与工单/告警/业务系统事件流集成",
+      "Microsoft Sentinel安全监控与告警联动"
+    ],
+    "security_and_governance": [
+      "按设备、区域、角色和知识等级实施访问控制。",
+      "对RAG回答保留引用来源、检索证据和会话审计。",
+      "对处置动作执行权限校验、灰度控制和回执审计。",
+      "对知识回写建立专家审核、版本管理和质量评分。",
+      "对敏感客服记录和设备日志执行脱敏与最小权限访问。"
+    ],
+    "success_metrics": [
+      "回答引用覆盖率",
+      "知识索引新鲜度",
+      "设备日志接入延迟",
+      "处置闭环率",
+      "告警误报率",
+      "知识回写周期",
+      "检索准确率",
+      "用户满意度"
+    ]
+  },
+  "ppt_brief": {
+    "slides": [
+      {
+        "slide_no": 1,
+        "title": "背景与目标",
+        "key_message": "非结构化运营资料需要沉淀为组织级AI知识资产。",
+        "content_points": [
+          "资料来源覆盖说明书、报修单、图片、维修报告和客服记录。",
+          "目标是可检索、可问答、可复用、可持续积累。",
+          "面向客服、运维、现场工程师和知识运营团队。"
+        ],
+        "visual_suggestion": "业务场景与目标KPI概览。",
+        "speaker_notes": "强调本方案不是单点问答机器人，而是知识治理、RAG和闭环运营的组合。"
+      },
+      {
+        "slide_no": 2,
+        "title": "当前痛点",
+        "key_message": "知识分散、上下文割裂和经验无法回写，是服务效率的核心瓶颈。",
+        "content_points": [
+          "文档、图片、日志、工单缺少统一索引。",
+          "设备状态与历史维修知识难以联动。",
+          "AI回答缺少引用和审计，难以进入生产流程。",
+          "处置经验没有持续进入知识库。"
+        ],
+        "visual_suggestion": "痛点矩阵。",
+        "speaker_notes": "将痛点连接到业务指标：响应时长、一次解决率、专家依赖和复盘效率。"
+      },
+      {
+        "slide_no": 3,
+        "title": "方案总览",
+        "key_message": "以多模态理解和RAG为核心，构建AI知识中台。",
+        "content_points": [
+          "多源资料解析为字段、摘要、标签和知识切片。",
+          "Azure AI Search与DataLayers支持混合检索和时序上下文。",
+          "Azure AI Foundry编排智能体生成带引用答案和诊断建议。",
+          "处置结果回写形成持续学习闭环。"
+        ],
+        "visual_suggestion": "端到端方案鸟瞰图。",
+        "speaker_notes": "说明五个工作区如何串成闭环：业务目标、输入、理解、生成、执行。"
+      },
+      {
+        "slide_no": 4,
+        "title": "关键架构与业务流程",
+        "key_message": "从资料接入到知识回写形成可审计闭环。",
+        "content_points": [
+          "EMQX接入设备事件和执行回执。",
+          "Azure AI多模态能力解析文档、表单和图片。",
+          "DataLayers、Fabric和Azure AI Search承载数据与检索。",
+          "Copilot入口服务客服、运维和现场工程师。"
+        ],
+        "visual_suggestion": "使用architecture.png。",
+        "speaker_notes": "本页放置架构图，突出数据流、调用流和闭环反馈。"
+      },
+      {
+        "slide_no": 5,
+        "title": "实施路径",
+        "key_message": "用四阶段方式从试点知识域稳步走向生产闭环。",
+        "content_points": [
+          "阶段1：知识与数据盘点。",
+          "阶段2：多模态解析与知识索引。",
+          "阶段3：RAG问答与AI诊断助手。",
+          "阶段4：闭环处置与运营治理。"
+        ],
+        "visual_suggestion": "路线图。",
+        "speaker_notes": "建议先选择高频故障或高价值产品线作为试点，降低落地风险。"
+      },
+      {
+        "slide_no": 6,
+        "title": "价值总结",
+        "key_message": "方案同时提升服务效率、知识复用和运营治理能力。",
+        "content_points": [
+          "缩短问题定位和客服响应时间。",
+          "提升一次解决率和专家经验复用率。",
+          "形成可追溯、可审核、可持续更新的知识资产。",
+          "为后续预测性维护和自动化处置奠定基础。"
+        ],
+        "visual_suggestion": "价值指标卡。",
+        "speaker_notes": "用业务语言收束，强调可度量指标和下一步试点建议。"
+      }
+    ]
+  },
+  "architecture_diagram_brief": {
+    "diagram_type": "end_to_end_product_architecture",
+    "products": [
+      "Azure AI Foundry",
+      "Microsoft 365 Copilot",
+      "Agent Service",
+      "EMQX",
+      "Azure AI Vision",
+      "DataLayers",
+      "Azure AI Document Intelligence",
+      "Azure AI Search",
+      "Azure AI Content Understanding",
+      "Power Platform :A Builder",
+      "Azure Machine Learning",
+      "Bing Search API",
+      "Azure AI Language",
+      "Microsoft Copilot Studio",
+      "Microsoft Teams Premium",
+      "Microsoft 365 Agents SDK",
+      "Microsoft Fabric",
+      "Copilot for Power BI",
+      "Power BI",
+      "Azure AI Bot Service",
+      "Azure AI Speech",
+      "FlowMQ",
+      "Microsoft Security Copilt",
+      "Microsoft Sentinel"
+    ],
+    "layers": [
+      {
+        "name": "数据源与接入",
+        "products": [
+          "EMQX",
+          "FlowMQ"
+        ],
+        "nodes": [
+          "documents",
+          "devices",
+          "emqx",
+          "flowmq"
+        ]
+      },
+      {
+        "name": "多模态理解",
+        "products": [
+          "Azure AI Vision",
+          "Azure AI Document Intelligence",
+          "Azure AI Content Understanding",
+          "Azure AI Language"
+        ],
+        "nodes": [
+          "multimodal"
+        ]
+      },
+      {
+        "name": "知识与数据底座",
+        "products": [
+          "DataLayers",
+          "Azure AI Search",
+          "Microsoft Fabric",
+          "Power BI",
+          "Copilot for Power BI"
+        ],
+        "nodes": [
+          "datalayers",
+          "search",
+          "fabric"
+        ]
+      },
+      {
+        "name": "AI智能体",
+        "products": [
+          "Azure AI Foundry",
+          "Agent Service",
+          "Azure Machine Learning"
+        ],
+        "nodes": [
+          "foundry"
+        ]
+      },
+      {
+        "name": "对话与协同",
+        "products": [
+          "Microsoft Copilot Studio",
+          "Microsoft 365 Copilot",
+          "Azure AI Bot Service",
+          "Microsoft 365 Agents SDK",
+          "Azure AI Speech",
+          "Microsoft Teams Premium"
+        ],
+        "nodes": [
+          "users",
+          "copilot"
+        ]
+      },
+      {
+        "name": "安全与闭环",
+        "products": [
+          "Microsoft Sentinel",
+          "Microsoft Security Copilt"
+        ],
+        "nodes": [
+          "security",
+          "closed_loop"
+        ]
+      }
+    ],
+    "nodes": [
+      {
+        "id": "users",
+        "name": "客服、运维、现场工程师、知识运营人员",
+        "type": "users",
+        "products": []
+      },
+      {
+        "id": "documents",
+        "name": "说明书、报修单、维修报告、客服记录、质检单、图片",
+        "type": "unstructured_sources",
+        "products": []
+      },
+      {
+        "id": "devices",
+        "name": "设备与终端日志/故障码/状态回执",
+        "type": "device_data_sources",
+        "products": [
+          "EMQX"
+        ]
+      },
+      {
+        "id": "emqx",
+        "name": "EMQX",
+        "type": "streaming_gateway",
+        "products": [
+          "EMQX"
+        ]
+      },
+      {
+        "id": "flowmq",
+        "name": "FlowMQ",
+        "type": "streaming_integration",
+        "products": [
+          "FlowMQ"
+        ]
+      },
+      {
+        "id": "multimodal",
+        "name": "多模态内容理解服务",
+        "type": "ai_service",
+        "products": [
+          "Azure AI Vision",
+          "Azure AI Document Intelligence",
+          "Azure AI Content Understanding",
+          "Azure AI Language"
+        ]
+      },
+      {
+        "id": "datalayers",
+        "name": "DataLayers 知识与时序数据底座",
+        "type": "data_store",
+        "products": [
+          "DataLayers"
+        ]
+      },
+      {
+        "id": "fabric",
+        "name": "Microsoft Fabric / Power BI 分析层",
+        "type": "analytics",
+        "products": [
+          "Microsoft Fabric",
+          "Power BI",
+          "Copilot for Power BI"
+        ]
+      },
+      {
+        "id": "search",
+        "name": "Azure AI Search 混合检索索引",
+        "type": "search_index",
+        "products": [
+          "Azure AI Search"
+        ]
+      },
+      {
+        "id": "foundry",
+        "name": "Azure AI Foundry + Agent Service",
+        "type": "agent_orchestration",
+        "products": [
+          "Azure AI Foundry",
+          "Agent Service",
+          "Azure Machine Learning"
+        ]
+      },
+      {
+        "id": "copilot",
+        "name": "Copilot 对话与协同入口",
+        "type": "copilot_interaction",
+        "products": [
+          "Microsoft Copilot Studio",
+          "Microsoft 365 Copilot",
+          "Azure AI Bot Service",
+          "Microsoft 365 Agents SDK",
+          "Azure AI Speech",
+          "Microsoft Teams Premium"
+        ]
+      },
+      {
+        "id": "security",
+        "name": "安全监控与治理",
+        "type": "security_operations",
+        "products": [
+          "Microsoft Sentinel",
+          "Microsoft Security Copilt"
+        ]
+      },
+      {
+        "id": "closed_loop",
+        "name": "处置闭环与知识回写",
+        "type": "closed_loop",
+        "products": [
+          "EMQX",
+          "FlowMQ",
+          "DataLayers",
+          "Microsoft Copilot Studio"
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "source": "documents",
+        "target": "multimodal",
+        "data_type": "图片、PDF、表单、文本、客服记录",
+        "integration_mode": "批量上传/API/工作流触发",
+        "purpose": "抽取文本、字段、图像标签、实体和摘要。"
+      },
+      {
+        "source": "devices",
+        "target": "emqx",
+        "data_type": "设备日志、故障码、遥测、回执",
+        "integration_mode": "MQTT/Topic/ACL",
+        "purpose": "安全接入实时设备事件并保留可审计链路。"
+      },
+      {
+        "source": "emqx",
+        "target": "datalayers",
+        "data_type": "热数据、事件、告警、控制回执",
+        "integration_mode": "规则引擎/连接器",
+        "purpose": "沉淀时序数据与运行上下文。"
+      },
+      {
+        "source": "multimodal",
+        "target": "datalayers",
+        "data_type": "结构化字段、文档切片、元数据、质量标签",
+        "integration_mode": "数据管道",
+        "purpose": "将非结构化资料转为可治理知识资产。"
+      },
+      {
+        "source": "datalayers",
+        "target": "search",
+        "data_type": "文档切片、向量、全文索引、结构化过滤字段",
+        "integration_mode": "索引同步/Embedding pipeline",
+        "purpose": "支撑RAG、相似案例召回和可追溯检索。"
+      },
+      {
+        "source": "datalayers",
+        "target": "fabric",
+        "data_type": "历史聚合、知识使用指标、设备健康指标",
+        "integration_mode": "湖仓/数据集同步",
+        "purpose": "支撑运营分析、模式识别和管理看板。"
+      },
+      {
+        "source": "search",
+        "target": "foundry",
+        "data_type": "候选知识、相似事件、引用来源",
+        "integration_mode": "RAG检索调用",
+        "purpose": "为诊断、问答和文本生成提供可信上下文。"
+      },
+      {
+        "source": "fabric",
+        "target": "foundry",
+        "data_type": "趋势、异常、模式、指标摘要",
+        "integration_mode": "分析API/语义模型",
+        "purpose": "让智能体结合运营指标做判断。"
+      },
+      {
+        "source": "users",
+        "target": "copilot",
+        "data_type": "自然语言问题、语音命令、处置请求",
+        "integration_mode": "Web/Teams/语音/机器人入口",
+        "purpose": "提供统一问答、诊断和协同入口。"
+      },
+      {
+        "source": "copilot",
+        "target": "foundry",
+        "data_type": "用户意图、会话上下文、权限信息",
+        "integration_mode": "Agent调用",
+        "purpose": "进行意图识别、任务分解和答案生成。"
+      },
+      {
+        "source": "foundry",
+        "target": "closed_loop",
+        "data_type": "诊断建议、工单建议、控制动作、知识更新草稿",
+        "integration_mode": "工作流/API/消息流",
+        "purpose": "推动处置执行并形成反馈。"
+      },
+      {
+        "source": "closed_loop",
+        "target": "datalayers",
+        "data_type": "处置结果、经验总结、回执、复盘结论",
+        "integration_mode": "知识回写/审核发布",
+        "purpose": "持续积累可复用知识资产。"
+      },
+      {
+        "source": "security",
+        "target": "emqx",
+        "data_type": "认证失败、ACL风险、连接异常",
+        "integration_mode": "监控连接器",
+        "purpose": "治理接入安全与跨区域运行风险。"
+      },
+      {
+        "source": "security",
+        "target": "closed_loop",
+        "data_type": "安全告警、修复建议、审计记录",
+        "integration_mode": "SOAR/工单/API",
+        "purpose": "把安全事件纳入统一处置闭环。"
+      }
+    ],
+    "external_systems": [
+      "工单系统（未指定，按API/事件流集成）",
+      "客服系统（未指定，按会话与知识检索集成）",
+      "企业身份与权限系统（未指定，按RBAC/SSO集成）"
+    ],
+    "security_and_governance_boundaries": [
+      "设备接入安全边界：证书、ACL、Topic规范和连接审计。",
+      "知识访问边界：按角色、区域、产品线和敏感等级控制检索。",
+      "AI回答治理边界：引用来源、内容安全、人工审核和反馈评分。",
+      "处置动作边界：权限校验、动作确认、回执审计和失败回滚。"
+    ],
+    "legend": [
+      "实线箭头表示主要数据/调用流。",
+      "虚线箭头表示监控、审计和反馈回写。",
+      "蓝色节点表示Azure/Microsoft AI与数据服务。",
+      "绿色节点表示EMQ/DataLayers消息与数据底座。"
+    ],
+    "must_include_card_titles": [
+      "生产力",
+      "决策制定",
+      "视觉增强的安装、质检与现场诊断",
+      "设备日志、故障码与AI数据检索",
+      "识别和理解表单",
+      "分析图像",
+      "汇总文本",
+      "识别数据模式",
+      "时序数据沉淀与运营分析",
+      "了解用户意图",
+      "自动回答",
+      "AI诊断与运维助手",
+      "生成上下文文本",
+      "对话式智能终端闭环",
+      "全球统一运维与自动化处置"
+    ],
+    "split_recommendation": {
+      "mode": "single_diagram",
+      "reason": "当前方案可在一张16:9技术架构图中表达端到端链路；细化实施时可拆分数据治理、RAG和闭环处置子图。"
+    }
+  },
+  "risks": [
+    {
+      "risk": "历史文档格式复杂、图片质量不稳定，影响抽取准确率。",
+      "mitigation": "建立样本评估集、置信度阈值、人工复核队列和持续标注机制。"
+    },
+    {
+      "risk": "RAG召回到过期或不适用知识，导致错误建议。",
+      "mitigation": "引入版本、适用产品、区域、固件、有效期和引用评分过滤，并强制展示来源。"
+    },
+    {
+      "risk": "设备控制或处置建议进入闭环后存在误操作风险。",
+      "mitigation": "对高风险动作设置权限校验、二次确认、灰度执行、回执审计和回滚策略。"
+    },
+    {
+      "risk": "设备日志、工单和客服系统接口差异大，集成周期不可控。",
+      "mitigation": "先以高频数据源试点，定义标准事件模型，再逐步扩展连接器。"
+    },
+    {
+      "risk": "客服记录和维修报告可能包含敏感信息。",
+      "mitigation": "接入前执行脱敏、分级授权、审计留痕和最小权限策略。"
+    },
+    {
+      "risk": "知识回写缺少治理会造成重复、冲突或低质量内容。",
+      "mitigation": "建立知识条目模板、专家审核、去重合并、质量评分和生命周期管理。"
+    }
+  ],
+  "assumptions": [
+    "行业按智能设备/制造售后与运营服务推断，因为卡片包含设备日志、EMQX、DataLayers、现场诊断和全球运维。",
+    "工单系统、客服系统和身份系统未在卡片中指定，方案仅按外部系统通过API或事件流集成处理。",
+    "默认先做单一产品线或高频故障域试点，再扩展到全球区域和更多知识类型。",
+    "卡片中的“Microsoft Security Copilt”保留在cards和products原始名称中，在架构展示时规范化为“Microsoft Security Copilot”。",
+    "卡片中的“loT”按原始文本保留，语义上按IoT设备场景理解。"
+  ],
+  "open_questions": [
+    "首批试点产品线、区域和高频故障清单尚未指定。",
+    "现有工单、客服、文档管理和身份权限系统名称尚未指定。",
+    "知识审核角色、发布SLA和AI答案责任边界需要在试点启动时确认。"
+  ]
+}

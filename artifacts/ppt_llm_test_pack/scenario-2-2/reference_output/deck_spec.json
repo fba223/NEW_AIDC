@@ -1,0 +1,526 @@
+{
+  "schema_version": "aidc.deck_spec.v1",
+  "scenario": {
+    "id": "scenario-2-2",
+    "title": "场景 2.2：一套消息底座贯通设备、数据平台与业务系统",
+    "summary": "以 FlowMQ + EMQX 为统一消息底座，用一份消息流同时喂给 Kafka 分析管道、AMQP 业务系统和 MQTT 设备控制链路，终结多套 Broker 并存的碎片化局面。",
+    "audience": "客户管理层、设备平台负责人、数据/AI 团队和售后服务负责人",
+    "presentation_goal": "用卡片共创一套端到端方案，说明如何终结多套 Broker 并存、打通设备数据、分析平台和业务闭环。",
+    "duration_minutes": 20
+  },
+  "deck": {
+    "format": "ppt169",
+    "language": "zh-CN",
+    "slide_count": 8,
+    "style": "clean enterprise consulting / presales",
+    "theme": {
+      "primary": "14213D",
+      "secondary": "0F766E",
+      "accent": "F59E0B",
+      "light": "E0F2F1",
+      "bg": "F8FAFC"
+    },
+    "fonts": {
+      "zh": "Microsoft YaHei",
+      "en": "Arial"
+    }
+  },
+  "assets": {
+    "architecture_image_path": "/Users/zhangpeng/Projects/NEW_AIDC/projects/e2e_01_03_2_20260607_235716/scenario-2-2/artifacts/architecture.png",
+    "architecture_image": {
+      "exists": true,
+      "width": 1792,
+      "height": 1008,
+      "aspect_ratio": 1.7778
+    },
+    "logo_path": null,
+    "brand_assets": []
+  },
+  "slides": [
+    {
+      "slide_no": 1,
+      "type": "cover",
+      "title": "一套消息底座贯通设备、数据平台与业务系统",
+      "key_message": "用 FlowMQ + EMQX 汇聚并治理全球设备消息，再把同一条实时消息流分发给数据分析、AI 诊断、业务工单和设备控制链路。",
+      "content_points": [
+        "场景 2.2：一套消息底座贯通设备、数据平台与业务系统",
+        "以 FlowMQ + EMQX 为统一消息底座，用一份消息流同时喂给 Kafka 分析管道、AMQP 业务系统和 MQTT 设备控制链路，终结多套 Broker 并存的碎片化局面。",
+        "用卡片共创一套端到端方案，说明如何终结多套 Broker 并存、打通设备数据、分析平台和业务闭环。"
+      ],
+      "visual": {
+        "type": "title_system",
+        "data_ref": "scenario"
+      },
+      "speaker_notes": "开场先对齐场景和目标：以 FlowMQ + EMQX 作为统一消息底座，将全球设备消息一次接入、统一治理，并同时供 Kafka 分析管道、AMQP 业务系统和 MQTT 设备控制链路消费；异常、告警和工单结果再回写消息流，形成设备运营闭环。"
+    },
+    {
+      "slide_no": 2,
+      "type": "demand_summary",
+      "title": "输入卡片与需求摘要",
+      "key_message": "15 张卡片共同构成从业务牵引到执行闭环的 AI workflow。",
+      "content_points": [
+        "业务牵引: 全球客户洞察与精细化运营, 全球备件、库存与履约优化",
+        "输入感知: 多协议与多消息模式统一, Kafka生态与企业数据平台集成, 规则引擎可与实时数据预处理",
+        "理解分析: 时序数据沉淀与运营分析, 实时异常检测与预测性维护, 识别数据模式",
+        "生成交互: AI诊断与运维助手, 自然语言设备运营分析, 自动回答",
+        "执行闭环: 告警、工单与业务系统闭环, 全球统一运维与自动化处置, 对话式智能终端闭环"
+      ],
+      "visual": {
+        "type": "zone_cards",
+        "data_ref": "recognized_cards_by_zone",
+        "items": [
+          {
+            "zone": "1业务场景区",
+            "label": "业务牵引",
+            "count": 2,
+            "card_titles": [
+              "全球客户洞察与精细化运营",
+              "全球备件、库存与履约优化"
+            ]
+          },
+          {
+            "zone": "2输入感知区",
+            "label": "输入感知",
+            "count": 4,
+            "card_titles": [
+              "多协议与多消息模式统一",
+              "Kafka生态与企业数据平台集成",
+              "规则引擎可与实时数据预处理",
+              "设备安全接入"
+            ]
+          },
+          {
+            "zone": "3理解分析区",
+            "label": "理解分析",
+            "count": 3,
+            "card_titles": [
+              "时序数据沉淀与运营分析",
+              "实时异常检测与预测性维护",
+              "识别数据模式"
+            ]
+          },
+          {
+            "zone": "4生成交互区",
+            "label": "生成交互",
+            "count": 3,
+            "card_titles": [
+              "AI诊断与运维助手",
+              "自然语言设备运营分析",
+              "自动回答"
+            ]
+          },
+          {
+            "zone": "5执行闭环区",
+            "label": "执行闭环",
+            "count": 3,
+            "card_titles": [
+              "告警、工单与业务系统闭环",
+              "全球统一运维与自动化处置",
+              "对话式智能终端闭环"
+            ]
+          }
+        ]
+      },
+      "speaker_notes": "这一页不逐张解释卡片，而是说明卡片组合出来的业务路径。"
+    },
+    {
+      "slide_no": 3,
+      "type": "pain_goals",
+      "title": "当前痛点与转型目标",
+      "key_message": "企业同时维护设备接入 Broker、Kafka 分析管道、AMQP 业务消息和 MQTT 控制链路，导致消息重复、状态割裂、故障处置慢、数据治理成本高。",
+      "content_points": [
+        "MQTT、Kafka、AMQP 链路割裂，重复建设连接器和桥接程序。",
+        "设备遥测、告警、工单和控制指令分散在不同系统，难以形成闭环。",
+        "全球设备接入需要认证授权、Topic 隔离、连接审计和高可用治理。",
+        "数据平台、AI 模型和业务系统对实时消息的消费口径不一致。",
+        "一份设备消息流同时服务分析、业务和控制。"
+      ],
+      "visual": {
+        "type": "pain_goal_split",
+        "data_ref": "context",
+        "pain_points": [
+          "MQTT、Kafka、AMQP 链路割裂，重复建设连接器和桥接程序。",
+          "设备遥测、告警、工单和控制指令分散在不同系统，难以形成闭环。",
+          "全球设备接入需要认证授权、Topic 隔离、连接审计和高可用治理。",
+          "数据平台、AI 模型和业务系统对实时消息的消费口径不一致。"
+        ],
+        "desired_outcomes": [
+          "一份设备消息流同时服务分析、业务和控制。",
+          "统一设备安全接入、实时预处理、时序沉淀、AI 诊断和业务工单闭环。",
+          "降低 Broker 与数据管道运维成本，提高告警处置和预测维护效率。"
+        ]
+      },
+      "speaker_notes": "用业务现状解释为什么需要这套 workflow，而不是直接进入产品堆叠。"
+    },
+    {
+      "slide_no": 4,
+      "type": "solution_overview",
+      "title": "方案总览",
+      "key_message": "用 FlowMQ + EMQX 汇聚并治理全球设备消息，再把同一条实时消息流分发给数据分析、AI 诊断、业务工单和设备控制链路。",
+      "content_points": [
+        "统一多协议消息底座",
+        "设备安全接入与连接治理",
+        "实时规则预处理和消息路由",
+        "时序数据沉淀与运营分析",
+        "AI 异常检测与预测性维护"
+      ],
+      "visual": {
+        "type": "process_flow",
+        "data_ref": "solution.end_to_end_process",
+        "items": [
+          {
+            "zone": "1业务场景区",
+            "label": "业务牵引",
+            "purpose": "明确设备经营与供应链优化两个业务牵引场景。",
+            "card_titles": [
+              "全球客户洞察与精细化运营",
+              "全球备件、库存与履约优化"
+            ],
+            "outputs": [
+              "运营指标体系",
+              "备件与履约优化目标"
+            ]
+          },
+          {
+            "zone": "2输入感知区",
+            "label": "输入感知",
+            "purpose": "统一接入、治理并路由来自全球设备和业务系统的实时消息。",
+            "card_titles": [
+              "多协议与多消息模式统一",
+              "Kafka生态与企业数据平台集成",
+              "规则引擎可与实时数据预处理",
+              "设备安全接入"
+            ],
+            "outputs": [
+              "统一实时消息流",
+              "规范化设备事件",
+              "安全审计日志"
+            ]
+          },
+          {
+            "zone": "3理解分析区",
+            "label": "理解分析",
+            "purpose": "把实时消息转为可分析、可训练、可查询的数据资产。",
+            "card_titles": [
+              "时序数据沉淀与运营分析",
+              "实时异常检测与预测性维护",
+              "识别数据模式"
+            ],
+            "outputs": [
+              "异常评分",
+              "预测维护告警",
+              "运营分析数据集"
+            ]
+          },
+          {
+            "zone": "4生成交互区",
+            "label": "生成交互",
+            "purpose": "为运营与售后人员生成诊断建议、自然语言分析和自动答案。",
+            "card_titles": [
+              "AI诊断与运维助手",
+              "自然语言设备运营分析",
+              "自动回答"
+            ],
+            "outputs": [
+              "诊断建议",
+              "运营问答结果",
+              "处置建议"
+            ]
+          },
+          {
+            "zone": "5执行闭环区",
+            "label": "执行闭环",
+            "purpose": "将告警、工单、自动化处置和设备控制结果回写消息流。",
+            "card_titles": [
+              "告警、工单与业务系统闭环",
+              "全球统一运维与自动化处置",
+              "对话式智能终端闭环"
+            ],
+            "outputs": [
+              "工单闭环记录",
+              "控制指令与执行回执",
+              "安全与运维审计"
+            ]
+          }
+        ]
+      },
+      "speaker_notes": "按五个使用区讲清从输入到闭环的端到端流向。"
+    },
+    {
+      "slide_no": 5,
+      "type": "product_mapping",
+      "title": "产品与能力映射",
+      "key_message": "每个产品承担明确层次职责，让方案围绕业务闭环展开，而不是泛化堆叠。",
+      "content_points": [
+        "设备接入: EMQX",
+        "实时消息: FlowMQ",
+        "数据底座: DataLayers, Microsoft Fabric, Power BI",
+        "AI 与分析: Azure AI Foundry, Azure AI Search, Azure Machine Learning",
+        "Copilot 交互: Azure AI Bot Service, Azure AI Speech, Copilot for Power BI, Microsoft 365 Agents SDK"
+      ],
+      "visual": {
+        "type": "product_layer_matrix",
+        "data_ref": "products",
+        "items": [
+          {
+            "layer": "device_connectivity",
+            "label": "设备接入",
+            "products": [
+              "EMQX"
+            ],
+            "role": "设备 MQTT 接入、Topic 治理、规则引擎和消息桥接核心。"
+          },
+          {
+            "layer": "streaming",
+            "label": "实时消息",
+            "products": [
+              "FlowMQ"
+            ],
+            "role": "统一消息流的 Kafka/AMQP/MQTT 兼容消息底座和路由枢纽。"
+          },
+          {
+            "layer": "data_platform",
+            "label": "数据底座",
+            "products": [
+              "DataLayers",
+              "Microsoft Fabric",
+              "Power BI"
+            ],
+            "role": "时序数据沉淀、设备运行数据治理和历史分析底座。；企业数据平台、流式/批式分析、特征工程和 BI 数据集。"
+          },
+          {
+            "layer": "ai_analytics",
+            "label": "AI 与分析",
+            "products": [
+              "Azure AI Foundry",
+              "Azure AI Search",
+              "Azure Machine Learning"
+            ],
+            "role": "智能体、诊断助手和生成式 AI 能力编排。；知识库、历史工单和设备文档检索。"
+          },
+          {
+            "layer": "copilot_interaction",
+            "label": "Copilot 交互",
+            "products": [
+              "Azure AI Bot Service",
+              "Azure AI Speech",
+              "Copilot for Power BI",
+              "Microsoft 365 Agents SDK",
+              "Microsoft Copilot Studio"
+            ],
+            "role": "自动问答和多渠道机器人承载。；语音输入、语音指令和终端交互能力。"
+          },
+          {
+            "layer": "business_application",
+            "label": "业务应用",
+            "products": [
+              "Dynamics 365",
+              "Dynamics 365 Supply Chain Management",
+              "Microsoft Teams"
+            ],
+            "role": "工单、客户服务和业务闭环系统。；备件、库存、采购和履约计划的业务执行系统。"
+          },
+          {
+            "layer": "security_operations",
+            "label": "安全运营",
+            "products": [
+              "Microsoft Security Copilot",
+              "Microsoft Sentinel"
+            ],
+            "role": "安全运营智能分析与处置建议。；连接审计、安全事件检测和威胁响应。"
+          }
+        ]
+      },
+      "speaker_notes": "把产品映射到职责层，强调保留卡片产品和实际落地角色。"
+    },
+    {
+      "slide_no": 6,
+      "type": "architecture",
+      "title": "技术架构图",
+      "key_message": "架构以全球设备为源头，经 EMQX 完成安全接入和规则预处理，再进入 FlowMQ 形成统一消息流；同一消息流分别以 Kafka、AMQP、MQTT 模式服务数据平台、业务系统和设备控制，分析与工单结果回写消息流。",
+      "content_points": [
+        "方案标题：一套消息底座贯通设备、数据平台与业务系统",
+        "业务场景：场景 2.2：一套消息底座贯通设备、数据平台与业务系统",
+        "图类型：end_to_end_product_architecture",
+        "图像输出：`/Users/zhangpeng/Projects/NEW_AIDC/projects/e2e_01_03_2_20260607_235716/scenario-2-2/artifacts/architecture.png`"
+      ],
+      "visual": {
+        "type": "architecture_image",
+        "image_path": "/Users/zhangpeng/Projects/NEW_AIDC/projects/e2e_01_03_2_20260607_235716/scenario-2-2/artifacts/architecture.png",
+        "data_ref": "architecture.png"
+      },
+      "speaker_notes": "架构图页只讲关键连接、边界和反馈回路，避免逐节点朗读。"
+    },
+    {
+      "slide_no": 7,
+      "type": "roadmap",
+      "title": "实施路径",
+      "key_message": "从 MVP 验证到规模化推广，分阶段降低集成和运营风险。",
+      "content_points": [
+        "阶段 1：消息底座与接入治理: 建立 EMQX + FlowMQ 的统一消息入口。",
+        "阶段 2：数据平台与实时分析接入: 让 Kafka 分析管道和数据平台直接消费统一消息流。",
+        "阶段 3：AI 诊断与预测维护: 形成异常检测、预测维护和知识问答能力。",
+        "阶段 4：业务闭环与自动化处置: 把告警、工单、协同和设备控制接入同一消息回路。",
+        "阶段 5：全球化推广与治理运营: 扩展到多区域、多产品线和安全运营场景。"
+      ],
+      "visual": {
+        "type": "roadmap",
+        "data_ref": "solution.implementation_plan",
+        "items": [
+          {
+            "phase_no": 1,
+            "name": "阶段 1：消息底座与接入治理",
+            "objective": "建立 EMQX + FlowMQ 的统一消息入口。",
+            "deliverables": [
+              "消息主题规范",
+              "接入安全策略",
+              "统一消息流 POC"
+            ]
+          },
+          {
+            "phase_no": 2,
+            "name": "阶段 2：数据平台与实时分析接入",
+            "objective": "让 Kafka 分析管道和数据平台直接消费统一消息流。",
+            "deliverables": [
+              "时序数据集",
+              "运营看板",
+              "数据质量校验规则"
+            ]
+          },
+          {
+            "phase_no": 3,
+            "name": "阶段 3：AI 诊断与预测维护",
+            "objective": "形成异常检测、预测维护和知识问答能力。",
+            "deliverables": [
+              "异常检测模型",
+              "诊断助手",
+              "知识库问答服务"
+            ]
+          },
+          {
+            "phase_no": 4,
+            "name": "阶段 4：业务闭环与自动化处置",
+            "objective": "把告警、工单、协同和设备控制接入同一消息回路。",
+            "deliverables": [
+              "告警工单闭环",
+              "设备控制回执链路",
+              "运维审计报表"
+            ]
+          },
+          {
+            "phase_no": 5,
+            "name": "阶段 5：全球化推广与治理运营",
+            "objective": "扩展到多区域、多产品线和安全运营场景。",
+            "deliverables": [
+              "全球推广模板",
+              "安全运营规则",
+              "SLA 与成本看板"
+            ]
+          }
+        ]
+      },
+      "speaker_notes": "强调每个阶段的可验证交付物和依赖关系。"
+    },
+    {
+      "slide_no": 8,
+      "type": "summary_next_steps",
+      "title": "价值总结与下一步",
+      "key_message": "把 AI workflow 从一次共创结果推进到可验证、可部署、可运营的闭环方案。",
+      "content_points": [
+        "Broker/连接器数量减少 30%-50%",
+        "告警到工单创建时延降至分钟级",
+        "关键设备异常提前识别率提升",
+        "设备数据进入分析平台的端到端延迟降低",
+        "工单状态回写完整率达到 95% 以上"
+      ],
+      "visual": {
+        "type": "value_next_steps",
+        "data_ref": "success_metrics_and_open_questions",
+        "metrics": [
+          "Broker/连接器数量减少 30%-50%",
+          "告警到工单创建时延降至分钟级",
+          "关键设备异常提前识别率提升",
+          "设备数据进入分析平台的端到端延迟降低",
+          "工单状态回写完整率达到 95% 以上"
+        ],
+        "next_steps": [
+          "实际设备规模、峰值 TPS、消息保留周期和跨区域部署要求待确认。",
+          "工单系统中 Dynamics 365 的具体模块、字段映射和审批策略待确认。",
+          "设备控制动作的风险等级、权限模型和人工确认边界待确认。"
+        ]
+      },
+      "speaker_notes": "用指标和下一步收束，明确后续需要确认的业务与技术边界。"
+    }
+  ],
+  "coverage": {
+    "card_titles": [
+      "全球客户洞察与精细化运营",
+      "全球备件、库存与履约优化",
+      "多协议与多消息模式统一",
+      "Kafka生态与企业数据平台集成",
+      "规则引擎可与实时数据预处理",
+      "设备安全接入",
+      "时序数据沉淀与运营分析",
+      "实时异常检测与预测性维护",
+      "识别数据模式",
+      "AI诊断与运维助手",
+      "自然语言设备运营分析",
+      "自动回答",
+      "告警、工单与业务系统闭环",
+      "全球统一运维与自动化处置",
+      "对话式智能终端闭环"
+    ],
+    "product_names": [
+      "Azure AI Foundry",
+      "Azure AI Search",
+      "Azure Machine Learning",
+      "Dynamics 365",
+      "Dynamics 365 Supply Chain Management",
+      "Microsoft Teams",
+      "Azure AI Bot Service",
+      "Azure AI Speech",
+      "Copilot for Power BI",
+      "Microsoft 365 Agents SDK",
+      "Microsoft Copilot Studio",
+      "DataLayers",
+      "Microsoft Fabric",
+      "Power BI",
+      "EMQX",
+      "Microsoft Security Copilot",
+      "Microsoft Sentinel",
+      "FlowMQ",
+      "Microsoft Security Copilt"
+    ],
+    "business_value": [
+      "Broker/连接器数量减少 30%-50%",
+      "告警到工单创建时延降至分钟级",
+      "关键设备异常提前识别率提升",
+      "设备数据进入分析平台的端到端延迟降低",
+      "工单状态回写完整率达到 95% 以上"
+    ],
+    "risks": [
+      "{\"risk\": \"历史设备 Topic 与消息格式不一致，影响统一消费。\", \"mitigation\": \"先定义规范化事件模型，通过 EMQX 规则引擎补齐字段并建立数据质量校验。\"}",
+      "{\"risk\": \"Kafka、AMQP、MQTT 三类下游消费速率不同，可能造成背压和消息堆积。\", \"mitigation\": \"按消费组设置隔离、重试、死信和限流策略，关键链路建立延迟与堆积监控。\"}",
+      "{\"risk\": \"AI 异常检测误报或漏报影响工单效率。\", \"mitigation\": \"模型上线初期采用人工确认阈值、反馈标注和灰度发布，持续回写工单结果优化模型。\"}",
+      "{\"risk\": \"设备控制指令通过对话入口触发，存在误操作风险。\", \"mitigation\": \"对高风险控制动作增加权限校验、二次确认、审批流和可追溯审计。\"}",
+      "{\"risk\": \"全球设备接入涉及区域合规、证书管理和安全审计复杂度。\", \"mitigation\": \"按区域建立证书轮换、Topic 隔离、日志留存和 Sentinel 安全监控基线。\"}"
+    ],
+    "next_steps": [
+      "实际设备规模、峰值 TPS、消息保留周期和跨区域部署要求待确认。",
+      "工单系统中 Dynamics 365 的具体模块、字段映射和审批策略待确认。",
+      "设备控制动作的风险等级、权限模型和人工确认边界待确认。"
+    ]
+  },
+  "source_files": {
+    "cards": "/Users/zhangpeng/Projects/NEW_AIDC/projects/e2e_01_03_2_20260607_235716/scenario-2-2/artifacts/cards.json",
+    "solution": "/Users/zhangpeng/Projects/NEW_AIDC/projects/e2e_01_03_2_20260607_235716/scenario-2-2/artifacts/solution.json",
+    "workflow_context": "/Users/zhangpeng/Projects/NEW_AIDC/projects/e2e_01_03_2_20260607_235716/scenario-2-2/artifacts/workflow_context.md",
+    "architecture_spec": "/Users/zhangpeng/Projects/NEW_AIDC/projects/e2e_01_03_2_20260607_235716/scenario-2-2/artifacts/architecture_spec.md",
+    "architecture_image": "/Users/zhangpeng/Projects/NEW_AIDC/projects/e2e_01_03_2_20260607_235716/scenario-2-2/artifacts/architecture.png"
+  },
+  "generation_notes": [
+    "deck_spec is the canonical slide-ready contract for Stage 03.2.",
+    "Renderer should letterbox non-16:9 architecture images rather than stretching them.",
+    "Coverage lists preserve all recognized cards and products; slides use representative summaries to avoid text overflow."
+  ]
+}

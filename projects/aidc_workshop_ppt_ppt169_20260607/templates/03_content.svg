@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <linearGradient id="headerGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0E2841"/>
+      <stop offset="100%" stop-color="#156082"/>
+    </linearGradient>
+    <linearGradient id="accentGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#E97132"/>
+      <stop offset="100%" stop-color="#F39C12"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 白色背景 -->
+  <rect x="0" y="0" width="1280" height="720" fill="#FFFFFF"/>
+
+  <!-- 顶部标题栏 -->
+  <rect x="0" y="0" width="1280" height="100" fill="#F5F5F5"/>
+  <rect x="0" y="0" width="10" height="100" fill="url(#headerGradient)"/>
+
+  <!-- 页面标题 -->
+  <text x="40" y="60" font-family="等线, Microsoft YaHei, sans-serif" font-size="32" font-weight="bold" fill="#333333">{{PAGE_TITLE}}</text>
+
+  <!-- 左侧橙色装饰条 -->
+  <rect x="0" y="100" width="1280" height="3" fill="url(#accentGradient)"/>
+
+  <!-- 页码 -->
+  <text x="1220" y="60" font-family="等线, Microsoft YaHei, sans-serif" font-size="14" fill="#666666" text-anchor="end">{{PAGE_NUM}}</text>
+
+  <!-- 内容区域 - 虚线边框占位 -->
+  <rect x="40" y="130" width="1200" height="530" fill="none" stroke="#E8E8E8" stroke-width="1" stroke-dasharray="8,8" rx="8"/>
+
+  <!-- 内容区域占位提示 -->
+  <text x="640" y="400" font-family="等线, Microsoft YaHei, sans-serif" font-size="18" fill="#CCCCCC" text-anchor="middle">
+    {{CONTENT_AREA}}
+  </text>
+
+  <!-- 底部区域信息 -->
+  <rect x="0" y="680" width="1280" height="40" fill="#F5F5F5"/>
+  <text x="40" y="705" font-family="等线, Microsoft YaHei, sans-serif" font-size="12" fill="#666666">{{SECTION_NAME}}</text>
+  <text x="1220" y="705" font-family="等线, Microsoft YaHei, sans-serif" font-size="12" fill="#666666" text-anchor="end">{{SOURCE}}</text>
+</svg>

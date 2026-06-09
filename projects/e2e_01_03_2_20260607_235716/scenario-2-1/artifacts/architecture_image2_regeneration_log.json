@@ -1,0 +1,20 @@
+{
+  "scenario": "scenario-2-1",
+  "started_at": "2026-06-08T09:56:04",
+  "prompt_file": "/Users/zhangpeng/Projects/NEW_AIDC/projects/e2e_01_03_2_20260607_235716/scenario-2-1/artifacts/architecture_prompt.txt",
+  "target_image": "/Users/zhangpeng/Projects/NEW_AIDC/projects/e2e_01_03_2_20260607_235716/scenario-2-1/artifacts/architecture.png",
+  "deck": "/Users/zhangpeng/Projects/NEW_AIDC/projects/e2e_01_03_2_20260607_235716/scenario-2-1/artifacts/deck.pptx",
+  "requested_size": "1792x1008",
+  "status": "image2_replaced",
+  "returncode": 0,
+  "stdout_tail": "Wrote image: /Users/zhangpeng/Projects/NEW_AIDC/projects/e2e_01_03_2_20260607_235716/scenario-2-1/artifacts/architecture_image2_candidate.png\n",
+  "stderr_tail": "",
+  "image_size": "1792x1008",
+  "bytes": 774835,
+  "fallback_backup": "/Users/zhangpeng/Projects/NEW_AIDC/projects/e2e_01_03_2_20260607_235716/scenario-2-1/artifacts/architecture_fallback_backup.png",
+  "ppt_media_replaced": [
+    "ppt/media/image1.png"
+  ],
+  "finished_at": "2026-06-08T09:57:16",
+  "duration_seconds": 72.8
+}

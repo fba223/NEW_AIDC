@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <linearGradient id="headerGradient" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#0E2841"/><stop offset="100%" stop-color="#156082"/></linearGradient>
+    <linearGradient id="accentGradient" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#E97132"/><stop offset="100%" stop-color="#F39C12"/></linearGradient>
+    <filter id="softShadow" x="-15%" y="-15%" width="140%" height="140%"><feGaussianBlur in="SourceAlpha" stdDeviation="8"/><feOffset dx="0" dy="4" result="offsetBlur"/><feFlood flood-color="#0E2841" flood-opacity="0.12" result="shadowColor"/><feComposite in="shadowColor" in2="offsetBlur" operator="in" result="shadow"/><feMerge><feMergeNode in="shadow"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <rect x="0" y="0" width="1280" height="720" fill="#FFFFFF"/>
+  <g id="header"><rect x="0" y="0" width="1280" height="100" fill="#F5F7FA"/><rect x="0" y="0" width="10" height="100" fill="url(#headerGradient)"/><text x="40" y="60" font-family="Microsoft YaHei, Arial, sans-serif" font-size="32" font-weight="bold" fill="#1F2937">端到端流程把用户表达推进到控制、工单和运营沉淀</text><text x="1220" y="60" text-anchor="end" font-family="Microsoft YaHei, Arial, sans-serif" font-size="14" fill="#64748B">06 / 12</text><rect x="0" y="100" width="1280" height="3" fill="url(#accentGradient)"/></g>
+  <g id="takeaway"><rect x="40" y="122" width="1200" height="50" rx="8" fill="#EAF5FB" stroke="#CBE6F3"/><text x="65" y="154" font-family="Microsoft YaHei, Arial, sans-serif" font-size="16" font-weight="bold" fill="#0E2841">运营视角看闭环：输入被理解，判断有依据，动作受治理，结果能回流。</text></g>
+  <g id="swimlane-bg">
+    <rect x="50" y="210" width="1180" height="320" rx="8" fill="#F8FAFC" stroke="#D8E0EA"/>
+    <line x1="50" y1="290" x2="1230" y2="290" stroke="#D8E0EA"/>
+    <line x1="50" y1="370" x2="1230" y2="370" stroke="#D8E0EA"/>
+    <line x1="50" y1="450" x2="1230" y2="450" stroke="#D8E0EA"/>
+    <text x="75" y="258" font-family="Microsoft YaHei, Arial, sans-serif" font-size="16" font-weight="bold" fill="#0E2841">用户/终端</text>
+    <text x="75" y="338" font-family="Microsoft YaHei, Arial, sans-serif" font-size="16" font-weight="bold" fill="#0E2841">数据/消息</text>
+    <text x="75" y="418" font-family="Microsoft YaHei, Arial, sans-serif" font-size="16" font-weight="bold" fill="#0E2841">AI/知识</text>
+    <text x="75" y="498" font-family="Microsoft YaHei, Arial, sans-serif" font-size="16" font-weight="bold" fill="#0E2841">执行/运营</text>
+  </g>
+  <g id="steps">
+    <g id="step-1"><rect x="180" y="232" width="150" height="50" rx="8" fill="#FFFFFF" stroke="#D8E0EA" filter="url(#softShadow)"/><text x="255" y="263" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="16" font-weight="bold" fill="#0E2841">语音/触发</text></g>
+    <polygon points="350,257 372,245 372,269" fill="#CBD5E1"/>
+    <g id="step-2"><rect x="390" y="312" width="150" height="50" rx="8" fill="#FFFFFF" stroke="#D8E0EA" filter="url(#softShadow)"/><text x="465" y="343" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="16" font-weight="bold" fill="#0E2841">设备遥测</text></g>
+    <polygon points="560,337 582,325 582,349" fill="#CBD5E1"/>
+    <g id="step-3"><rect x="600" y="392" width="150" height="50" rx="8" fill="#FFFFFF" stroke="#D8E0EA" filter="url(#softShadow)"/><text x="675" y="423" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="16" font-weight="bold" fill="#0E2841">意图+检索</text></g>
+    <polygon points="770,417 792,405 792,429" fill="#CBD5E1"/>
+    <g id="step-4"><rect x="810" y="392" width="150" height="50" rx="8" fill="#FFFFFF" stroke="#D8E0EA" filter="url(#softShadow)"/><text x="885" y="423" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="16" font-weight="bold" fill="#0E2841">诊断/编排</text></g>
+    <polygon points="980,417 1002,405 1002,429" fill="#CBD5E1"/>
+    <g id="step-5"><rect x="1020" y="472" width="150" height="50" rx="8" fill="#0E2841" stroke="#0E2841" filter="url(#softShadow)"/><text x="1095" y="503" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="16" font-weight="bold" fill="#FFFFFF">执行/升级</text></g>
+  </g>
+  <g id="outcomes">
+    <rect x="180" y="568" width="310" height="50" rx="8" fill="#ECFDF5" stroke="#BBF7D0"/>
+    <text x="335" y="599" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="16" font-weight="bold" fill="#065F46">自动回答：基于知识和设备状态</text>
+    <rect x="505" y="568" width="310" height="50" rx="8" fill="#EFF6FF" stroke="#BFDBFE"/>
+    <text x="660" y="599" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="16" font-weight="bold" fill="#1D4ED8">自动执行：受策略约束的动作</text>
+    <rect x="830" y="568" width="310" height="50" rx="8" fill="#FFF4EC" stroke="#FED7AA"/>
+    <text x="985" y="599" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="16" font-weight="bold" fill="#9A3412">人工闭环：告警、工单、协作</text>
+  </g>
+  <g id="footer"><rect x="0" y="680" width="1280" height="40" fill="#F5F7FA"/><text x="40" y="705" font-family="Microsoft YaHei, Arial, sans-serif" font-size="12" fill="#64748B">Target Solution</text><text x="1220" y="705" text-anchor="end" font-family="Microsoft YaHei, Arial, sans-serif" font-size="12" fill="#64748B">Source: solution.end_to_end_process</text></g>
+</svg>

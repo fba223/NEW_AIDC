@@ -1,0 +1,69 @@
+{
+  "cards": [
+    {
+      "zone": "1业务场景区",
+      "title": "全球客户洞察与精细化运营",
+      "visual_order": 1
+    },
+    {
+      "zone": "1业务场景区",
+      "title": "全球备件、库存与履约优化",
+      "visual_order": 2
+    },
+    {
+      "zone": "2输入感知区",
+      "title": "设备安全接入",
+      "visual_order": 1
+    },
+    {
+      "zone": "2输入感知区",
+      "title": "Topic、Schema与设备数据规范治理",
+      "visual_order": 2
+    },
+    {
+      "zone": "2输入感知区",
+      "title": "规则引擎可与实时数据预处理",
+      "visual_order": 3
+    },
+    {
+      "zone": "3理解分析区",
+      "title": "时序数据沉淀与运营分析",
+      "visual_order": 1
+    },
+    {
+      "zone": "3理解分析区",
+      "title": "实时异常检测与预测性维护",
+      "visual_order": 2
+    },
+    {
+      "zone": "3理解分析区",
+      "title": "预测事件和结果",
+      "visual_order": 3
+    },
+    {
+      "zone": "4生成交互区",
+      "title": "AI诊断与运维助手",
+      "visual_order": 1
+    },
+    {
+      "zone": "4生成交互区",
+      "title": "自然语言设备运营分析",
+      "visual_order": 2
+    },
+    {
+      "zone": "5执行闭环区",
+      "title": "全球统一运维与自动化处置",
+      "visual_order": 1
+    },
+    {
+      "zone": "5执行闭环区",
+      "title": "告警、工单与业务系统闭环",
+      "visual_order": 2
+    },
+    {
+      "zone": "5执行闭环区",
+      "title": "对话式智能终端闭环",
+      "visual_order": 3
+    }
+  ]
+}

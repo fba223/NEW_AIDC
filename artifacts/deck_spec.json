@@ -1,0 +1,538 @@
+{
+  "schema_version": "aidc.deck_spec.v1",
+  "scenario": {
+    "id": null,
+    "title": "智能终端从听得懂到能执行的闭环升级方案",
+    "summary": "面向智能终端场景，方案以语音命令和设备遥测为入口，通过安全接入、实时预处理、意图理解、知识检索、异常检测和智能体编排，形成从用户表达、系统理解、自动回答到设备控制、告警工单和统一运维的端到端闭环。",
+    "audience": "workshop 小组分享听众，包括业务、产品、技术和管理角色。",
+    "presentation_goal": "为小组 workshop 分享生成可讲解、可画架构图、可继续生成 PPT 的解决方案内容。",
+    "duration_minutes": 20
+  },
+  "deck": {
+    "format": "ppt169",
+    "language": "zh-CN",
+    "slide_count": 8,
+    "style": "clean enterprise consulting / presales",
+    "theme": {
+      "primary": "14213D",
+      "secondary": "0F766E",
+      "accent": "F59E0B",
+      "light": "E0F2F1",
+      "bg": "F8FAFC"
+    },
+    "fonts": {
+      "zh": "Microsoft YaHei",
+      "en": "Arial"
+    }
+  },
+  "assets": {
+    "architecture_image_path": "/Users/zhangpeng/Projects/NEW_AIDC/artifacts/architecture.png",
+    "architecture_image": {
+      "exists": true,
+      "width": 1536,
+      "height": 1024,
+      "aspect_ratio": 1.5
+    },
+    "logo_path": null,
+    "brand_assets": []
+  },
+  "slides": [
+    {
+      "slide_no": 1,
+      "type": "cover",
+      "title": "智能终端从听得懂到能执行的闭环升级方案",
+      "key_message": "构建一个以 Azure AI Foundry 和 Microsoft Copilot Studio 为智能体中枢、以 EMQX/FlowMQ/DataLayers/Microsoft Fabric 为设备与数据底座、以 Dynamics 365/Microsoft Teams/Azure IoT Operations 为执行通道的智能终端闭环系统。",
+      "content_points": [
+        "为小组 workshop 分享生成可讲解、可画架构图、可继续生成 PPT 的解决方案内容。"
+      ],
+      "visual": {
+        "type": "title_system",
+        "data_ref": "scenario"
+      },
+      "speaker_notes": "开场先对齐场景和目标：面向智能终端场景，方案以语音命令和设备遥测为入口，通过安全接入、实时预处理、意图理解、知识检索、异常检测和智能体编排，形成从用户表达、系统理解、自动回答到设备控制、告警工单和统一运维的端到端闭环。"
+    },
+    {
+      "slide_no": 2,
+      "type": "demand_summary",
+      "title": "输入卡片与需求摘要",
+      "key_message": "15 张卡片共同构成从业务牵引到执行闭环的 AI workflow。",
+      "content_points": [
+        "业务牵引: 全球客户洞察与精细化运营, 全球备件、库存与履约优化",
+        "输入感知: 多协议与多消息模式统一, Kafka生态与企业数据平台集成, 规则引擎可与实时数据预处理",
+        "理解分析: 时序数据沉淀与运营分析, 实时异常检测与预测性维护, 识别数据模式",
+        "生成交互: AI诊断与运维助手, 自然语言设备运营分析, 自动回答",
+        "执行闭环: 告警、工单与业务系统闭环, 全球统一运维与自动化处置, 对话式智能终端闭环"
+      ],
+      "visual": {
+        "type": "zone_cards",
+        "data_ref": "recognized_cards_by_zone",
+        "items": [
+          {
+            "zone": "1业务场景区",
+            "label": "业务牵引",
+            "count": 2,
+            "card_titles": [
+              "全球客户洞察与精细化运营",
+              "全球备件、库存与履约优化"
+            ]
+          },
+          {
+            "zone": "2输入感知区",
+            "label": "输入感知",
+            "count": 4,
+            "card_titles": [
+              "多协议与多消息模式统一",
+              "Kafka生态与企业数据平台集成",
+              "规则引擎可与实时数据预处理",
+              "设备安全接入"
+            ]
+          },
+          {
+            "zone": "3理解分析区",
+            "label": "理解分析",
+            "count": 3,
+            "card_titles": [
+              "时序数据沉淀与运营分析",
+              "实时异常检测与预测性维护",
+              "识别数据模式"
+            ]
+          },
+          {
+            "zone": "4生成交互区",
+            "label": "生成交互",
+            "count": 3,
+            "card_titles": [
+              "AI诊断与运维助手",
+              "自然语言设备运营分析",
+              "自动回答"
+            ]
+          },
+          {
+            "zone": "5执行闭环区",
+            "label": "执行闭环",
+            "count": 3,
+            "card_titles": [
+              "告警、工单与业务系统闭环",
+              "全球统一运维与自动化处置",
+              "对话式智能终端闭环"
+            ]
+          }
+        ]
+      },
+      "speaker_notes": "这一页不逐张解释卡片，而是说明卡片组合出来的业务路径。"
+    },
+    {
+      "slide_no": 3,
+      "type": "pain_goals",
+      "title": "当前痛点与转型目标",
+      "key_message": "智能终端升级不能只停留在语音识别层面，需要把用户意图、设备状态、异常分析、业务流程和执行动作串成可控闭环。",
+      "content_points": [
+        "终端可以接收语音，但对用户真实意图、设备状态和业务规则理解不足。",
+        "语音交互、设备数据、告警、工单和运维动作割裂，难以形成闭环。",
+        "设备规模扩大后，安全接入、实时消息、异常检测和统一运维压力上升。",
+        "客户服务和运维决策依赖人工经验，响应慢且一致性不足。",
+        "让智能终端能识别自然语言命令，并理解用户意图。"
+      ],
+      "visual": {
+        "type": "pain_goal_split",
+        "data_ref": "context",
+        "pain_points": [
+          "终端可以接收语音，但对用户真实意图、设备状态和业务规则理解不足。",
+          "语音交互、设备数据、告警、工单和运维动作割裂，难以形成闭环。",
+          "设备规模扩大后，安全接入、实时消息、异常检测和统一运维压力上升。",
+          "客户服务和运维决策依赖人工经验，响应慢且一致性不足。"
+        ],
+        "desired_outcomes": [
+          "让智能终端能识别自然语言命令，并理解用户意图。",
+          "结合设备状态、历史数据和知识库自动回答用户问题。",
+          "对异常状态进行检测、诊断和处置建议生成。",
+          "在规则允许范围内自动执行设备控制、家庭运营、告警通知、工单创建和运维闭环。"
+        ]
+      },
+      "speaker_notes": "用业务现状解释为什么需要这套 workflow，而不是直接进入产品堆叠。"
+    },
+    {
+      "slide_no": 4,
+      "type": "solution_overview",
+      "title": "方案总览",
+      "key_message": "构建一个以 Azure AI Foundry 和 Microsoft Copilot Studio 为智能体中枢、以 EMQX/FlowMQ/DataLayers/Microsoft Fabric 为设备与数据底座、以 Dynamics 365/Microsoft Teams/Azure IoT Operations 为执行通道的智能终端闭环系统。",
+      "content_points": [
+        "语音输入到意图识别",
+        "设备安全接入和实时事件处理",
+        "时序数据沉淀和异常检测",
+        "知识检索增强自动回答",
+        "智能体编排和诊断建议"
+      ],
+      "visual": {
+        "type": "process_flow",
+        "data_ref": "solution.end_to_end_process",
+        "items": [
+          {
+            "zone": "1业务场景区",
+            "label": "业务牵引",
+            "purpose": "定义智能终端升级后的业务价值：更高效的客户服务和更快的运维决策。",
+            "card_titles": [
+              "客户服务",
+              "决策制定"
+            ],
+            "outputs": [
+              "服务建议",
+              "决策摘要",
+              "执行策略"
+            ]
+          },
+          {
+            "zone": "2输入感知区",
+            "label": "输入感知",
+            "purpose": "把用户语音、设备连接和实时数据统一接入，形成可理解、可治理的输入层。",
+            "card_titles": [
+              "启用语音命令",
+              "设备安全接入",
+              "规则引擎可与实时数据预处理"
+            ],
+            "outputs": [
+              "语音文本",
+              "设备身份和连接状态",
+              "实时事件"
+            ]
+          },
+          {
+            "zone": "3理解分析区",
+            "label": "理解分析",
+            "purpose": "理解用户意图，结合设备时序数据和异常检测判断下一步动作。",
+            "card_titles": [
+              "了解用户意图",
+              "检测异常",
+              "时序数据沉淀与运营分析"
+            ],
+            "outputs": [
+              "用户意图",
+              "设备健康状态",
+              "异常风险"
+            ]
+          },
+          {
+            "zone": "4生成交互区",
+            "label": "生成交互",
+            "purpose": "把分析结果转化为用户能理解的回答、运维助手建议和语音反馈。",
+            "card_titles": [
+              "自动回答",
+              "将文本转换为语音",
+              "AI诊断与运维助手"
+            ],
+            "outputs": [
+              "自然语言答复",
+              "语音播报",
+              "诊断结论"
+            ]
+          },
+          {
+            "zone": "5执行闭环区",
+            "label": "执行闭环",
+            "purpose": "把回答和建议推进到设备控制、业务工单、团队协作和统一运维执行。",
+            "card_titles": [
+              "对话式智能终端闭环",
+              "自动化家庭运营",
+              "告警、工单与业务系统闭环",
+              "全球统一运维与自动化处置"
+            ],
+            "outputs": [
+              "设备控制指令",
+              "自动化场景动作",
+              "告警通知"
+            ]
+          }
+        ]
+      },
+      "speaker_notes": "按五个使用区讲清从输入到闭环的端到端流向。"
+    },
+    {
+      "slide_no": 5,
+      "type": "product_mapping",
+      "title": "产品与能力映射",
+      "key_message": "每个产品承担明确层次职责，让方案围绕业务闭环展开，而不是泛化堆叠。",
+      "content_points": [
+        "设备接入: Azure Digital Twins, Azure IoT Operations",
+        "实时消息: EMQX, FlowMQ",
+        "数据底座: DataLayers, Microsoft Fabric",
+        "AI 与分析: Azure AI Custom Vision, Azure AI Foundry, Azure AI Language, Azure AI Search",
+        "Copilot 交互: Agent Service, Azure AI Bot Service, Azure AI Speech, Microsoft 365 Agents SDK"
+      ],
+      "visual": {
+        "type": "product_layer_matrix",
+        "data_ref": "products",
+        "items": [
+          {
+            "layer": "device_connectivity",
+            "label": "设备接入",
+            "products": [
+              "Azure Digital Twins",
+              "Azure IoT Operations"
+            ],
+            "role": "表达智能终端、空间、设备关系和可执行动作的数字孪生状态。；用于边缘侧设备运营、控制和场景自动化执行。"
+          },
+          {
+            "layer": "streaming",
+            "label": "实时消息",
+            "products": [
+              "EMQX",
+              "FlowMQ"
+            ],
+            "role": "提供智能终端 MQTT 接入、消息路由和设备事件通道。；承担实时消息流、Kafka 生态集成和告警事件分发。"
+          },
+          {
+            "layer": "data_platform",
+            "label": "数据底座",
+            "products": [
+              "DataLayers",
+              "Microsoft Fabric"
+            ],
+            "role": "承接设备数据治理、时序数据沉淀和运维分析数据底座。；承接实时数据、湖仓分析和跨系统数据加工。"
+          },
+          {
+            "layer": "ai_analytics",
+            "label": "AI 与分析",
+            "products": [
+              "Azure AI Custom Vision",
+              "Azure AI Foundry",
+              "Azure AI Language",
+              "Azure AI Search",
+              "Azure Machine Learning"
+            ],
+            "role": "补充视觉类设备状态、故障或异常识别能力。；作为生成式 AI、智能体编排、诊断推理和动作决策中枢。"
+          },
+          {
+            "layer": "copilot_interaction",
+            "label": "Copilot 交互",
+            "products": [
+              "Agent Service",
+              "Azure AI Bot Service",
+              "Azure AI Speech",
+              "Microsoft 365 Agents SDK",
+              "Microsoft 365 Copilot",
+              "Microsoft Copilot Studio"
+            ],
+            "role": "承载客户服务和决策制定中的智能体任务执行。；提供对话入口、会话管理和机器人通道能力。"
+          },
+          {
+            "layer": "business_application",
+            "label": "业务应用",
+            "products": [
+              "Dynamics 365",
+              "Microsoft Teams",
+              "Power BI"
+            ],
+            "role": "承接告警、服务请求和现场服务工单。；承接人工确认、告警通知、协同处理和工单沟通。"
+          },
+          {
+            "layer": "security_operations",
+            "label": "安全运营",
+            "products": [
+              "Microsoft Sentinel",
+              "Microsoft Security Copilot"
+            ],
+            "role": "用于异常和安全事件检测场景中的安全运营能力。；辅助安全运营、告警解释和自动化处置建议。"
+          }
+        ]
+      },
+      "speaker_notes": "把产品映射到职责层，强调保留卡片产品和实际落地角色。"
+    },
+    {
+      "slide_no": 6,
+      "type": "architecture",
+      "title": "技术架构图",
+      "key_message": "架构从智能终端和用户语音开始，经过语音识别、设备接入、实时消息、数据沉淀、意图理解、异常检测和智能体编排，最终进入设备控制、家庭自动化、工单、Teams 协作和统一运维闭环。",
+      "content_points": [
+        "方案标题：智能终端从听得懂到能执行的闭环升级方案",
+        "业务场景：智能终端升级，从听得懂到能执行的闭环",
+        "图类型：end_to_end_product_architecture",
+        "图像输出：`/Users/zhangpeng/Projects/NEW_AIDC/artifacts/architecture.png`"
+      ],
+      "visual": {
+        "type": "architecture_image",
+        "image_path": "/Users/zhangpeng/Projects/NEW_AIDC/artifacts/architecture.png",
+        "data_ref": "architecture.png"
+      },
+      "speaker_notes": "架构图页只讲关键连接、边界和反馈回路，避免逐节点朗读。"
+    },
+    {
+      "slide_no": 7,
+      "type": "roadmap",
+      "title": "实施路径",
+      "key_message": "从 MVP 验证到规模化推广，分阶段降低集成和运营风险。",
+      "content_points": [
+        "阶段 1：语音交互与意图理解 MVP: 验证终端从语音输入到意图识别、自动回答的核心体验。",
+        "阶段 2：设备接入与数据底座: 让终端数据安全、实时、可治理地进入后端系统。",
+        "阶段 3：异常检测与 AI 诊断: 基于设备状态和历史数据识别异常，并生成诊断建议。",
+        "阶段 4：执行闭环与业务系统联动: 把回答、建议和诊断转化为设备控制、工单和协作动作。",
+        "阶段 5：统一运维与规模化推广: 支持多区域、多型号、多终端规模化运行和安全运维。"
+      ],
+      "visual": {
+        "type": "roadmap",
+        "data_ref": "solution.implementation_plan",
+        "items": [
+          {
+            "phase_no": 1,
+            "name": "阶段 1：语音交互与意图理解 MVP",
+            "objective": "验证终端从语音输入到意图识别、自动回答的核心体验。",
+            "deliverables": [
+              "语音命令 Demo",
+              "意图识别配置",
+              "基础自动回答流程"
+            ]
+          },
+          {
+            "phase_no": 2,
+            "name": "阶段 2：设备接入与数据底座",
+            "objective": "让终端数据安全、实时、可治理地进入后端系统。",
+            "deliverables": [
+              "设备接入链路",
+              "实时事件模型",
+              "时序数据模型"
+            ]
+          },
+          {
+            "phase_no": 3,
+            "name": "阶段 3：异常检测与 AI 诊断",
+            "objective": "基于设备状态和历史数据识别异常，并生成诊断建议。",
+            "deliverables": [
+              "异常检测模型",
+              "诊断助手能力",
+              "运营分析看板"
+            ]
+          },
+          {
+            "phase_no": 4,
+            "name": "阶段 4：执行闭环与业务系统联动",
+            "objective": "把回答、建议和诊断转化为设备控制、工单和协作动作。",
+            "deliverables": [
+              "对话式控制闭环",
+              "自动化家庭运营流程",
+              "告警和工单闭环"
+            ]
+          },
+          {
+            "phase_no": 5,
+            "name": "阶段 5：统一运维与规模化推广",
+            "objective": "支持多区域、多型号、多终端规模化运行和安全运维。",
+            "deliverables": [
+              "统一运维工作台",
+              "安全监控和响应流程",
+              "规模化推广标准"
+            ]
+          }
+        ]
+      },
+      "speaker_notes": "强调每个阶段的可验证交付物和依赖关系。"
+    },
+    {
+      "slide_no": 8,
+      "type": "summary_next_steps",
+      "title": "价值总结与下一步",
+      "key_message": "把 AI workflow 从一次共创结果推进到可验证、可部署、可运营的闭环方案。",
+      "content_points": [
+        "语音命令识别和意图理解准确率",
+        "自动回答命中率和用户满意度",
+        "设备异常发现提前量",
+        "自动执行成功率",
+        "告警到工单创建耗时"
+      ],
+      "visual": {
+        "type": "value_next_steps",
+        "data_ref": "success_metrics_and_open_questions",
+        "metrics": [
+          "语音命令识别和意图理解准确率",
+          "自动回答命中率和用户满意度",
+          "设备异常发现提前量",
+          "自动执行成功率",
+          "告警到工单创建耗时"
+        ],
+        "next_steps": [
+          "智能终端的具体行业和设备类型是什么，例如家居、车载、工业、医疗或商用设备？",
+          "哪些动作允许完全自动执行，哪些动作必须二次确认或人工审批？",
+          "现有设备协议、终端 OS、云平台和业务系统是什么？",
+          "知识库来源是什么，例如产品手册、FAQ、售后工单、运维文档或客服记录？"
+        ]
+      },
+      "speaker_notes": "用指标和下一步收束，明确后续需要确认的业务与技术边界。"
+    }
+  ],
+  "coverage": {
+    "card_titles": [
+      "全球客户洞察与精细化运营",
+      "全球备件、库存与履约优化",
+      "多协议与多消息模式统一",
+      "Kafka生态与企业数据平台集成",
+      "规则引擎可与实时数据预处理",
+      "设备安全接入",
+      "时序数据沉淀与运营分析",
+      "实时异常检测与预测性维护",
+      "识别数据模式",
+      "AI诊断与运维助手",
+      "自然语言设备运营分析",
+      "自动回答",
+      "告警、工单与业务系统闭环",
+      "全球统一运维与自动化处置",
+      "对话式智能终端闭环"
+    ],
+    "product_names": [
+      "Agent Service",
+      "Azure AI Bot Service",
+      "Azure AI Custom Vision",
+      "Azure AI Foundry",
+      "Azure AI Language",
+      "Azure AI Search",
+      "Azure AI Speech",
+      "Azure Digital Twins",
+      "Azure Machine Learning",
+      "Microsoft Sentinel",
+      "Azure IoT Operations",
+      "DataLayers",
+      "Dynamics 365",
+      "EMQX",
+      "FlowMQ",
+      "Microsoft 365 Agents SDK",
+      "Microsoft 365 Copilot",
+      "Microsoft Copilot Studio",
+      "Microsoft Fabric",
+      "Microsoft Security Copilot",
+      "Microsoft Teams",
+      "Power BI",
+      "Dynamics 365 Supply Chain Management",
+      "Copilot for Power BI",
+      "Microsoft Security Copilt"
+    ],
+    "business_value": [
+      "语音命令识别和意图理解准确率",
+      "自动回答命中率和用户满意度",
+      "设备异常发现提前量",
+      "自动执行成功率",
+      "告警到工单创建耗时"
+    ],
+    "risks": [
+      "{\"risk\": \"语音识别和意图理解不准确，导致错误回答或错误动作。\", \"impact\": \"影响用户体验，严重时可能触发错误设备控制。\", \"mitigation\": \"对高风险动作增加确认机制；持续收集失败样本优化意图识别；区分问答、建议和执行动作的权限级别。\"}",
+      "{\"risk\": \"设备接入和消息链路不稳定。\", \"impact\": \"设备状态延迟或控制指令丢失，闭环无法可靠执行。\", \"mitigation\": \"用 EMQX 和 FlowMQ 建立稳定消息通道；关键指令需要回执、重试和幂等处理；核心事件进入 DataLayers 和 Fabric 做追踪。\"}",
+      "{\"risk\": \"设备数据质量不足，影响异常检测和诊断准确性。\", \"impact\": \"误报、漏报或诊断建议不可用。\", \"mitigation\": \"在规则引擎和实时预处理中建立数据质量校验；用人工确认样本校准 Azure Machine Learning 模型；在 Power BI 监控模型表现。\"}",
+      "{\"risk\": \"自动执行动作越权或缺少审计。\", \"impact\": \"可能造成设备误操作、安全风险或合规问题。\", \"mitigation\": \"按动作风险分级；敏感动作走 Teams 或 Dynamics 365 人工确认；所有动作记录意图、决策、命令和执行结果。\"}",
+      "{\"risk\": \"客服、运维和业务系统集成复杂。\", \"impact\": \"方案停留在 Demo，无法进入真实流程。\", \"mitigation\": \"先选高频低风险场景做 MVP；用 Microsoft Copilot Studio 和 Dynamics 365 建立标准闭环；逐步扩展工单类型和自动化范围。\"}"
+    ],
+    "next_steps": [
+      "智能终端的具体行业和设备类型是什么，例如家居、车载、工业、医疗或商用设备？",
+      "哪些动作允许完全自动执行，哪些动作必须二次确认或人工审批？",
+      "现有设备协议、终端 OS、云平台和业务系统是什么？",
+      "知识库来源是什么，例如产品手册、FAQ、售后工单、运维文档或客服记录？"
+    ]
+  },
+  "source_files": {
+    "cards": "/Users/zhangpeng/Projects/NEW_AIDC/artifacts/cards.json",
+    "solution": "/Users/zhangpeng/Projects/NEW_AIDC/artifacts/solution.json",
+    "workflow_context": "/Users/zhangpeng/Projects/NEW_AIDC/artifacts/workflow_context.md",
+    "architecture_spec": "/Users/zhangpeng/Projects/NEW_AIDC/artifacts/architecture_spec.md",
+    "architecture_image": "/Users/zhangpeng/Projects/NEW_AIDC/artifacts/architecture.png"
+  },
+  "generation_notes": [
+    "deck_spec is the canonical slide-ready contract for Stage 03.2.",
+    "Renderer should letterbox non-16:9 architecture images rather than stretching them.",
+    "Coverage lists preserve all recognized cards and products; slides use representative summaries to avoid text overflow."
+  ]
+}

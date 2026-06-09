@@ -1,0 +1,236 @@
+{
+  "image": "/Users/zhangpeng/Projects/NEW_AIDC/artifacts/scenario_images/scenario-1-1.jpg",
+  "catalog": "/Users/zhangpeng/Projects/NEW_AIDC/agents/01card_recognition/card-recognition/all.json",
+  "model": "gpt-5.4",
+  "base_url": "https://aiimage23.services.ai.azure.com/openai/v1",
+  "api_calls_used": 2,
+  "first_pass_recognitions": [
+    {
+      "zone": "1业务场景区",
+      "title_text": "客户服务",
+      "visual_order": 1,
+      "confidence": "high",
+      "source": "first_pass"
+    },
+    {
+      "zone": "1业务场景区",
+      "title_text": "决策制定",
+      "visual_order": 2,
+      "confidence": "high",
+      "source": "first_pass"
+    },
+    {
+      "zone": "2输入感知区",
+      "title_text": "应用语音命令",
+      "visual_order": 1,
+      "confidence": "high",
+      "source": "first_pass"
+    },
+    {
+      "zone": "2输入感知区",
+      "title_text": "设备安全接入",
+      "visual_order": 2,
+      "confidence": "high",
+      "source": "first_pass"
+    },
+    {
+      "zone": "2输入感知区",
+      "title_text": "规则引擎与实时数据预处理",
+      "visual_order": 3,
+      "confidence": "high",
+      "source": "first_pass"
+    },
+    {
+      "zone": "3理解分析区",
+      "title_text": "了解用户意图",
+      "visual_order": 1,
+      "confidence": "high",
+      "source": "first_pass"
+    },
+    {
+      "zone": "3理解分析区",
+      "title_text": "检测异常",
+      "visual_order": 2,
+      "confidence": "high",
+      "source": "first_pass"
+    },
+    {
+      "zone": "3理解分析区",
+      "title_text": "时序数据沉淀与运营分析",
+      "visual_order": 3,
+      "confidence": "medium",
+      "source": "first_pass"
+    },
+    {
+      "zone": "4生成交互区",
+      "title_text": "自动回答",
+      "visual_order": 1,
+      "confidence": "high",
+      "source": "first_pass"
+    },
+    {
+      "zone": "4生成交互区",
+      "title_text": "将文本转换为语音",
+      "visual_order": 2,
+      "confidence": "high",
+      "source": "first_pass"
+    },
+    {
+      "zone": "4生成交互区",
+      "title_text": "AI 诊断与运维助手",
+      "visual_order": 3,
+      "confidence": "high",
+      "source": "first_pass"
+    },
+    {
+      "zone": "5执行闭环区",
+      "title_text": "对话式智能终端闭环",
+      "visual_order": 1,
+      "confidence": "high",
+      "source": "first_pass"
+    },
+    {
+      "zone": "5执行闭环区",
+      "title_text": "自动化家庭运营",
+      "visual_order": 2,
+      "confidence": "high",
+      "source": "first_pass"
+    },
+    {
+      "zone": "5执行闭环区",
+      "title_text": "告警、工单与业务系统闭环",
+      "visual_order": 3,
+      "confidence": "high",
+      "source": "first_pass"
+    },
+    {
+      "zone": "5执行闭环区",
+      "title_text": "全域统一运维与自动化处置",
+      "visual_order": 4,
+      "confidence": "high",
+      "source": "first_pass"
+    }
+  ],
+  "final_matches": [
+    {
+      "title": "客户服务",
+      "zone": "1业务场景区",
+      "score": 1.0,
+      "visual_order": 1,
+      "source": "verification",
+      "raw_title": "客户服务"
+    },
+    {
+      "title": "决策制定",
+      "zone": "1业务场景区",
+      "score": 1.0,
+      "visual_order": 2,
+      "source": "verification",
+      "raw_title": "决策制定"
+    },
+    {
+      "title": "启用语音命令",
+      "zone": "2输入感知区",
+      "score": 1.0,
+      "visual_order": 1,
+      "source": "verification",
+      "raw_title": "启用语音命令"
+    },
+    {
+      "title": "设备安全接入",
+      "zone": "2输入感知区",
+      "score": 1.0,
+      "visual_order": 2,
+      "source": "verification",
+      "raw_title": "设备安全接入"
+    },
+    {
+      "title": "规则引擎可与实时数据预处理",
+      "zone": "2输入感知区",
+      "score": 1.0,
+      "visual_order": 3,
+      "source": "verification",
+      "raw_title": "规则引擎可与实时数据预处理"
+    },
+    {
+      "title": "了解用户意图",
+      "zone": "3理解分析区",
+      "score": 1.0,
+      "visual_order": 1,
+      "source": "verification",
+      "raw_title": "了解用户意图"
+    },
+    {
+      "title": "检测异常",
+      "zone": "3理解分析区",
+      "score": 1.0,
+      "visual_order": 2,
+      "source": "verification",
+      "raw_title": "检测异常"
+    },
+    {
+      "title": "时序数据沉淀与运营分析",
+      "zone": "3理解分析区",
+      "score": 1.0,
+      "visual_order": 3,
+      "source": "verification",
+      "raw_title": "时序数据沉淀与运营分析"
+    },
+    {
+      "title": "自动回答",
+      "zone": "4生成交互区",
+      "score": 1.0,
+      "visual_order": 1,
+      "source": "verification",
+      "raw_title": "自动回答"
+    },
+    {
+      "title": "将文本转换为语音",
+      "zone": "4生成交互区",
+      "score": 1.0,
+      "visual_order": 2,
+      "source": "verification",
+      "raw_title": "将文本转换为语音"
+    },
+    {
+      "title": "AI诊断与运维助手",
+      "zone": "4生成交互区",
+      "score": 1.0,
+      "visual_order": 3,
+      "source": "verification",
+      "raw_title": "AI诊断与运维助手"
+    },
+    {
+      "title": "对话式智能终端闭环",
+      "zone": "5执行闭环区",
+      "score": 1.0,
+      "visual_order": 1,
+      "source": "verification",
+      "raw_title": "对话式智能终端闭环"
+    },
+    {
+      "title": "自动化家庭运营",
+      "zone": "5执行闭环区",
+      "score": 1.0,
+      "visual_order": 2,
+      "source": "verification",
+      "raw_title": "自动化家庭运营"
+    },
+    {
+      "title": "告警、工单与业务系统闭环",
+      "zone": "5执行闭环区",
+      "score": 1.0,
+      "visual_order": 3,
+      "source": "verification",
+      "raw_title": "告警、工单与业务系统闭环"
+    },
+    {
+      "title": "全球统一运维与自动化处置",
+      "zone": "5执行闭环区",
+      "score": 1.0,
+      "visual_order": 4,
+      "source": "verification",
+      "raw_title": "全球统一运维与自动化处置"
+    }
+  ]
+}

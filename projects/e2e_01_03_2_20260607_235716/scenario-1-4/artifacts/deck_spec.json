@@ -1,0 +1,504 @@
+{
+  "schema_version": "aidc.deck_spec.v1",
+  "scenario": {
+    "id": "scenario-1-4",
+    "title": "场景 1.4：视觉增强的设备安装、质检与现场诊断",
+    "summary": "将现场照片、铭牌、票据和维修单等非结构化资料与设备实时状态和历史故障关联，由 AI 视觉和文档理解驱动安装验收、故障诊断、质检复核和维修建议。",
+    "audience": "客户管理层、业务负责人、IT/数据/AI 团队",
+    "presentation_goal": "形成一套可在售后、质检、运维和备件履约团队之间落地的AI增强闭环方案，并支撑后续架构图与售前演示材料。",
+    "duration_minutes": 20
+  },
+  "deck": {
+    "format": "ppt169",
+    "language": "zh-CN",
+    "slide_count": 8,
+    "style": "clean enterprise consulting / presales",
+    "theme": {
+      "primary": "14213D",
+      "secondary": "0F766E",
+      "accent": "F59E0B",
+      "light": "E0F2F1",
+      "bg": "F8FAFC"
+    },
+    "fonts": {
+      "zh": "Microsoft YaHei",
+      "en": "Arial"
+    }
+  },
+  "assets": {
+    "architecture_image_path": "/Users/zhangpeng/Projects/NEW_AIDC/projects/e2e_01_03_2_20260607_235716/scenario-1-4/artifacts/architecture.png",
+    "architecture_image": {
+      "exists": true,
+      "width": 1792,
+      "height": 1008,
+      "aspect_ratio": 1.7778
+    },
+    "logo_path": null,
+    "brand_assets": []
+  },
+  "slides": [
+    {
+      "slide_no": 1,
+      "type": "cover",
+      "title": "视觉增强的设备安装、质检与现场诊断端到端方案",
+      "key_message": "以EMQX/FlowMQ/DataLayers为实时设备与时序底座，结合Azure视觉、文档理解、AI检索、机器学习和Copilot交互，把现场证据、设备状态、故障知识和业务工单串成可审计的诊断与处置闭环。",
+      "content_points": [
+        "场景 1.4：视觉增强的设备安装、质检与现场诊断",
+        "将现场照片、铭牌、票据和维修单等非结构化资料与设备实时状态和历史故障关联，由 AI 视觉和文档理解驱动安装验收、故障诊断、质检复核和维修建议。",
+        "形成一套可在售后、质检、运维和备件履约团队之间落地的AI增强闭环方案，并支撑后续架构图与售前演示材料。"
+      ],
+      "visual": {
+        "type": "title_system",
+        "data_ref": "scenario"
+      },
+      "speaker_notes": "开场先对齐场景和目标：方案将现场照片、铭牌、票据、维修单与设备实时状态、日志、故障码和历史维修记录关联，通过视觉理解、文档抽取、时序分析、RAG诊断助手和业务系统闭环，实现安装验收、故障诊断、质检复核、维修建议与知识库持续更新。"
+    },
+    {
+      "slide_no": 2,
+      "type": "demand_summary",
+      "title": "输入卡片与需求摘要",
+      "key_message": "12 张卡片共同构成从业务牵引到执行闭环的 AI workflow。",
+      "content_points": [
+        "业务牵引: 全球备件、库存与履约优化, 全球客户洞察与精细化运营",
+        "输入感知: 视觉增强的安装、质检与现场诊断, 设备安全接入, 设备日志、故障码与AI数据检索",
+        "理解分析: 时序数据沉淀与运营分析, 实时异常检测与预测性维护",
+        "生成交互: AI诊断与运维助手, 自动回答",
+        "执行闭环: 告警、工单与业务系统闭环, 对话式智能终端闭环, 全球统一运维与自动化处置"
+      ],
+      "visual": {
+        "type": "zone_cards",
+        "data_ref": "recognized_cards_by_zone",
+        "items": [
+          {
+            "zone": "1业务场景区",
+            "label": "业务牵引",
+            "count": 2,
+            "card_titles": [
+              "全球备件、库存与履约优化",
+              "全球客户洞察与精细化运营"
+            ]
+          },
+          {
+            "zone": "2输入感知区",
+            "label": "输入感知",
+            "count": 3,
+            "card_titles": [
+              "视觉增强的安装、质检与现场诊断",
+              "设备安全接入",
+              "设备日志、故障码与AI数据检索"
+            ]
+          },
+          {
+            "zone": "3理解分析区",
+            "label": "理解分析",
+            "count": 2,
+            "card_titles": [
+              "时序数据沉淀与运营分析",
+              "实时异常检测与预测性维护"
+            ]
+          },
+          {
+            "zone": "4生成交互区",
+            "label": "生成交互",
+            "count": 2,
+            "card_titles": [
+              "AI诊断与运维助手",
+              "自动回答"
+            ]
+          },
+          {
+            "zone": "5执行闭环区",
+            "label": "执行闭环",
+            "count": 3,
+            "card_titles": [
+              "告警、工单与业务系统闭环",
+              "对话式智能终端闭环",
+              "全球统一运维与自动化处置"
+            ]
+          }
+        ]
+      },
+      "speaker_notes": "这一页不逐张解释卡片，而是说明卡片组合出来的业务路径。"
+    },
+    {
+      "slide_no": 3,
+      "type": "pain_goals",
+      "title": "当前痛点与转型目标",
+      "key_message": "现场资料非结构化、设备数据与业务系统割裂、诊断依赖人工经验，导致安装验收、质检复核、维修建议和备件履约难以规模化。",
+      "content_points": [
+        "现场照片、铭牌、票据和维修单等非结构化资料难以与设备实时状态、历史故障和工单关联",
+        "跨区域设备接入、日志、故障码和服务记录分散，导致诊断慢、复核难",
+        "备件库存和维修资源缺少基于设备健康与故障趋势的预测依据",
+        "处理结果未稳定回写知识库和消息流，经验难以沉淀复用",
+        "安装验收自动化辅助"
+      ],
+      "visual": {
+        "type": "pain_goal_split",
+        "data_ref": "context",
+        "pain_points": [
+          "现场照片、铭牌、票据和维修单等非结构化资料难以与设备实时状态、历史故障和工单关联",
+          "跨区域设备接入、日志、故障码和服务记录分散，导致诊断慢、复核难",
+          "备件库存和维修资源缺少基于设备健康与故障趋势的预测依据",
+          "处理结果未稳定回写知识库和消息流，经验难以沉淀复用"
+        ],
+        "desired_outcomes": [
+          "安装验收自动化辅助",
+          "故障诊断和维修建议可解释",
+          "质检复核效率提升",
+          "告警、工单、协同和设备处置闭环",
+          "处理结果回写知识库与消息流"
+        ]
+      },
+      "speaker_notes": "用业务现状解释为什么需要这套 workflow，而不是直接进入产品堆叠。"
+    },
+    {
+      "slide_no": 4,
+      "type": "solution_overview",
+      "title": "方案总览",
+      "key_message": "以EMQX/FlowMQ/DataLayers为实时设备与时序底座，结合Azure视觉、文档理解、AI检索、机器学习和Copilot交互，把现场证据、设备状态、故障知识和业务工单串成可审计的诊断与处置闭环。",
+      "content_points": [
+        "现场图像与文档结构化",
+        "设备安全接入和消息流分发",
+        "日志/故障码/维修知识检索增强",
+        "实时异常检测和预测性维护",
+        "诊断助手与自动回答"
+      ],
+      "visual": {
+        "type": "process_flow",
+        "data_ref": "solution.end_to_end_process",
+        "items": [
+          {
+            "zone": "1业务场景区",
+            "label": "业务牵引",
+            "purpose": "明确面向全球售后与供应链运营的业务结果：备件库存、履约效率、客户精细化运营和服务质量提升。",
+            "card_titles": [
+              "全球备件、库存与履约优化",
+              "全球客户洞察与精细化运营"
+            ],
+            "outputs": [
+              "业务目标与KPI",
+              "优先场景清单",
+              "跨区域运营画像"
+            ]
+          },
+          {
+            "zone": "2输入感知区",
+            "label": "输入感知",
+            "purpose": "采集现场照片、铭牌、票据、维修单、设备状态、日志和故障码，并建立安全接入与可检索数据入口。",
+            "card_titles": [
+              "视觉增强的安装、质检与现场诊断",
+              "设备安全接入",
+              "设备日志、故障码与AI数据检索"
+            ],
+            "outputs": [
+              "结构化图文元数据",
+              "设备遥测与事件流",
+              "可检索故障知识上下文"
+            ]
+          },
+          {
+            "zone": "3理解分析区",
+            "label": "理解分析",
+            "purpose": "把实时设备流、历史故障、现场证据和运营数据转化为异常识别、质量复核和预测性维护结论。",
+            "card_titles": [
+              "时序数据沉淀与运营分析",
+              "实时异常检测与预测性维护"
+            ],
+            "outputs": [
+              "设备健康评分",
+              "异常告警",
+              "维修建议依据"
+            ]
+          },
+          {
+            "zone": "4生成交互区",
+            "label": "生成交互",
+            "purpose": "向现场工程师、售后客服和运维人员生成可解释诊断、自动问答和下一步处理建议。",
+            "card_titles": [
+              "AI诊断与运维助手",
+              "自动回答"
+            ],
+            "outputs": [
+              "诊断结论",
+              "维修建议",
+              "自动回复"
+            ]
+          },
+          {
+            "zone": "5执行闭环区",
+            "label": "执行闭环",
+            "purpose": "把告警、工单、协同消息和设备控制指令回写业务系统、知识库和消息流，形成持续改进闭环。",
+            "card_titles": [
+              "告警、工单与业务系统闭环",
+              "对话式智能终端闭环",
+              "全球统一运维与自动化处置"
+            ],
+            "outputs": [
+              "业务工单",
+              "消息通知",
+              "设备控制指令"
+            ]
+          }
+        ]
+      },
+      "speaker_notes": "按五个使用区讲清从输入到闭环的端到端流向。"
+    },
+    {
+      "slide_no": 5,
+      "type": "product_mapping",
+      "title": "产品与能力映射",
+      "key_message": "每个产品承担明确层次职责，让方案围绕业务闭环展开，而不是泛化堆叠。",
+      "content_points": [
+        "实时消息: EMQX, FlowMQ",
+        "数据底座: Microsoft Fabric, DataLayers, Power BI",
+        "AI 与分析: Azure Machine Learning, Azure AI Foundry, Azure AI Vision, Azure AI Document Intelligence",
+        "Copilot 交互: Microsoft Copilot Studio, Azure AI Bot Service, Microsoft 365 Agents SDK",
+        "业务应用: Dynamics 365 Supply Chain Management, Dynamics 365, Microsoft Teams"
+      ],
+      "visual": {
+        "type": "product_layer_matrix",
+        "data_ref": "products",
+        "items": [
+          {
+            "layer": "streaming",
+            "label": "实时消息",
+            "products": [
+              "EMQX",
+              "FlowMQ"
+            ],
+            "role": "承接现场设备 MQTT 接入、遥测上报、事件分发与控制指令下发。；将设备事件以 Kafka 兼容方式分发给实时计算、业务系统与闭环处置流程。"
+          },
+          {
+            "layer": "data_platform",
+            "label": "数据底座",
+            "products": [
+              "Microsoft Fabric",
+              "DataLayers",
+              "Power BI"
+            ],
+            "role": "汇聚跨区域运营、备件、履约与质量数据，支撑湖仓、实时分析与报表。；沉淀时序数据、设备状态、故障码、知识索引与运维分析数据。"
+          },
+          {
+            "layer": "ai_analytics",
+            "label": "AI 与分析",
+            "products": [
+              "Azure Machine Learning",
+              "Azure AI Foundry",
+              "Azure AI Vision",
+              "Azure AI Document Intelligence",
+              "Azure AI Search",
+              "Azure AI Speech"
+            ],
+            "role": "训练和部署异常检测、故障预测、备件需求预测与质检模型。；编排多模态理解、诊断智能体、知识检索增强与模型评估治理。"
+          },
+          {
+            "layer": "copilot_interaction",
+            "label": "Copilot 交互",
+            "products": [
+              "Microsoft Copilot Studio",
+              "Azure AI Bot Service",
+              "Microsoft 365 Agents SDK"
+            ],
+            "role": "构建面向现场工程师和运维人员的诊断、问答与工单助手。；承载自动问答机器人渠道和对话运行时。"
+          },
+          {
+            "layer": "business_application",
+            "label": "业务应用",
+            "products": [
+              "Dynamics 365 Supply Chain Management",
+              "Dynamics 365",
+              "Microsoft Teams"
+            ],
+            "role": "驱动备件库存、采购、仓储和履约计划优化。；承接工单、客户服务、业务系统闭环与流程状态。"
+          },
+          {
+            "layer": "security_operations",
+            "label": "安全运营",
+            "products": [
+              "Microsoft Sentinel",
+              "Microsoft Security Copilot"
+            ],
+            "role": "监控设备接入、数据管道和运维操作安全风险。；辅助安全运营人员分析接入异常、威胁与处置建议。"
+          }
+        ]
+      },
+      "speaker_notes": "把产品映射到职责层，强调保留卡片产品和实际落地角色。"
+    },
+    {
+      "slide_no": 6,
+      "type": "architecture",
+      "title": "技术架构图",
+      "key_message": "采用边缘设备接入、实时消息流、时序与知识数据底座、AI分析与智能体交互、业务闭环和安全治理六层架构。现场图文资料与设备遥测共同进入数据底座，AI模型和检索增强生成诊断建议，再通过工单、协同消息和设备指令完成闭环。",
+      "content_points": [
+        "方案标题：视觉增强的设备安装、质检与现场诊断端到端方案",
+        "业务场景：场景 1.4：视觉增强的设备安装、质检与现场诊断",
+        "图类型：end_to_end_product_architecture",
+        "图像输出：`/Users/zhangpeng/Projects/NEW_AIDC/projects/e2e_01_03_2_20260607_235716/scenario-1-4/artifacts/architecture.png`"
+      ],
+      "visual": {
+        "type": "architecture_image",
+        "image_path": "/Users/zhangpeng/Projects/NEW_AIDC/projects/e2e_01_03_2_20260607_235716/scenario-1-4/artifacts/architecture.png",
+        "data_ref": "architecture.png"
+      },
+      "speaker_notes": "架构图页只讲关键连接、边界和反馈回路，避免逐节点朗读。"
+    },
+    {
+      "slide_no": 7,
+      "type": "roadmap",
+      "title": "实施路径",
+      "key_message": "从 MVP 验证到规模化推广，分阶段降低集成和运营风险。",
+      "content_points": [
+        "阶段1：场景与数据底座梳理: 锁定优先设备类型、现场资料类型、工单字段和闭环边界。",
+        "阶段2：设备接入与多模态解析试点: 打通现场资料上传、设备状态接入和结构化抽取链路。",
+        "阶段3：诊断分析与智能体闭环: 上线异常检测、RAG诊断助手、自动问答和工单联动。",
+        "阶段4：运营优化与规模化推广: 扩展到全球设备、备件预测和自动化处置。"
+      ],
+      "visual": {
+        "type": "roadmap",
+        "data_ref": "solution.implementation_plan",
+        "items": [
+          {
+            "phase_no": 1,
+            "name": "阶段1：场景与数据底座梳理",
+            "objective": "锁定优先设备类型、现场资料类型、工单字段和闭环边界。",
+            "deliverables": [
+              "场景蓝图",
+              "数据字典",
+              "闭环控制策略"
+            ]
+          },
+          {
+            "phase_no": 2,
+            "name": "阶段2：设备接入与多模态解析试点",
+            "objective": "打通现场资料上传、设备状态接入和结构化抽取链路。",
+            "deliverables": [
+              "设备接入试点",
+              "图文抽取模板",
+              "知识检索索引"
+            ]
+          },
+          {
+            "phase_no": 3,
+            "name": "阶段3：诊断分析与智能体闭环",
+            "objective": "上线异常检测、RAG诊断助手、自动问答和工单联动。",
+            "deliverables": [
+              "诊断助手MVP",
+              "工单联动流程",
+              "告警通知机制"
+            ]
+          },
+          {
+            "phase_no": 4,
+            "name": "阶段4：运营优化与规模化推广",
+            "objective": "扩展到全球设备、备件预测和自动化处置。",
+            "deliverables": [
+              "全球运营看板",
+              "备件预测与履约建议",
+              "知识闭环与治理手册"
+            ]
+          }
+        ]
+      },
+      "speaker_notes": "强调每个阶段的可验证交付物和依赖关系。"
+    },
+    {
+      "slide_no": 8,
+      "type": "summary_next_steps",
+      "title": "价值总结与下一步",
+      "key_message": "把 AI workflow 从一次共创结果推进到可验证、可部署、可运营的闭环方案。",
+      "content_points": [
+        "现场资料结构化抽取准确率",
+        "故障诊断建议采纳率",
+        "平均修复时间MTTR下降幅度",
+        "质检复核一次通过率",
+        "备件缺货率和紧急调拨次数"
+      ],
+      "visual": {
+        "type": "value_next_steps",
+        "data_ref": "success_metrics_and_open_questions",
+        "metrics": [
+          "现场资料结构化抽取准确率",
+          "故障诊断建议采纳率",
+          "平均修复时间MTTR下降幅度",
+          "质检复核一次通过率",
+          "备件缺货率和紧急调拨次数"
+        ],
+        "next_steps": [
+          "客户现有工单系统、知识库和供应链系统的具体厂商与接口方式待确认。",
+          "现场图片和维修单数据是否涉及个人信息、跨境传输和本地化存储要求待确认。",
+          "自动化设备控制允许的动作范围、审批规则和回滚机制待确认。"
+        ]
+      },
+      "speaker_notes": "用指标和下一步收束，明确后续需要确认的业务与技术边界。"
+    }
+  ],
+  "coverage": {
+    "card_titles": [
+      "全球备件、库存与履约优化",
+      "全球客户洞察与精细化运营",
+      "视觉增强的安装、质检与现场诊断",
+      "设备安全接入",
+      "设备日志、故障码与AI数据检索",
+      "时序数据沉淀与运营分析",
+      "实时异常检测与预测性维护",
+      "AI诊断与运维助手",
+      "自动回答",
+      "告警、工单与业务系统闭环",
+      "对话式智能终端闭环",
+      "全球统一运维与自动化处置"
+    ],
+    "product_names": [
+      "Microsoft Fabric",
+      "Azure Machine Learning",
+      "DataLayers",
+      "EMQX",
+      "Dynamics 365 Supply Chain Management",
+      "Azure AI Foundry",
+      "Azure AI Vision",
+      "Azure AI Document Intelligence",
+      "Microsoft Sentinel",
+      "Azure AI Search",
+      "Power BI",
+      "FlowMQ",
+      "Microsoft Copilot Studio",
+      "Azure AI Bot Service",
+      "Microsoft 365 Agents SDK",
+      "Dynamics 365",
+      "Microsoft Teams",
+      "Azure AI Speech",
+      "Microsoft Security Copilot",
+      "Microsoft Security Copilt"
+    ],
+    "business_value": [
+      "现场资料结构化抽取准确率",
+      "故障诊断建议采纳率",
+      "平均修复时间MTTR下降幅度",
+      "质检复核一次通过率",
+      "备件缺货率和紧急调拨次数"
+    ],
+    "risks": [
+      "{\"risk\": \"现场照片、铭牌和维修单质量不稳定，可能影响抽取准确率。\", \"mitigation\": \"建立拍摄规范、置信度阈值、人工复核队列和样本持续标注机制。\"}",
+      "{\"risk\": \"全球设备接入存在网络抖动、Topic设计不一致和跨区域合规差异。\", \"mitigation\": \"统一设备身份、Topic规范、边缘缓存、区域化数据策略和接入监控。\"}",
+      "{\"risk\": \"异常检测模型误报或漏报会影响维修优先级。\", \"mitigation\": \"结合规则、模型、历史工单和人工反馈进行多信号校验，并监控模型漂移。\"}",
+      "{\"risk\": \"工单、供应链和协同系统集成复杂，影响闭环效率。\", \"mitigation\": \"先用标准API和事件接口完成MVP，再逐步扩展双向同步和异常补偿。\"}",
+      "{\"risk\": \"自动化处置和设备控制存在安全风险。\", \"mitigation\": \"关键动作设置审批、最小权限、操作审计、回滚机制和Microsoft Sentinel监控。\"}"
+    ],
+    "next_steps": [
+      "客户现有工单系统、知识库和供应链系统的具体厂商与接口方式待确认。",
+      "现场图片和维修单数据是否涉及个人信息、跨境传输和本地化存储要求待确认。",
+      "自动化设备控制允许的动作范围、审批规则和回滚机制待确认。"
+    ]
+  },
+  "source_files": {
+    "cards": "/Users/zhangpeng/Projects/NEW_AIDC/projects/e2e_01_03_2_20260607_235716/scenario-1-4/artifacts/cards.json",
+    "solution": "/Users/zhangpeng/Projects/NEW_AIDC/projects/e2e_01_03_2_20260607_235716/scenario-1-4/artifacts/solution.json",
+    "workflow_context": "/Users/zhangpeng/Projects/NEW_AIDC/projects/e2e_01_03_2_20260607_235716/scenario-1-4/artifacts/workflow_context.md",
+    "architecture_spec": "/Users/zhangpeng/Projects/NEW_AIDC/projects/e2e_01_03_2_20260607_235716/scenario-1-4/artifacts/architecture_spec.md",
+    "architecture_image": "/Users/zhangpeng/Projects/NEW_AIDC/projects/e2e_01_03_2_20260607_235716/scenario-1-4/artifacts/architecture.png"
+  },
+  "generation_notes": [
+    "deck_spec is the canonical slide-ready contract for Stage 03.2.",
+    "Renderer should letterbox non-16:9 architecture images rather than stretching them.",
+    "Coverage lists preserve all recognized cards and products; slides use representative summaries to avoid text overflow."
+  ]
+}

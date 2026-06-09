@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <linearGradient id="tocSidebarGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0E2841"/>
+      <stop offset="100%" stop-color="#156082"/>
+    </linearGradient>
+    <linearGradient id="accentGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#E97132"/>
+      <stop offset="100%" stop-color="#F39C12"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 左侧深蓝色边栏 -->
+  <rect x="0" y="0" width="320" height="720" fill="url(#tocSidebarGradient)"/>
+
+  <!-- 边栏装饰线条 -->
+  <line x1="300" y1="100" x2="300" y2="620" stroke="#4CA1E7" stroke-width="2" opacity="0.3"/>
+  <line x1="280" y1="100" x2="280" y2="620" stroke="#4CA1E7" stroke-width="1" opacity="0.2"/>
+
+  <!-- 左侧CONTENTS标题 -->
+  <text x="60" y="150" font-family="等线, Microsoft YaHei, sans-serif" font-size="48" font-weight="bold" fill="#FFFFFF">
+    CONTENTS
+  </text>
+
+  <!-- 装饰线 -->
+  <rect x="60" y="170" width="80" height="4" fill="url(#accentGradient)"/>
+
+  <!-- 左侧副标题 -->
+  <text x="60" y="220" font-family="等线, Microsoft YaHei, sans-serif" font-size="16" fill="#4CA1E7">
+    目录
+  </text>
+
+  <!-- 右侧白色内容区域 -->
+  <rect x="320" y="0" width="960" height="720" fill="#FFFFFF"/>
+
+  <!-- 右上角装饰 -->
+  <circle cx="1200" cy="80" r="60" fill="#0E2841" opacity="0.05"/>
+  <circle cx="1150" cy="120" r="40" fill="#156082" opacity="0.05"/>
+
+  <!-- 目录项 -->
+  <g transform="translate(380, 120)">
+    <!-- TOC Item 1 -->
+    <g transform="translate(0, 0)">
+      <rect x="0" y="0" width="760" height="90" rx="8" fill="#FFFFFF"/>
+      <rect x="0" y="0" width="760" height="90" rx="8" fill="none" stroke="#E8E8E8" stroke-width="1"/>
+      <rect x="20" y="25" width="40" height="40" rx="4" fill="url(#tocSidebarGradient)"/>
+      <text x="40" y="52" font-family="等线, Microsoft YaHei, sans-serif" font-size="18" font-weight="bold" fill="#FFFFFF" text-anchor="middle">01</text>
+      <text x="90" y="45" font-family="等线, Microsoft YaHei, sans-serif" font-size="20" font-weight="bold" fill="#333333">{{TOC_ITEM_1_TITLE}}</text>
+      <text x="90" y="70" font-family="等线, Microsoft YaHei, sans-serif" font-size="13" fill="#666666">{{TOC_ITEM_1_DESC}}</text>
+    </g>
+
+    <!-- TOC Item 2 -->
+    <g transform="translate(0, 105)">
+      <rect x="0" y="0" width="760" height="90" rx="8" fill="#FFFFFF"/>
+      <rect x="0" y="0" width="760" height="90" rx="8" fill="none" stroke="#E8E8E8" stroke-width="1"/>
+      <rect x="20" y="25" width="40" height="40" rx="4" fill="url(#tocSidebarGradient)"/>
+      <text x="40" y="52" font-family="等线, Microsoft YaHei, sans-serif" font-size="18" font-weight="bold" fill="#FFFFFF" text-anchor="middle">02</text>
+      <text x="90" y="45" font-family="等线, Microsoft YaHei, sans-serif" font-size="20" font-weight="bold" fill="#333333">{{TOC_ITEM_2_TITLE}}</text>
+      <text x="90" y="70" font-family="等线, Microsoft YaHei, sans-serif" font-size="13" fill="#666666">{{TOC_ITEM_2_DESC}}</text>
+    </g>
+
+    <!-- TOC Item 3 -->
+    <g transform="translate(0, 210)">
+      <rect x="0" y="0" width="760" height="90" rx="8" fill="#FFFFFF"/>
+      <rect x="0" y="0" width="760" height="90" rx="8" fill="none" stroke="#E8E8E8" stroke-width="1"/>
+      <rect x="20" y="25" width="40" height="40" rx="4" fill="url(#tocSidebarGradient)"/>
+      <text x="40" y="52" font-family="等线, Microsoft YaHei, sans-serif" font-size="18" font-weight="bold" fill="#FFFFFF" text-anchor="middle">03</text>
+      <text x="90" y="45" font-family="等线, Microsoft YaHei, sans-serif" font-size="20" font-weight="bold" fill="#333333">{{TOC_ITEM_3_TITLE}}</text>
+      <text x="90" y="70" font-family="等线, Microsoft YaHei, sans-serif" font-size="13" fill="#666666">{{TOC_ITEM_3_DESC}}</text>
+    </g>
+
+    <!-- TOC Item 4 -->
+    <g transform="translate(0, 315)">
+      <rect x="0" y="0" width="760" height="90" rx="8" fill="#FFFFFF"/>
+      <rect x="0" y="0" width="760" height="90" rx="8" fill="none" stroke="#E8E8E8" stroke-width="1"/>
+      <rect x="20" y="25" width="40" height="40" rx="4" fill="url(#tocSidebarGradient)"/>
+      <text x="40" y="52" font-family="等线, Microsoft YaHei, sans-serif" font-size="18" font-weight="bold" fill="#FFFFFF" text-anchor="middle">04</text>
+      <text x="90" y="45" font-family="等线, Microsoft YaHei, sans-serif" font-size="20" font-weight="bold" fill="#333333">{{TOC_ITEM_4_TITLE}}</text>
+      <text x="90" y="70" font-family="等线, Microsoft YaHei, sans-serif" font-size="13" fill="#666666">{{TOC_ITEM_4_DESC}}</text>
+    </g>
+
+    <!-- TOC Item 5 -->
+    <g transform="translate(0, 420)">
+      <rect x="0" y="0" width="760" height="90" rx="8" fill="#FFFFFF"/>
+      <rect x="0" y="0" width="760" height="90" rx="8" fill="none" stroke="#E8E8E8" stroke-width="1"/>
+      <rect x="20" y="25" width="40" height="40" rx="4" fill="url(#tocSidebarGradient)"/>
+      <text x="40" y="52" font-family="等线, Microsoft YaHei, sans-serif" font-size="18" font-weight="bold" fill="#FFFFFF" text-anchor="middle">05</text>
+      <text x="90" y="45" font-family="等线, Microsoft YaHei, sans-serif" font-size="20" font-weight="bold" fill="#333333">{{TOC_ITEM_5_TITLE}}</text>
+      <text x="90" y="70" font-family="等线, Microsoft YaHei, sans-serif" font-size="13" fill="#666666">{{TOC_ITEM_5_DESC}}</text>
+    </g>
+  </g>
+
+  <!-- 页码 -->
+  <text x="1220" y="690" font-family="等线, Microsoft YaHei, sans-serif" font-size="14" fill="#666666" text-anchor="end">02</text>
+</svg>

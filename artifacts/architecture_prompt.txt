@@ -1,0 +1,166 @@
+请生成一张 16:9 横版企业级云原生 AI 应用技术架构图。
+
+图标题必须是：技术架构图
+
+这不是逻辑架构图，也不是业务流程图。每个可见节点都必须代表明确的技术服务、云服务、产品、系统、用户、设备或数据源。
+使用 Microsoft Azure Architecture Diagram 风格：Azure 蓝、白色、浅灰色，服务图标 + 服务名称，清晰箭头，少文字。
+产品图标请尽量使用官方 Azure/Microsoft/产品图标风格；若无法精确使用官方图标，用接近的云服务图标或简洁技术图标，但服务名称必须准确。
+
+业务场景：智能终端升级，从听得懂到能执行的闭环
+方案摘要：面向智能终端场景，方案以语音命令和设备遥测为入口，通过安全接入、实时预处理、意图理解、知识检索、异常检测和智能体编排，形成从用户表达、系统理解、自动回答到设备控制、告警工单和统一运维的端到端闭环。
+
+必须画出的具体服务节点（去重后，每个节点画一次）：
+- Agent Service（区域：AI 与智能体）
+- Azure AI Bot Service（区域：AI 与智能体）
+- Azure AI Custom Vision（区域：AI 与智能体）
+- Azure AI Foundry（区域：AI 与智能体）
+- Azure AI Language（区域：用户与终端）
+- Azure AI Search（区域：数据底座与分析）
+- Azure AI Speech（区域：用户与终端）
+- Azure Digital Twins（区域：执行闭环与运营）
+- Azure Machine Learning（区域：AI 与智能体）
+- Microsoft Sentinel（区域：执行闭环与运营；原始卡片文字/别名：Azure Sentinel / Microsoft Sentinel）
+- Azure IoT Operations（区域：设备接入与实时消息；原始卡片文字/别名：Azure loT Operations）
+- DataLayers（区域：数据底座与分析）
+- Dynamics 365（区域：执行闭环与运营）
+- EMQX（区域：设备接入与实时消息）
+- FlowMQ（区域：设备接入与实时消息）
+- Microsoft 365 Agents SDK（区域：AI 与智能体）
+- Microsoft 365 Copilot（区域：AI 与智能体）
+- Microsoft Copilot Studio（区域：AI 与智能体）
+- Microsoft Fabric（区域：数据底座与分析）
+- Microsoft Security Copilot（区域：执行闭环与运营；原始卡片文字/别名：Microsoft Security Copilt）
+- Microsoft Teams（区域：执行闭环与运营）
+- Power BI（区域：数据底座与分析）
+- Azure Sentinel（区域：执行闭环与运营）
+
+必须保留的卡片产品条目（用于确保所有卡片产品都被映射进图，不要丢失）：
+- Agent Service；卡片：客户服务, 决策制定
+- Azure AI Bot Service；卡片：了解用户意图, 自动回答
+- Azure AI Custom Vision；卡片：检测异常
+- Azure AI Foundry；卡片：客户服务, 决策制定, 启用语音命令, 了解用户意图, 自动回答, 将文本转换为语音, AI诊断与运维助手, 对话式智能终端闭环, 自动化家庭运营, 全球统一运维与自动化处置
+- Azure AI Language；卡片：启用语音命令, 了解用户意图, 将文本转换为语音
+- Azure AI Search；卡片：自动回答
+- Azure AI Speech；卡片：对话式智能终端闭环
+- Azure Digital Twins；卡片：自动化家庭运营
+- Azure Machine Learning；卡片：检测异常
+- Microsoft Sentinel；原始文字：Azure Sentinel / Microsoft Sentinel；卡片：检测异常, 设备安全接入, 全球统一运维与自动化处置
+- Azure IoT Operations；原始文字：Azure loT Operations；卡片：自动化家庭运营
+- DataLayers；卡片：设备安全接入, 规则引擎可与实时数据预处理, 时序数据沉淀与运营分析, AI诊断与运维助手, 对话式智能终端闭环, 全球统一运维与自动化处置
+- Dynamics 365；卡片：告警、工单与业务系统闭环
+- EMQX；卡片：设备安全接入, 规则引擎可与实时数据预处理, AI诊断与运维助手, 对话式智能终端闭环, 告警、工单与业务系统闭环, 全球统一运维与自动化处置
+- FlowMQ；卡片：规则引擎可与实时数据预处理, 告警、工单与业务系统闭环, 全球统一运维与自动化处置
+- Microsoft 365 Agents SDK；卡片：了解用户意图, 自动回答
+- Microsoft 365 Copilot；卡片：客户服务, 决策制定
+- Microsoft Copilot Studio；卡片：了解用户意图, 自动回答, AI诊断与运维助手, 对话式智能终端闭环, 告警、工单与业务系统闭环
+- Microsoft Fabric；卡片：规则引擎可与实时数据预处理, 时序数据沉淀与运营分析
+- Microsoft Security Copilot；原始文字：Microsoft Security Copilt；卡片：全球统一运维与自动化处置
+- Microsoft Teams；卡片：告警、工单与业务系统闭环
+- Power BI；卡片：时序数据沉淀与运营分析
+- Azure Sentinel
+
+名称/OCR 修正必须体现在图例或小注中：
+- Azure Sentinel / Microsoft Sentinel -> Microsoft Sentinel
+- Azure loT Operations -> Azure IoT Operations
+- Microsoft Security Copilt -> Microsoft Security Copilot
+
+浅色背景区域（只能作为分组背景，不能画成服务节点）：
+- 用户与终端: Azure AI Speech, Azure AI Language
+- 设备接入与实时消息: EMQX, FlowMQ, Azure IoT Operations
+- 数据底座与分析: DataLayers, Microsoft Fabric, Power BI, Azure AI Search
+- AI 与智能体: Azure AI Foundry, Azure AI Bot Service, Azure Machine Learning, Azure AI Custom Vision, Microsoft Copilot Studio, Microsoft 365 Agents SDK, Agent Service, Microsoft 365 Copilot
+- 执行闭环与运营: Azure Digital Twins, Dynamics 365, Microsoft Teams, Microsoft Sentinel, Azure Sentinel, Microsoft Security Copilot
+
+请按从左到右的技术调用链路布局：用户/终端 -> 语音与设备接入 -> 消息流与数据底座 -> AI/智能体 -> 执行闭环与安全运维。
+
+真实技术调用与数据流箭头如下，必须用箭头表现：
+- 智能终端用户 -> 智能终端设备: 语音命令；用户向智能终端提出请求。
+- 智能终端设备 -> Azure AI Speech: 音频流；语音输入转写。
+- Azure AI Speech -> Azure AI Language: 文本与上下文；识别意图、参数和语言上下文。
+- Azure AI Language -> Azure AI Bot Service: 意图与会话上下文；进入对话通道和会话管理。
+- Azure AI Bot Service -> Microsoft Copilot Studio: 会话事件；编排对话流程和动作。
+- Microsoft Copilot Studio -> Azure AI Foundry: 任务与工具调用；调用模型、智能体和推理链路。
+- Microsoft 365 Copilot -> Agent Service: 业务用户请求；承载客户服务和决策制定入口。
+- Microsoft 365 Agents SDK -> Agent Service: 自定义 agent 扩展；扩展任务、插件和业务连接能力。
+- Agent Service -> Azure AI Foundry: agent 任务；把业务任务交给 AI 中枢执行。
+- 智能终端设备 -> EMQX: MQTT 遥测与事件；接入设备状态、日志和控制回执。
+- EMQX -> FlowMQ: 实时消息流；路由设备事件和告警。
+- EMQX -> Azure IoT Operations: 设备连接与边缘事件；支撑设备运营和控制通道。
+- FlowMQ -> DataLayers: 清洗后的时序事件；进入设备数据底座。
+- DataLayers -> Microsoft Fabric: 时序数据与分析数据；进入湖仓和实时分析。
+- Microsoft Fabric -> Azure AI Search: 产品文档、FAQ、故障知识；构建知识检索索引。
+- Azure AI Search -> Azure AI Foundry: 检索片段；为 RAG 回答和诊断提供依据。
+- Microsoft Fabric -> Azure Machine Learning: 特征与历史趋势；训练和部署异常检测模型。
+- Azure Machine Learning -> Azure AI Foundry: 异常结论与评分；辅助智能体诊断和决策。
+- 智能终端设备 -> Azure AI Custom Vision: 设备图像或状态截图；识别视觉类异常。
+- Azure AI Custom Vision -> Azure AI Foundry: 视觉异常结果；补充诊断上下文。
+- Microsoft Fabric -> Power BI: 运营指标；展示运营、服务质量和闭环执行指标。
+- Azure AI Foundry -> Azure AI Speech: 回答文本；把回答转成语音反馈。
+- Azure AI Speech -> 智能终端设备: 语音反馈；向终端用户播报结果。
+- Azure AI Foundry -> Azure Digital Twins: 状态查询与控制意图；校验设备状态和可执行动作。
+- Azure Digital Twins -> Azure IoT Operations: 目标状态；进入设备运营执行链路。
+- Azure AI Foundry -> EMQX: 设备控制指令；发布允许自动执行的终端动作。
+- Azure IoT Operations -> 智能终端设备: 执行命令与回执；完成边缘侧执行闭环。
+- Azure AI Foundry -> Dynamics 365: 工单、告警摘要、处置建议；把人工处理事项转入业务系统。
+- Dynamics 365 -> Microsoft Teams: 协作通知；通知人工确认和协同处理。
+- EMQX -> Microsoft Sentinel: 接入日志与异常行为；集中监控设备安全事件。
+- FlowMQ -> Microsoft Sentinel: 告警事件；进入安全运营链路。
+- Microsoft Sentinel -> Microsoft Security Copilot: 安全告警与调查上下文；生成安全处置建议。
+- Microsoft Security Copilot -> Microsoft Copilot Studio: 安全响应建议；让对话式运维流程考虑安全风险。
+- Microsoft Security Copilot -> Azure AI Foundry: 风险上下文；约束高风险自动化动作。
+
+原始 architecture_diagram_brief 边用于补充语义，必要时可作为箭头标签依据：
+- 智能终端用户 -> 智能终端设备: 语音命令 / voice interaction
+- 智能终端设备 -> 语音与语言理解 (Azure AI Speech, Azure AI Language): 音频、文本、语言上下文 / speech-to-text / language understanding
+- 智能终端设备 -> 设备接入与消息流 (EMQX, FlowMQ, Azure IoT Operations): 设备遥测、事件、日志、控制回执 / MQTT / streaming
+- 设备接入与消息流 (EMQX, FlowMQ, Azure IoT Operations) -> 设备数据与时序底座 (DataLayers, Microsoft Fabric): 清洗后的设备事件、时序数据 / stream processing / data ingestion
+- 设备数据与时序底座 (DataLayers, Microsoft Fabric) -> 异常检测与运营分析 (Azure Machine Learning, Azure AI Custom Vision, Power BI): 特征、历史趋势、视觉状态 / batch and real-time analytics
+- 知识检索 (Azure AI Search) -> 智能体编排中枢 (Azure AI Foundry, Azure AI Bot Service, Microsoft Copilot Studio, Microsoft 365 Agents SDK, Agent Service, Microsoft 365 Copilot): 知识片段、FAQ、处理手册 / retrieval augmented generation
+- 语音与语言理解 (Azure AI Speech, Azure AI Language) -> 智能体编排中枢 (Azure AI Foundry, Azure AI Bot Service, Microsoft Copilot Studio, Microsoft 365 Agents SDK, Agent Service, Microsoft 365 Copilot): 意图、参数、上下文 / agent orchestration
+- 异常检测与运营分析 (Azure Machine Learning, Azure AI Custom Vision, Power BI) -> 智能体编排中枢 (Azure AI Foundry, Azure AI Bot Service, Microsoft Copilot Studio, Microsoft 365 Agents SDK, Agent Service, Microsoft 365 Copilot): 异常结论、健康评分、运营指标 / AI decision context
+- 智能体编排中枢 (Azure AI Foundry, Azure AI Bot Service, Microsoft Copilot Studio, Microsoft 365 Agents SDK, Agent Service, Microsoft 365 Copilot) -> 智能终端设备: 回答文本、语音反馈 / bot response / text-to-speech
+- 智能体编排中枢 (Azure AI Foundry, Azure AI Bot Service, Microsoft Copilot Studio, Microsoft 365 Agents SDK, Agent Service, Microsoft 365 Copilot) -> 设备状态与控制模型 (Azure Digital Twins): 设备状态查询、目标状态、控制意图 / digital twin API
+- 智能体编排中枢 (Azure AI Foundry, Azure AI Bot Service, Microsoft Copilot Studio, Microsoft 365 Agents SDK, Agent Service, Microsoft 365 Copilot) -> 设备接入与消息流 (EMQX, FlowMQ, Azure IoT Operations): 设备控制指令 / command publish / MQTT
+- 智能体编排中枢 (Azure AI Foundry, Azure AI Bot Service, Microsoft Copilot Studio, Microsoft 365 Agents SDK, Agent Service, Microsoft 365 Copilot) -> 工单与协作闭环 (Dynamics 365, Microsoft Teams): 工单、告警摘要、处置建议 / business connector / workflow
+- 设备接入与消息流 (EMQX, FlowMQ, Azure IoT Operations) -> 安全监控与统一运维 (Microsoft Sentinel, Azure Sentinel, Microsoft Security Copilot): 安全事件、接入日志、异常行为 / security monitoring
+- 安全监控与统一运维 (Microsoft Sentinel, Azure Sentinel, Microsoft Security Copilot) -> 智能体编排中枢 (Azure AI Foundry, Azure AI Bot Service, Microsoft Copilot Studio, Microsoft 365 Agents SDK, Agent Service, Microsoft 365 Copilot): 安全告警、调查结论、响应建议 / security investigation workflow
+
+安全、治理、运维边界用浅色虚线或细边框表示：
+- 设备接入安全边界 covers 智能终端设备, EMQX, Azure IoT Operations, Microsoft Sentinel: 保护设备身份、连接、消息和命令通道。
+- 数据治理边界 covers DataLayers, Microsoft Fabric, Power BI: 管理设备数据、时序数据、分析数据和权限。
+- AI 执行控制边界 covers Azure AI Foundry, Microsoft Copilot Studio, Azure Digital Twins, Dynamics 365: 限制高风险自动化动作，记录模型判断和执行结果。
+- 安全运营边界 covers Microsoft Sentinel, Azure Sentinel, Microsoft Security Copilot: 集中监控安全事件、告警调查和自动化处置。
+
+卡片到产品上下文（不要把卡片标题画成抽象模块，只用于理解服务角色）：
+- 客户服务 / 1业务场景区 / 智能体: Azure AI Foundry, Microsoft 365 Copilot, Agent Service
+- 决策制定 / 1业务场景区 / 智能体: Microsoft 365 Copilot, Azure AI Foundry, Agent Service
+- 启用语音命令 / 2输入感知区 / 语音识别: Azure AI Foundry, Azure AI Language
+- 设备安全接入 / 2输入感知区 / 设备接入与数据治理: DataLayers, Microsoft Sentinel, EMQX
+- 规则引擎可与实时数据预处理 / 2输入感知区 / 设备接入与数据治理: EMQX, FlowMQ, DataLayers, Microsoft Fabric
+- 了解用户意图 / 3理解分析区 / 交流: Azure AI Bot Service, Azure AI Foundry, Azure AI Language, Microsoft Copilot Studio, Microsoft 365 Agents SDK
+- 检测异常 / 3理解分析区 / 数据和预测分析: Azure Machine Learning, Azure Sentinel, Azure AI Custom Vision
+- 时序数据沉淀与运营分析 / 3理解分析区 / 时序数据与AI数据底座: DataLayers, Microsoft Fabric, Power BI
+- 自动回答 / 4生成交互区 / 交流: Azure AI Search, Azure AI Foundry, Azure AI Bot Service, Microsoft Copilot Studio, Microsoft 365 Agents SDK
+- 将文本转换为语音 / 4生成交互区 / 交流: Azure AI Foundry, Azure AI Language
+- AI诊断与运维助手 / 4生成交互区 / 时序数据与AI数据底座: EMQX, Azure AI Foundry, DataLayers, Microsoft Copilot Studio
+- 对话式智能终端闭环 / 5执行闭环区 / 设备接入与数据治理: DataLayers, Azure AI Foundry, Azure AI Speech, Microsoft Copilot Studio, EMQX
+- 自动化家庭运营 / 5执行闭环区 / 导航与控制: Azure AI Foundry, Azure Digital Twins, Azure IoT Operations
+- 告警、工单与业务系统闭环 / 5执行闭环区 / Kafka与实时消息流: FlowMQ, EMQX, Dynamics 365, Microsoft Teams, Microsoft Copilot Studio
+- 全球统一运维与自动化处置 / 5执行闭环区 / 设备接入与数据治理: FlowMQ, EMQX, DataLayers, Microsoft Security Copilot, Azure AI Foundry, Microsoft Sentinel
+
+禁止事项：
+- 不要画“用户入口层”这种抽象模块。
+- 不要画“智能应用层”这种抽象模块。
+- 不要画“数据支撑层”这种抽象模块。
+- 不要画“安全治理层”这种抽象模块。
+- 不要画“业务服务平台”这种抽象模块。
+- 不要画“AI 能力中心”这种抽象模块。
+- 不要画“数据中台”这种抽象模块。
+- 不要画“统一运营平台”这种抽象模块。
+- 不要生成宣传海报风格。
+- 不要生成概念图、业务蓝图或只有抽象层级的流程图。
+- 不要使用大段文字说明。
+- 不要发明未列出的服务。
+- 不要把背景区域名当作节点。
+
+最终图像应该适合直接放入企业汇报 PPT，重点体现云服务之间的调用、数据流、部署关系和安全边界。

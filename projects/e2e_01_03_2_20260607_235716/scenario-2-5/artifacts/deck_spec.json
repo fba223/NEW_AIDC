@@ -1,0 +1,507 @@
+{
+  "schema_version": "aidc.deck_spec.v1",
+  "scenario": {
+    "id": "scenario-2-5",
+    "title": "场景 2.5：全球备件、库存与履约优化",
+    "summary": "以设备故障趋势驱动备件需求预测，联动全球库存与履约网络，实现从故障感知到供应链闭环的智能优化。",
+    "audience": "售前工作坊、解决方案评审与客户管理层沟通",
+    "presentation_goal": "把故障感知、备件需求预测、库存优化、履约执行和告警/工单回写串成可落地的端到端方案。",
+    "duration_minutes": 20
+  },
+  "deck": {
+    "format": "ppt169",
+    "language": "zh-CN",
+    "slide_count": 8,
+    "style": "clean enterprise consulting / presales",
+    "theme": {
+      "primary": "14213D",
+      "secondary": "0F766E",
+      "accent": "F59E0B",
+      "light": "E0F2F1",
+      "bg": "F8FAFC"
+    },
+    "fonts": {
+      "zh": "Microsoft YaHei",
+      "en": "Arial"
+    }
+  },
+  "assets": {
+    "architecture_image_path": "/Users/zhangpeng/Projects/NEW_AIDC/projects/e2e_01_03_2_20260607_235716/scenario-2-5/artifacts/architecture.png",
+    "architecture_image": {
+      "exists": true,
+      "width": 1792,
+      "height": 1008,
+      "aspect_ratio": 1.7778
+    },
+    "logo_path": null,
+    "brand_assets": []
+  },
+  "slides": [
+    {
+      "slide_no": 1,
+      "type": "cover",
+      "title": "场景 2.5：全球备件、库存与履约优化",
+      "key_message": "通过 EMQX/FlowMQ/DataLayers/Fabric 打通设备与供应链数据，用 Azure AI 与 Dynamics 365 将预测、诊断、履约和工单回写闭环自动化。",
+      "content_points": [
+        "场景 2.5：全球备件、库存与履约优化",
+        "以设备故障趋势驱动备件需求预测，联动全球库存与履约网络，实现从故障感知到供应链闭环的智能优化。",
+        "把故障感知、备件需求预测、库存优化、履约执行和告警/工单回写串成可落地的端到端方案。"
+      ],
+      "visual": {
+        "type": "title_system",
+        "data_ref": "scenario"
+      },
+      "speaker_notes": "开场先对齐场景和目标：以设备故障趋势和全球履约网络数据为核心，构建设备接入、实时预处理、时序分析、AI 诊断、库存预测、工单闭环和自动履行的一体化解决方案。"
+    },
+    {
+      "slide_no": 2,
+      "type": "demand_summary",
+      "title": "输入卡片与需求摘要",
+      "key_message": "12 张卡片共同构成从业务牵引到执行闭环的 AI workflow。",
+      "content_points": [
+        "业务牵引: 全球备件、库存与履约优化, 预测和规划需求",
+        "输入感知: 设备安全接入, 规则引擎可与实时数据预处理, 设备日志、故障码与AI数据检索",
+        "理解分析: 时序数据沉淀与运营分析, 实时异常检测与预测性维护",
+        "生成交互: AI诊断与运维助手, 自然语言设备运营分析",
+        "执行闭环: 全球统一运维与自动化处置, 告警、工单与业务系统闭环, 自动履行"
+      ],
+      "visual": {
+        "type": "zone_cards",
+        "data_ref": "recognized_cards_by_zone",
+        "items": [
+          {
+            "zone": "1业务场景区",
+            "label": "业务牵引",
+            "count": 2,
+            "card_titles": [
+              "全球备件、库存与履约优化",
+              "预测和规划需求"
+            ]
+          },
+          {
+            "zone": "2输入感知区",
+            "label": "输入感知",
+            "count": 3,
+            "card_titles": [
+              "设备安全接入",
+              "规则引擎可与实时数据预处理",
+              "设备日志、故障码与AI数据检索"
+            ]
+          },
+          {
+            "zone": "3理解分析区",
+            "label": "理解分析",
+            "count": 2,
+            "card_titles": [
+              "时序数据沉淀与运营分析",
+              "实时异常检测与预测性维护"
+            ]
+          },
+          {
+            "zone": "4生成交互区",
+            "label": "生成交互",
+            "count": 2,
+            "card_titles": [
+              "AI诊断与运维助手",
+              "自然语言设备运营分析"
+            ]
+          },
+          {
+            "zone": "5执行闭环区",
+            "label": "执行闭环",
+            "count": 3,
+            "card_titles": [
+              "全球统一运维与自动化处置",
+              "告警、工单与业务系统闭环",
+              "自动履行"
+            ]
+          }
+        ]
+      },
+      "speaker_notes": "这一页不逐张解释卡片，而是说明卡片组合出来的业务路径。"
+    },
+    {
+      "slide_no": 3,
+      "type": "pain_goals",
+      "title": "当前痛点与转型目标",
+      "key_message": "全球设备故障趋势无法稳定转化为备件需求、库存调拨和履约动作，导致缺件、过量库存、维修延迟和服务体验波动。",
+      "content_points": [
+        "设备故障码、维修记录、库存和履约数据分散，难以提前预测备件需求。",
+        "跨区域库存水位、维修负载和供应链履约计划缺少统一优化。",
+        "告警、工单、业务系统和设备控制链路之间反馈不及时。",
+        "运维人员需要依赖专家经验解释故障并决定下一步处置。",
+        "提前识别高风险部件和区域备件缺口。"
+      ],
+      "visual": {
+        "type": "pain_goal_split",
+        "data_ref": "context",
+        "pain_points": [
+          "设备故障码、维修记录、库存和履约数据分散，难以提前预测备件需求。",
+          "跨区域库存水位、维修负载和供应链履约计划缺少统一优化。",
+          "告警、工单、业务系统和设备控制链路之间反馈不及时。",
+          "运维人员需要依赖专家经验解释故障并决定下一步处置。"
+        ],
+        "desired_outcomes": [
+          "提前识别高风险部件和区域备件缺口。",
+          "将预测结果转化为采购、调拨、仓储和履约计划。",
+          "通过 AI 助手提升诊断、问答、处置建议和协同效率。",
+          "把告警和工单处理结果回写至消息流，持续优化模型和规则。"
+        ]
+      },
+      "speaker_notes": "用业务现状解释为什么需要这套 workflow，而不是直接进入产品堆叠。"
+    },
+    {
+      "slide_no": 4,
+      "type": "solution_overview",
+      "title": "方案总览",
+      "key_message": "通过 EMQX/FlowMQ/DataLayers/Fabric 打通设备与供应链数据，用 Azure AI 与 Dynamics 365 将预测、诊断、履约和工单回写闭环自动化。",
+      "content_points": [
+        "设备安全接入与连接治理",
+        "规则引擎和实时数据预处理",
+        "时序数据沉淀、检索和运营分析",
+        "异常检测、需求预测和预测性维护",
+        "AI 诊断助手与自然语言 BI"
+      ],
+      "visual": {
+        "type": "process_flow",
+        "data_ref": "solution.end_to_end_process",
+        "items": [
+          {
+            "zone": "1业务场景区",
+            "label": "业务牵引",
+            "purpose": "明确业务目标：从设备故障趋势预测备件需求，并联动全球库存、采购和履约计划。",
+            "card_titles": [
+              "全球备件、库存与履约优化",
+              "预测和规划需求"
+            ],
+            "outputs": [
+              "备件需求预测目标",
+              "区域库存缺口清单",
+              "业务 KPI 与履约优先级"
+            ]
+          },
+          {
+            "zone": "2输入感知区",
+            "label": "输入感知",
+            "purpose": "安全接入设备数据并把日志、故障码、维修知识和实时消息预处理为可分析资产。",
+            "card_titles": [
+              "设备安全接入",
+              "规则引擎可与实时数据预处理",
+              "设备日志、故障码与AI数据检索"
+            ],
+            "outputs": [
+              "标准化设备事件",
+              "清洗富化后的消息流",
+              "AI 可检索故障知识资产"
+            ]
+          },
+          {
+            "zone": "3理解分析区",
+            "label": "理解分析",
+            "purpose": "沉淀时序与运营数据，训练异常检测、故障风险和需求预测模型。",
+            "card_titles": [
+              "时序数据沉淀与运营分析",
+              "实时异常检测与预测性维护"
+            ],
+            "outputs": [
+              "异常评分",
+              "预测性维护建议",
+              "区域备件需求与维修负载预测"
+            ]
+          },
+          {
+            "zone": "4生成交互区",
+            "label": "生成交互",
+            "purpose": "通过 AI 助手和自然语言分析把模型结果解释给运维、供应链和业务人员。",
+            "card_titles": [
+              "AI诊断与运维助手",
+              "自然语言设备运营分析"
+            ],
+            "outputs": [
+              "故障解释",
+              "处置建议",
+              "自然语言运营洞察"
+            ]
+          },
+          {
+            "zone": "5执行闭环区",
+            "label": "执行闭环",
+            "purpose": "把建议转化为库存、履约、工单、协同通知和设备控制动作，并将结果回写消息流。",
+            "card_titles": [
+              "全球统一运维与自动化处置",
+              "告警、工单与业务系统闭环",
+              "自动履行"
+            ],
+            "outputs": [
+              "补货/调拨/履约任务",
+              "工单状态回写",
+              "自动处置动作"
+            ]
+          }
+        ]
+      },
+      "speaker_notes": "按五个使用区讲清从输入到闭环的端到端流向。"
+    },
+    {
+      "slide_no": 5,
+      "type": "product_mapping",
+      "title": "产品与能力映射",
+      "key_message": "每个产品承担明确层次职责，让方案围绕业务闭环展开，而不是泛化堆叠。",
+      "content_points": [
+        "设备接入: EMQX, Azure IoT Operations",
+        "实时消息: FlowMQ",
+        "数据底座: Microsoft Fabric, DataLayers, Azure AI Search",
+        "AI 与分析: Azure Machine Learning, Azure AI Foundry, Azure Digital Twins",
+        "Copilot 交互: Power BI, Microsoft Copilot Studio, Copilot for Power BI"
+      ],
+      "visual": {
+        "type": "product_layer_matrix",
+        "data_ref": "products",
+        "items": [
+          {
+            "layer": "device_connectivity",
+            "label": "设备接入",
+            "products": [
+              "EMQX",
+              "Azure IoT Operations"
+            ],
+            "role": "承载设备 MQTT 接入、主题治理、规则引擎和设备控制消息下发。；作为 Azure IoT Operations 的目录误写项，用于边缘/现场设备操作与自动履行联动。"
+          },
+          {
+            "layer": "streaming",
+            "label": "实时消息",
+            "products": [
+              "FlowMQ"
+            ],
+            "role": "承载 Kafka/流式消息分发，将告警、工单和处理结果回写到消息流。"
+          },
+          {
+            "layer": "data_platform",
+            "label": "数据底座",
+            "products": [
+              "Microsoft Fabric",
+              "DataLayers",
+              "Azure AI Search"
+            ],
+            "role": "统一分析数据底座，承接库存、维修、供应链和设备运行数据建模。；沉淀时序数据、设备日志、故障码和向量/全文检索数据，支撑运营分析和 RAG。"
+          },
+          {
+            "layer": "ai_analytics",
+            "label": "AI 与分析",
+            "products": [
+              "Azure Machine Learning",
+              "Azure AI Foundry",
+              "Azure Digital Twins"
+            ],
+            "role": "训练需求预测、故障风险预测、异常检测和库存缺口模型。；编排诊断助手、RAG、智能体和预测性维护生成式 AI 能力。"
+          },
+          {
+            "layer": "copilot_interaction",
+            "label": "Copilot 交互",
+            "products": [
+              "Power BI",
+              "Microsoft Copilot Studio",
+              "Copilot for Power BI"
+            ],
+            "role": "提供设备运营、区域库存、故障趋势和履约绩效看板。；面向运维、客服和供应链人员构建诊断与处置助手。"
+          },
+          {
+            "layer": "business_application",
+            "label": "业务应用",
+            "products": [
+              "Dynamics 365 Supply Chain Management",
+              "Dynamics 365",
+              "Microsoft Teams"
+            ],
+            "role": "执行备件需求计划、库存优化、采购、仓储和履约协同。；承接工单、客服和业务处理闭环。"
+          },
+          {
+            "layer": "security_operations",
+            "label": "安全运营",
+            "products": [
+              "Microsoft Sentinel",
+              "Microsoft Security Copilot"
+            ],
+            "role": "统一监控接入安全、异常连接、规则执行和安全告警。；作为 Microsoft Security Copilot 的目录误写项，用于辅助安全运营研判。"
+          }
+        ]
+      },
+      "speaker_notes": "把产品映射到职责层，强调保留卡片产品和实际落地角色。"
+    },
+    {
+      "slide_no": 6,
+      "type": "architecture",
+      "title": "技术架构图",
+      "key_message": "设备通过安全 MQTT 接入 EMQX，消息经规则引擎和 FlowMQ 分发至 DataLayers、Fabric 与业务系统；AI 层基于时序、知识和供应链数据完成预测、诊断与助手编排；执行层联动 Dynamics 365、Teams、IoT Operations 和设备控制链路，并把告警/工单结果回写至消息流。",
+      "content_points": [
+        "方案标题：场景 2.5：全球备件、库存与履约优化",
+        "业务场景：全球备件、库存与履约优化",
+        "图类型：end_to_end_product_architecture",
+        "图像输出：`/Users/zhangpeng/Projects/NEW_AIDC/projects/e2e_01_03_2_20260607_235716/scenario-2-5/artifacts/architecture.png`"
+      ],
+      "visual": {
+        "type": "architecture_image",
+        "image_path": "/Users/zhangpeng/Projects/NEW_AIDC/projects/e2e_01_03_2_20260607_235716/scenario-2-5/artifacts/architecture.png",
+        "data_ref": "architecture.png"
+      },
+      "speaker_notes": "架构图页只讲关键连接、边界和反馈回路，避免逐节点朗读。"
+    },
+    {
+      "slide_no": 7,
+      "type": "roadmap",
+      "title": "实施路径",
+      "key_message": "从 MVP 验证到规模化推广，分阶段降低集成和运营风险。",
+      "content_points": [
+        "阶段一：数据与接入基线: 建立全球设备安全接入、主题规范、规则引擎和数据落地基线。",
+        "阶段二：分析与预测模型: 构建异常检测、故障风险、备件需求和库存缺口预测能力。",
+        "阶段三：AI 助手与业务闭环: 把预测和诊断结果转化为可执行的工单、履约和协同动作。",
+        "阶段四：全球化推广与自动优化: 将区域模板、安全监控和自动履行扩展到全球多区域运营。"
+      ],
+      "visual": {
+        "type": "roadmap",
+        "data_ref": "solution.implementation_plan",
+        "items": [
+          {
+            "phase_no": 1,
+            "name": "阶段一：数据与接入基线",
+            "objective": "建立全球设备安全接入、主题规范、规则引擎和数据落地基线。",
+            "deliverables": [
+              "设备接入规范",
+              "数据映射与治理清单",
+              "实时消息与时序入湖链路"
+            ]
+          },
+          {
+            "phase_no": 2,
+            "name": "阶段二：分析与预测模型",
+            "objective": "构建异常检测、故障风险、备件需求和库存缺口预测能力。",
+            "deliverables": [
+              "预测模型与评估报告",
+              "运营分析语义模型",
+              "异常与需求预测 API"
+            ]
+          },
+          {
+            "phase_no": 3,
+            "name": "阶段三：AI 助手与业务闭环",
+            "objective": "把预测和诊断结果转化为可执行的工单、履约和协同动作。",
+            "deliverables": [
+              "AI 诊断与运维助手",
+              "工单与履约集成流程",
+              "反馈回路事件规范"
+            ]
+          },
+          {
+            "phase_no": 4,
+            "name": "阶段四：全球化推广与自动优化",
+            "objective": "将区域模板、安全监控和自动履行扩展到全球多区域运营。",
+            "deliverables": [
+              "全球运维模板",
+              "自动履行试点",
+              "持续优化运营看板"
+            ]
+          }
+        ]
+      },
+      "speaker_notes": "强调每个阶段的可验证交付物和依赖关系。"
+    },
+    {
+      "slide_no": 8,
+      "type": "summary_next_steps",
+      "title": "价值总结与下一步",
+      "key_message": "把 AI workflow 从一次共创结果推进到可验证、可部署、可运营的闭环方案。",
+      "content_points": [
+        "关键备件缺货率下降",
+        "预测性维护命中率提升",
+        "平均维修等待时间缩短",
+        "告警到工单创建时延降低",
+        "工单处理结果回写率提升"
+      ],
+      "visual": {
+        "type": "value_next_steps",
+        "data_ref": "success_metrics_and_open_questions",
+        "metrics": [
+          "关键备件缺货率下降",
+          "预测性维护命中率提升",
+          "平均维修等待时间缩短",
+          "告警到工单创建时延降低",
+          "工单处理结果回写率提升"
+        ],
+        "next_steps": [
+          "目标客户当前是否已有 Dynamics 365、工单系统或第三方供应链系统需要优先集成？",
+          "预测优化的首批关键备件、区域和服务等级目标是什么？",
+          "哪些自动履行动作需要人工审批，哪些可以全自动执行？"
+        ]
+      },
+      "speaker_notes": "用指标和下一步收束，明确后续需要确认的业务与技术边界。"
+    }
+  ],
+  "coverage": {
+    "card_titles": [
+      "全球备件、库存与履约优化",
+      "预测和规划需求",
+      "设备安全接入",
+      "规则引擎可与实时数据预处理",
+      "设备日志、故障码与AI数据检索",
+      "时序数据沉淀与运营分析",
+      "实时异常检测与预测性维护",
+      "AI诊断与运维助手",
+      "自然语言设备运营分析",
+      "全球统一运维与自动化处置",
+      "告警、工单与业务系统闭环",
+      "自动履行"
+    ],
+    "product_names": [
+      "Microsoft Fabric",
+      "Azure Machine Learning",
+      "DataLayers",
+      "EMQX",
+      "Dynamics 365 Supply Chain Management",
+      "Azure AI Foundry",
+      "Microsoft Sentinel",
+      "FlowMQ",
+      "Azure AI Search",
+      "Power BI",
+      "Microsoft Copilot Studio",
+      "Copilot for Power BI",
+      "Microsoft Security Copilot",
+      "Dynamics 365",
+      "Microsoft Teams",
+      "Azure IoT Operations",
+      "Azure Digital Twins",
+      "Microsoft Security Copilt",
+      "Azure loT Operations"
+    ],
+    "business_value": [
+      "关键备件缺货率下降",
+      "预测性维护命中率提升",
+      "平均维修等待时间缩短",
+      "告警到工单创建时延降低",
+      "工单处理结果回写率提升"
+    ],
+    "risks": [
+      "{\"risk\": \"设备日志、故障码和维修记录质量不一致，影响预测和诊断准确率。\", \"mitigation\": \"建立数据字典、故障码标准化、质量校验和人工标注反馈机制。\"}",
+      "{\"risk\": \"全球消息链路高吞吐和跨区域延迟可能导致告警滞后。\", \"mitigation\": \"按区域部署连接治理和流式缓冲，监控消费者积压、桥接失败和端到端延迟。\"}",
+      "{\"risk\": \"AI 建议直接驱动履约或设备控制可能带来误操作。\", \"mitigation\": \"对高风险动作设置阈值、审批、人机确认和回滚策略。\"}",
+      "{\"risk\": \"供应链、工单、仓储和设备控制系统集成复杂。\", \"mitigation\": \"先选择单区域和关键备件试点，定义事件契约和 API 适配层后再扩展。\"}",
+      "{\"risk\": \"设备身份和跨区域数据访问存在安全与合规风险。\", \"mitigation\": \"使用 TLS、认证授权、ACL、审计、Sentinel 监控和分区访问策略。\"}"
+    ],
+    "next_steps": [
+      "目标客户当前是否已有 Dynamics 365、工单系统或第三方供应链系统需要优先集成？",
+      "预测优化的首批关键备件、区域和服务等级目标是什么？",
+      "哪些自动履行动作需要人工审批，哪些可以全自动执行？"
+    ]
+  },
+  "source_files": {
+    "cards": "/Users/zhangpeng/Projects/NEW_AIDC/projects/e2e_01_03_2_20260607_235716/scenario-2-5/artifacts/cards.json",
+    "solution": "/Users/zhangpeng/Projects/NEW_AIDC/projects/e2e_01_03_2_20260607_235716/scenario-2-5/artifacts/solution.json",
+    "workflow_context": "/Users/zhangpeng/Projects/NEW_AIDC/projects/e2e_01_03_2_20260607_235716/scenario-2-5/artifacts/workflow_context.md",
+    "architecture_spec": "/Users/zhangpeng/Projects/NEW_AIDC/projects/e2e_01_03_2_20260607_235716/scenario-2-5/artifacts/architecture_spec.md",
+    "architecture_image": "/Users/zhangpeng/Projects/NEW_AIDC/projects/e2e_01_03_2_20260607_235716/scenario-2-5/artifacts/architecture.png"
+  },
+  "generation_notes": [
+    "deck_spec is the canonical slide-ready contract for Stage 03.2.",
+    "Renderer should letterbox non-16:9 architecture images rather than stretching them.",
+    "Coverage lists preserve all recognized cards and products; slides use representative summaries to avoid text overflow."
+  ]
+}

@@ -1,0 +1,191 @@
+{
+  "image": "/Users/zhangpeng/Projects/NEW_AIDC/artifacts/scenario_images/scenario-1-3.jpg",
+  "catalog": "/Users/zhangpeng/Projects/NEW_AIDC/agents/01card_recognition/card-recognition/all.json",
+  "model": "gpt-5.4",
+  "base_url": "https://aiimage23.services.ai.azure.com/openai/v1",
+  "api_calls_used": 2,
+  "first_pass_recognitions": [
+    {
+      "zone": "1业务场景区",
+      "title_text": "客户服务",
+      "visual_order": 1,
+      "confidence": "high",
+      "source": "first_pass"
+    },
+    {
+      "zone": "2输入感知区",
+      "title_text": "设备安全接入",
+      "visual_order": 1,
+      "confidence": "high",
+      "source": "first_pass"
+    },
+    {
+      "zone": "2输入感知区",
+      "title_text": "规则引擎与实时数据预处理",
+      "visual_order": 2,
+      "confidence": "high",
+      "source": "first_pass"
+    },
+    {
+      "zone": "2输入感知区",
+      "title_text": "设备日志、故障码与 AI 数据检索",
+      "visual_order": 3,
+      "confidence": "high",
+      "source": "first_pass"
+    },
+    {
+      "zone": "3理解分析区",
+      "title_text": "了解用户意图",
+      "visual_order": 1,
+      "confidence": "high",
+      "source": "first_pass"
+    },
+    {
+      "zone": "3理解分析区",
+      "title_text": "汇总文本",
+      "visual_order": 2,
+      "confidence": "high",
+      "source": "first_pass"
+    },
+    {
+      "zone": "3理解分析区",
+      "title_text": "时序数据模式与运算分析",
+      "visual_order": 3,
+      "confidence": "medium",
+      "source": "first_pass"
+    },
+    {
+      "zone": "4生成交互区",
+      "title_text": "翻译文本",
+      "visual_order": 1,
+      "confidence": "high",
+      "source": "first_pass"
+    },
+    {
+      "zone": "4生成交互区",
+      "title_text": "自动回答",
+      "visual_order": 2,
+      "confidence": "high",
+      "source": "first_pass"
+    },
+    {
+      "zone": "4生成交互区",
+      "title_text": "AI 诊断与运维助手",
+      "visual_order": 3,
+      "confidence": "high",
+      "source": "first_pass"
+    },
+    {
+      "zone": "5执行闭环区",
+      "title_text": "告警、工单与业务系统闭环",
+      "visual_order": 1,
+      "confidence": "high",
+      "source": "first_pass"
+    },
+    {
+      "zone": "5执行闭环区",
+      "title_text": "对话式智能终端闭环",
+      "visual_order": 2,
+      "confidence": "high",
+      "source": "first_pass"
+    }
+  ],
+  "final_matches": [
+    {
+      "title": "客户服务",
+      "zone": "1业务场景区",
+      "score": 1.0,
+      "visual_order": 1,
+      "source": "verification",
+      "raw_title": "客户服务"
+    },
+    {
+      "title": "设备安全接入",
+      "zone": "2输入感知区",
+      "score": 1.0,
+      "visual_order": 1,
+      "source": "verification",
+      "raw_title": "设备安全接入"
+    },
+    {
+      "title": "规则引擎可与实时数据预处理",
+      "zone": "2输入感知区",
+      "score": 1.0,
+      "visual_order": 2,
+      "source": "verification",
+      "raw_title": "规则引擎可与实时数据预处理"
+    },
+    {
+      "title": "设备日志、故障码与AI数据检索",
+      "zone": "2输入感知区",
+      "score": 1.0,
+      "visual_order": 3,
+      "source": "verification",
+      "raw_title": "设备日志、故障码与AI数据检索"
+    },
+    {
+      "title": "了解用户意图",
+      "zone": "3理解分析区",
+      "score": 1.0,
+      "visual_order": 1,
+      "source": "verification",
+      "raw_title": "了解用户意图"
+    },
+    {
+      "title": "汇总文本",
+      "zone": "3理解分析区",
+      "score": 1.0,
+      "visual_order": 2,
+      "source": "verification",
+      "raw_title": "汇总文本"
+    },
+    {
+      "title": "实时异常检测与预测性维护",
+      "zone": "3理解分析区",
+      "score": 1.0,
+      "visual_order": 3,
+      "source": "verification",
+      "raw_title": "实时异常检测与预测性维护"
+    },
+    {
+      "title": "翻译文本",
+      "zone": "4生成交互区",
+      "score": 1.0,
+      "visual_order": 1,
+      "source": "verification",
+      "raw_title": "翻译文本"
+    },
+    {
+      "title": "自动回答",
+      "zone": "4生成交互区",
+      "score": 1.0,
+      "visual_order": 2,
+      "source": "verification",
+      "raw_title": "自动回答"
+    },
+    {
+      "title": "AI诊断与运维助手",
+      "zone": "4生成交互区",
+      "score": 1.0,
+      "visual_order": 3,
+      "source": "verification",
+      "raw_title": "AI诊断与运维助手"
+    },
+    {
+      "title": "告警、工单与业务系统闭环",
+      "zone": "5执行闭环区",
+      "score": 1.0,
+      "visual_order": 1,
+      "source": "verification",
+      "raw_title": "告警、工单与业务系统闭环"
+    },
+    {
+      "title": "对话式智能终端闭环",
+      "zone": "5执行闭环区",
+      "score": 1.0,
+      "visual_order": 2,
+      "source": "verification",
+      "raw_title": "对话式智能终端闭环"
+    }
+  ]
+}

@@ -1,0 +1,509 @@
+{
+  "run_dir": "/Users/zhangpeng/Projects/NEW_AIDC/projects/e2e_01_03_2_20260607_235716",
+  "validated_at": "2026-06-08T01:14:39",
+  "scenario_count": 15,
+  "pass_count": 13,
+  "partial_count": 2,
+  "failed_count": 0,
+  "scenarios": [
+    {
+      "scenario": "scenario-1-1",
+      "status": "PASS",
+      "cards_count": 15,
+      "products_count": 23,
+      "architecture_size": "1792x1008",
+      "deck_slides": 8,
+      "deck_media_files": 1,
+      "issues": [],
+      "observed_artifact_started_at": "2026-06-08T00:11:39",
+      "observed_artifact_finished_at": "2026-06-08T00:16:05",
+      "observed_artifact_duration_seconds": 265.8,
+      "started_at": "2026-06-08T00:11:39",
+      "finished_at": "2026-06-08T00:16:05",
+      "duration_seconds": 265.8,
+      "architecture_generation_mode": "image2",
+      "architecture_image2_regeneration": {
+        "status": "image2_replaced",
+        "started_at": "2026-06-08T09:51:26",
+        "finished_at": "2026-06-08T09:52:36",
+        "duration_seconds": 69.9,
+        "requested_size": "1792x1008",
+        "image_size": "1792x1008",
+        "log_file": "/Users/zhangpeng/Projects/NEW_AIDC/projects/e2e_01_03_2_20260607_235716/scenario-1-1/artifacts/architecture_image2_regeneration_log.json",
+        "ppt_media_replaced": [
+          "ppt/media/image1.png"
+        ]
+      }
+    },
+    {
+      "scenario": "scenario-1-2",
+      "status": "PARTIAL",
+      "cards_count": 12,
+      "products_count": 17,
+      "architecture_size": "1024x1024",
+      "deck_slides": 8,
+      "deck_media_files": 1,
+      "issues": [
+        "architecture_size_1024x1024"
+      ],
+      "observed_artifact_started_at": "2026-06-08T00:10:08",
+      "observed_artifact_finished_at": "2026-06-08T00:18:37",
+      "observed_artifact_duration_seconds": 508.8,
+      "started_at": "2026-06-08T00:10:08",
+      "finished_at": "2026-06-08T00:18:37",
+      "duration_seconds": 508.8,
+      "architecture_generation_mode": "image2"
+    },
+    {
+      "scenario": "scenario-1-3",
+      "status": "PASS",
+      "cards_count": 12,
+      "products_count": 19,
+      "architecture_size": "1792x1008",
+      "deck_slides": 8,
+      "deck_media_files": 1,
+      "issues": [],
+      "observed_artifact_started_at": "2026-06-08T00:12:25",
+      "observed_artifact_finished_at": "2026-06-08T00:21:24",
+      "observed_artifact_duration_seconds": 539.4,
+      "started_at": "2026-06-08T00:12:25",
+      "finished_at": "2026-06-08T00:21:24",
+      "duration_seconds": 539.4,
+      "architecture_generation_mode": "image2",
+      "architecture_image2_regeneration": {
+        "status": "image2_replaced",
+        "started_at": "2026-06-08T09:52:36",
+        "finished_at": "2026-06-08T09:54:02",
+        "duration_seconds": 85.8,
+        "requested_size": "1792x1008",
+        "image_size": "1792x1008",
+        "log_file": "/Users/zhangpeng/Projects/NEW_AIDC/projects/e2e_01_03_2_20260607_235716/scenario-1-3/artifacts/architecture_image2_regeneration_log.json",
+        "ppt_media_replaced": [
+          "ppt/media/image1.png"
+        ]
+      }
+    },
+    {
+      "scenario": "scenario-1-4",
+      "status": "PASS",
+      "cards_count": 12,
+      "products_count": 19,
+      "architecture_size": "1792x1008",
+      "deck_slides": 8,
+      "deck_media_files": 1,
+      "issues": [],
+      "observed_artifact_started_at": "2026-06-08T00:19:16",
+      "observed_artifact_finished_at": "2026-06-08T00:28:36",
+      "observed_artifact_duration_seconds": 560.5,
+      "started_at": "2026-06-08T00:19:16",
+      "finished_at": "2026-06-08T00:28:36",
+      "duration_seconds": 560.5,
+      "architecture_generation_mode": "image2",
+      "architecture_image2_regeneration": {
+        "status": "image2_replaced",
+        "started_at": "2026-06-08T09:54:02",
+        "finished_at": "2026-06-08T09:56:04",
+        "duration_seconds": 121.4,
+        "requested_size": "1792x1008",
+        "image_size": "1792x1008",
+        "log_file": "/Users/zhangpeng/Projects/NEW_AIDC/projects/e2e_01_03_2_20260607_235716/scenario-1-4/artifacts/architecture_image2_regeneration_log.json",
+        "ppt_media_replaced": [
+          "ppt/media/image1.png"
+        ]
+      }
+    },
+    {
+      "scenario": "scenario-2-1",
+      "status": "PASS",
+      "cards_count": 15,
+      "products_count": 19,
+      "architecture_size": "1792x1008",
+      "deck_slides": 8,
+      "deck_media_files": 1,
+      "issues": [],
+      "observed_artifact_started_at": "2026-06-08T00:23:10",
+      "observed_artifact_finished_at": "2026-06-08T00:31:50",
+      "observed_artifact_duration_seconds": 519.9,
+      "started_at": "2026-06-08T00:23:10",
+      "finished_at": "2026-06-08T00:31:50",
+      "duration_seconds": 519.9,
+      "architecture_generation_mode": "image2",
+      "architecture_image2_regeneration": {
+        "status": "image2_replaced",
+        "started_at": "2026-06-08T09:56:04",
+        "finished_at": "2026-06-08T09:57:16",
+        "duration_seconds": 72.8,
+        "requested_size": "1792x1008",
+        "image_size": "1792x1008",
+        "log_file": "/Users/zhangpeng/Projects/NEW_AIDC/projects/e2e_01_03_2_20260607_235716/scenario-2-1/artifacts/architecture_image2_regeneration_log.json",
+        "ppt_media_replaced": [
+          "ppt/media/image1.png"
+        ]
+      }
+    },
+    {
+      "scenario": "scenario-2-2",
+      "status": "PASS",
+      "cards_count": 15,
+      "products_count": 18,
+      "architecture_size": "1792x1008",
+      "deck_slides": 8,
+      "deck_media_files": 1,
+      "issues": [],
+      "observed_artifact_started_at": "2026-06-08T00:25:21",
+      "observed_artifact_finished_at": "2026-06-08T00:31:03",
+      "observed_artifact_duration_seconds": 341.6,
+      "started_at": "2026-06-08T00:25:21",
+      "finished_at": "2026-06-08T00:31:03",
+      "duration_seconds": 341.6,
+      "architecture_generation_mode": "image2",
+      "architecture_image2_regeneration": {
+        "status": "image2_replaced",
+        "started_at": "2026-06-08T09:58:32",
+        "finished_at": "2026-06-08T10:00:35",
+        "duration_seconds": 123.0,
+        "requested_size": "1792x1008",
+        "image_size": "1792x1008",
+        "log_file": "/Users/zhangpeng/Projects/NEW_AIDC/projects/e2e_01_03_2_20260607_235716/scenario-2-2/artifacts/architecture_image2_regeneration_log.json",
+        "ppt_media_replaced": [
+          "ppt/media/image1.png"
+        ]
+      }
+    },
+    {
+      "scenario": "scenario-2-3",
+      "status": "PASS",
+      "cards_count": 14,
+      "products_count": 18,
+      "architecture_size": "1792x1008",
+      "deck_slides": 8,
+      "deck_media_files": 1,
+      "issues": [],
+      "observed_artifact_started_at": "2026-06-08T00:34:55",
+      "observed_artifact_finished_at": "2026-06-08T00:41:26",
+      "observed_artifact_duration_seconds": 390.7,
+      "started_at": "2026-06-08T00:34:55",
+      "finished_at": "2026-06-08T00:41:26",
+      "duration_seconds": 390.7,
+      "architecture_generation_mode": "image2",
+      "architecture_image2_regeneration": {
+        "status": "image2_replaced",
+        "started_at": "2026-06-08T10:00:35",
+        "finished_at": "2026-06-08T10:02:43",
+        "duration_seconds": 128.2,
+        "requested_size": "1792x1008",
+        "image_size": "1792x1008",
+        "log_file": "/Users/zhangpeng/Projects/NEW_AIDC/projects/e2e_01_03_2_20260607_235716/scenario-2-3/artifacts/architecture_image2_regeneration_log.json",
+        "ppt_media_replaced": [
+          "ppt/media/image1.png"
+        ]
+      }
+    },
+    {
+      "scenario": "scenario-2-4",
+      "status": "PASS",
+      "cards_count": 15,
+      "products_count": 22,
+      "architecture_size": "1792x1008",
+      "deck_slides": 8,
+      "deck_media_files": 1,
+      "issues": [],
+      "observed_artifact_started_at": "2026-06-08T00:36:51",
+      "observed_artifact_finished_at": "2026-06-08T00:44:44",
+      "observed_artifact_duration_seconds": 472.5,
+      "started_at": "2026-06-08T00:36:51",
+      "finished_at": "2026-06-08T00:44:44",
+      "duration_seconds": 472.5,
+      "architecture_generation_mode": "image2",
+      "architecture_image2_regeneration": {
+        "status": "image2_replaced",
+        "started_at": "2026-06-08T10:02:43",
+        "finished_at": "2026-06-08T10:04:01",
+        "duration_seconds": 77.7,
+        "requested_size": "1792x1008",
+        "image_size": "1792x1008",
+        "log_file": "/Users/zhangpeng/Projects/NEW_AIDC/projects/e2e_01_03_2_20260607_235716/scenario-2-4/artifacts/architecture_image2_regeneration_log.json",
+        "ppt_media_replaced": [
+          "ppt/media/image1.png"
+        ]
+      }
+    },
+    {
+      "scenario": "scenario-2-5",
+      "status": "PASS",
+      "cards_count": 12,
+      "products_count": 17,
+      "architecture_size": "1792x1008",
+      "deck_slides": 8,
+      "deck_media_files": 1,
+      "issues": [],
+      "observed_artifact_started_at": "2026-06-08T00:36:32",
+      "observed_artifact_finished_at": "2026-06-08T00:41:32",
+      "observed_artifact_duration_seconds": 299.6,
+      "started_at": "2026-06-08T00:36:32",
+      "finished_at": "2026-06-08T00:41:32",
+      "duration_seconds": 299.6,
+      "architecture_generation_mode": "image2",
+      "architecture_image2_regeneration": {
+        "status": "image2_replaced",
+        "started_at": "2026-06-08T10:04:01",
+        "finished_at": "2026-06-08T10:05:27",
+        "duration_seconds": 86.5,
+        "requested_size": "1792x1008",
+        "image_size": "1792x1008",
+        "log_file": "/Users/zhangpeng/Projects/NEW_AIDC/projects/e2e_01_03_2_20260607_235716/scenario-2-5/artifacts/architecture_image2_regeneration_log.json",
+        "ppt_media_replaced": [
+          "ppt/media/image1.png"
+        ]
+      }
+    },
+    {
+      "scenario": "scenario-2-6",
+      "status": "PASS",
+      "cards_count": 14,
+      "products_count": 23,
+      "architecture_size": "1792x1008",
+      "deck_slides": 8,
+      "deck_media_files": 1,
+      "issues": [],
+      "observed_artifact_started_at": "2026-06-08T00:46:24",
+      "observed_artifact_finished_at": "2026-06-08T00:52:27",
+      "observed_artifact_duration_seconds": 362.7,
+      "started_at": "2026-06-08T00:46:24",
+      "finished_at": "2026-06-08T00:52:27",
+      "duration_seconds": 362.7,
+      "architecture_generation_mode": "image2",
+      "architecture_image2_regeneration": {
+        "status": "image2_replaced",
+        "started_at": "2026-06-08T10:05:27",
+        "finished_at": "2026-06-08T10:06:40",
+        "duration_seconds": 73.1,
+        "requested_size": "1792x1008",
+        "image_size": "1792x1008",
+        "log_file": "/Users/zhangpeng/Projects/NEW_AIDC/projects/e2e_01_03_2_20260607_235716/scenario-2-6/artifacts/architecture_image2_regeneration_log.json",
+        "ppt_media_replaced": [
+          "ppt/media/image1.png"
+        ]
+      }
+    },
+    {
+      "scenario": "scenario-2-7",
+      "status": "PASS",
+      "cards_count": 14,
+      "products_count": 22,
+      "architecture_size": "1792x1008",
+      "deck_slides": 8,
+      "deck_media_files": 2,
+      "issues": [],
+      "observed_artifact_started_at": "2026-06-08T00:47:24",
+      "observed_artifact_finished_at": "2026-06-08T00:54:22",
+      "observed_artifact_duration_seconds": 417.1,
+      "started_at": "2026-06-08T00:47:24",
+      "finished_at": "2026-06-08T00:54:22",
+      "duration_seconds": 417.1,
+      "architecture_generation_mode": "image2",
+      "architecture_image2_regeneration": {
+        "status": "image2_replaced",
+        "started_at": "2026-06-08T10:06:40",
+        "finished_at": "2026-06-08T10:08:07",
+        "duration_seconds": 87.0,
+        "requested_size": "1792x1008",
+        "image_size": "1792x1008",
+        "log_file": "/Users/zhangpeng/Projects/NEW_AIDC/projects/e2e_01_03_2_20260607_235716/scenario-2-7/artifacts/architecture_image2_regeneration_log.json",
+        "ppt_media_replaced": [
+          "ppt/media/image-6-1.png"
+        ]
+      }
+    },
+    {
+      "scenario": "scenario-2-8",
+      "status": "PASS",
+      "cards_count": 13,
+      "products_count": 15,
+      "architecture_size": "1792x1008",
+      "deck_slides": 8,
+      "deck_media_files": 1,
+      "issues": [],
+      "observed_artifact_started_at": "2026-06-08T00:48:45",
+      "observed_artifact_finished_at": "2026-06-08T00:53:30",
+      "observed_artifact_duration_seconds": 284.5,
+      "started_at": "2026-06-08T00:48:45",
+      "finished_at": "2026-06-08T00:53:30",
+      "duration_seconds": 284.5,
+      "architecture_generation_mode": "image2",
+      "architecture_image2_regeneration": {
+        "status": "image2_replaced",
+        "started_at": "2026-06-08T10:08:07",
+        "finished_at": "2026-06-08T10:09:28",
+        "duration_seconds": 80.1,
+        "requested_size": "1792x1008",
+        "image_size": "1792x1008",
+        "log_file": "/Users/zhangpeng/Projects/NEW_AIDC/projects/e2e_01_03_2_20260607_235716/scenario-2-8/artifacts/architecture_image2_regeneration_log.json",
+        "ppt_media_replaced": [
+          "ppt/media/image1.png"
+        ]
+      }
+    },
+    {
+      "scenario": "scenario-2-9",
+      "status": "PASS",
+      "cards_count": 13,
+      "products_count": 17,
+      "architecture_size": "1792x1008",
+      "deck_slides": 8,
+      "deck_media_files": 2,
+      "issues": [],
+      "observed_artifact_started_at": "2026-06-08T00:56:49",
+      "observed_artifact_finished_at": "2026-06-08T01:01:28",
+      "observed_artifact_duration_seconds": 278.7,
+      "started_at": "2026-06-08T00:56:49",
+      "finished_at": "2026-06-08T01:01:28",
+      "duration_seconds": 278.7,
+      "architecture_generation_mode": "image2",
+      "architecture_image2_regeneration": {
+        "status": "image2_replaced",
+        "started_at": "2026-06-08T10:09:28",
+        "finished_at": "2026-06-08T10:10:51",
+        "duration_seconds": 83.8,
+        "requested_size": "1792x1008",
+        "image_size": "1792x1008",
+        "log_file": "/Users/zhangpeng/Projects/NEW_AIDC/projects/e2e_01_03_2_20260607_235716/scenario-2-9/artifacts/architecture_image2_regeneration_log.json",
+        "ppt_media_replaced": [
+          "ppt/media/image-6-1.png"
+        ]
+      }
+    },
+    {
+      "scenario": "scenario-2-10",
+      "status": "PARTIAL",
+      "cards_count": 15,
+      "products_count": 24,
+      "architecture_size": "1024x1024",
+      "deck_slides": 8,
+      "deck_media_files": 1,
+      "issues": [
+        "architecture_size_1024x1024"
+      ],
+      "observed_artifact_started_at": "2026-06-08T01:01:04",
+      "observed_artifact_finished_at": "2026-06-08T01:12:07",
+      "observed_artifact_duration_seconds": 662.4,
+      "started_at": "2026-06-08T01:01:04",
+      "finished_at": "2026-06-08T01:12:07",
+      "duration_seconds": 662.4,
+      "architecture_generation_mode": "image2"
+    },
+    {
+      "scenario": "scenario-2-11",
+      "status": "PASS",
+      "cards_count": 14,
+      "products_count": 21,
+      "architecture_size": "1792x1008",
+      "deck_slides": 8,
+      "deck_media_files": 1,
+      "issues": [],
+      "observed_artifact_started_at": "2026-06-08T00:59:48",
+      "observed_artifact_finished_at": "2026-06-08T01:06:54",
+      "observed_artifact_duration_seconds": 426.0,
+      "started_at": "2026-06-08T00:59:48",
+      "finished_at": "2026-06-08T01:06:54",
+      "duration_seconds": 426.0,
+      "architecture_generation_mode": "image2",
+      "architecture_image2_regeneration": {
+        "status": "image2_replaced",
+        "started_at": "2026-06-08T09:57:16",
+        "finished_at": "2026-06-08T09:58:32",
+        "duration_seconds": 75.5,
+        "requested_size": "1792x1008",
+        "image_size": "1792x1008",
+        "log_file": "/Users/zhangpeng/Projects/NEW_AIDC/projects/e2e_01_03_2_20260607_235716/scenario-2-11/artifacts/architecture_image2_regeneration_log.json",
+        "ppt_media_replaced": [
+          "ppt/media/image1.png"
+        ]
+      }
+    }
+  ],
+  "timing_note": "Sub-agent API did not expose exact spawn/finish timestamps. started_at/finished_at/duration_seconds are proxy timings from first required artifact mtime to last required artifact mtime per scenario; batch and overall durations are derived from those proxy timestamps.",
+  "execution_batches": [
+    {
+      "batch": 1,
+      "scenarios": [
+        "scenario-1-1",
+        "scenario-1-2",
+        "scenario-1-3"
+      ],
+      "started_at": "2026-06-08T00:10:08",
+      "finished_at": "2026-06-08T00:21:24",
+      "duration_seconds": 676.0
+    },
+    {
+      "batch": 2,
+      "scenarios": [
+        "scenario-1-4",
+        "scenario-2-1",
+        "scenario-2-2"
+      ],
+      "started_at": "2026-06-08T00:19:16",
+      "finished_at": "2026-06-08T00:31:50",
+      "duration_seconds": 754.0
+    },
+    {
+      "batch": 3,
+      "scenarios": [
+        "scenario-2-3",
+        "scenario-2-4",
+        "scenario-2-5"
+      ],
+      "started_at": "2026-06-08T00:34:55",
+      "finished_at": "2026-06-08T00:44:44",
+      "duration_seconds": 589.0
+    },
+    {
+      "batch": 4,
+      "scenarios": [
+        "scenario-2-6",
+        "scenario-2-7",
+        "scenario-2-8"
+      ],
+      "started_at": "2026-06-08T00:46:24",
+      "finished_at": "2026-06-08T00:54:22",
+      "duration_seconds": 478.0
+    },
+    {
+      "batch": 5,
+      "scenarios": [
+        "scenario-2-9",
+        "scenario-2-10",
+        "scenario-2-11"
+      ],
+      "started_at": "2026-06-08T00:56:49",
+      "finished_at": "2026-06-08T01:12:07",
+      "duration_seconds": 918.0
+    }
+  ],
+  "overall_started_at": "2026-06-08T00:10:08",
+  "overall_finished_at": "2026-06-08T01:12:07",
+  "overall_wall_clock_seconds": 3719.0,
+  "timing_source": "artifact_mtime_proxy",
+  "image2_replacement_run": {
+    "updated_at": "2026-06-08T10:13:15",
+    "scope": "fallback_only",
+    "requested_size": "1792x1008",
+    "replaced_count": 13,
+    "replaced_scenarios": [
+      "scenario-1-1",
+      "scenario-1-3",
+      "scenario-1-4",
+      "scenario-2-1",
+      "scenario-2-2",
+      "scenario-2-3",
+      "scenario-2-4",
+      "scenario-2-5",
+      "scenario-2-6",
+      "scenario-2-7",
+      "scenario-2-8",
+      "scenario-2-9",
+      "scenario-2-11"
+    ],
+    "failed_scenarios": []
+  }
+}

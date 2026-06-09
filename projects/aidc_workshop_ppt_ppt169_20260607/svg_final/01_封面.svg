@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <linearGradient id="coverGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0E2841" />
+      <stop offset="52%" stop-color="#156082" />
+      <stop offset="100%" stop-color="#0E2841" />
+    </linearGradient>
+    <linearGradient id="accentGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#E97132" />
+      <stop offset="100%" stop-color="#F39C12" />
+    </linearGradient>
+    <filter id="titleGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="5" result="blur" />
+      <feFlood flood-color="#2BC4F3" flood-opacity="0.35" result="glowColor" />
+      <feComposite in="glowColor" in2="blur" operator="in" result="glow" />
+      <feMerge>
+        <feMergeNode in="glow" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+  <rect x="0" y="0" width="1280" height="720" fill="url(#coverGradient)" />
+  <g id="template-geometry">
+    <polygon points="0,0 220,0 0,220" fill="#FFFFFF" fill-opacity="0.08" />
+    <polygon points="1280,720 1060,720 1280,500" fill="#FFFFFF" fill-opacity="0.08" />
+    <line x1="0" y1="602" x2="420" y2="602" stroke="#4CA1E7" stroke-width="1" stroke-opacity="0.25" />
+    <line x1="860" y1="120" x2="1280" y2="120" stroke="#4CA1E7" stroke-width="1" stroke-opacity="0.25" />
+    <rect x="0" y="0" width="8" height="720" fill="url(#accentGradient)" />
+    <path d="M0,680 Q320,622 640,660 T1280,620 L1280,720 L0,720 Z" fill="#FFFFFF" fill-opacity="0.05" />
+  </g>
+  <g id="brand">
+    <text x="60" y="60" font-family="Microsoft YaHei, Arial, sans-serif" font-size="18" fill="#FFFFFF" fill-opacity="0.9">EDENSOFT | 企业级 AI 解决方案 Workshop</text>
+    <text x="60" y="445" font-family="Microsoft YaHei, Arial, sans-serif" font-size="16" fill="#FFFFFF" fill-opacity="0.7">2026-06-07 · Workshop 讲解版</text>
+  </g>
+  <g id="hero-title">
+    <text x="60" y="260" font-family="Microsoft YaHei, Arial, sans-serif" font-size="56" font-weight="bold" fill="#FFFFFF" filter="url(#titleGlow)">智能终端从听得懂</text>
+    <text x="60" y="326" font-family="Microsoft YaHei, Arial, sans-serif" font-size="56" font-weight="bold" fill="#FFFFFF" filter="url(#titleGlow)">到能执行</text>
+    <text x="60" y="378" font-family="Microsoft YaHei, Arial, sans-serif" font-size="24" fill="#4CA1E7">语音 · 数据 · AI · 执行 的闭环升级方案</text>
+    <path fill="url(#accentGradient)" d="M62,405 H188 A2,2 0 0 1 190,407 V407 A2,2 0 0 1 188,409 H62 A2,2 0 0 1 60,407 V407 A2,2 0 0 1 62,405 Z" />
+  </g>
+  <g id="closed-loop-chip">
+    <path fill="#FFFFFF" fill-opacity="0.10" stroke="#FFFFFF" stroke-opacity="0.18" d="M768,438 H1132 A8,8 0 0 1 1140,446 V512 A8,8 0 0 1 1132,520 H768 A8,8 0 0 1 760,512 V446 A8,8 0 0 1 768,438 Z" />
+    
+  <g transform="translate(790.0, 462.0) scale(2.125)" fill="#2BC4F3">
+    <path d="M10 7L9 6L11.2929 3.70711L10.7071 3.12132C9.98914 2.40335 9.01536 2 8 2C6.98464 2 6.01086 2.40335 5.29289 3.12132L5.20711 3.20711C4.43421 3.98 4 5.02828 4 6.12132L4 7L2 7V6.12132C2 4.49785 2.64492 2.94086 3.79289 1.79289L3.87868 1.70711C4.97172 0.614064 6.4542 0 8 0C9.54579 0 11.0283 0.614064 12.1213 1.70711L12.7071 2.29289L15 0L16 1V7H10Z" />
+    <path d="M5.29289 12.8787C6.01086 13.5966 6.98464 14 8 14C9.01536 14 9.98914 13.5967 10.7071 12.8787L10.7929 12.7929C11.5658 12.02 12 10.9717 12 9.87868V9L14 9V9.87868C14 11.5022 13.3551 13.0591 12.2071 14.2071L12.1213 14.2929C11.0283 15.3859 9.5458 16 8 16C6.45421 16 4.97172 15.3859 3.87868 14.2929L3.29289 13.7071L1 16L0 15L9.53674e-07 9L6 9L7 10L4.70711 12.2929L5.29289 12.8787Z" />
+  </g>
+    <text x="840" y="472" font-family="Microsoft YaHei, Arial, sans-serif" font-size="17" font-weight="bold" fill="#FFFFFF">闭环不是回答结束</text>
+    <text x="840" y="502" font-family="Microsoft YaHei, Arial, sans-serif" font-size="14" fill="#D8EAF7">而是回答、动作、反馈和运营沉淀的开始</text>
+  </g>
+  <g id="keyword-row">
+    <path fill="#FFFFFF" fill-opacity="0.12" d="M66,510 H189 A6,6 0 0 1 195,516 V542 A6,6 0 0 1 189,548 H66 A6,6 0 0 1 60,542 V516 A6,6 0 0 1 66,510 Z" />
+    <text x="128" y="535" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="15" fill="#FFFFFF">场景拆解</text>
+    <path fill="#FFFFFF" fill-opacity="0.12" d="M221,510 H344 A6,6 0 0 1 350,516 V542 A6,6 0 0 1 344,548 H221 A6,6 0 0 1 215,542 V516 A6,6 0 0 1 221,510 Z" />
+    <text x="282" y="535" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="15" fill="#FFFFFF">架构闭环</text>
+    <path fill="#FFFFFF" fill-opacity="0.12" d="M376,510 H499 A6,6 0 0 1 505,516 V542 A6,6 0 0 1 499,548 H376 A6,6 0 0 1 370,542 V516 A6,6 0 0 1 376,510 Z" />
+    <text x="438" y="535" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="15" fill="#FFFFFF">产品映射</text>
+    <path fill="#FFFFFF" fill-opacity="0.12" d="M531,510 H654 A6,6 0 0 1 660,516 V542 A6,6 0 0 1 654,548 H531 A6,6 0 0 1 525,542 V516 A6,6 0 0 1 531,510 Z" />
+    <text x="592" y="535" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="15" fill="#FFFFFF">落地路径</text>
+  </g>
+  <text x="640" y="700" font-family="Microsoft YaHei, Arial, sans-serif" font-size="12" fill="#FFFFFF" fill-opacity="0.55" text-anchor="middle">EDENSOFT | 企业级AI解决方案</text>
+</svg>

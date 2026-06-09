@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <linearGradient id="headerGradient" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#0E2841" /><stop offset="100%" stop-color="#156082" /></linearGradient>
+    <linearGradient id="accentGradient" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#E97132" /><stop offset="100%" stop-color="#F39C12" /></linearGradient>
+    <filter id="softShadow" x="-15%" y="-15%" width="140%" height="140%"><feGaussianBlur in="SourceAlpha" stdDeviation="8" /><feOffset dx="0" dy="4" result="offsetBlur" /><feFlood flood-color="#0E2841" flood-opacity="0.12" result="shadowColor" /><feComposite in="shadowColor" in2="offsetBlur" operator="in" result="shadow" /><feMerge><feMergeNode in="shadow" /><feMergeNode in="SourceGraphic" /></feMerge></filter>
+  </defs>
+  <rect x="0" y="0" width="1280" height="720" fill="#FFFFFF" />
+  <g id="header"><rect x="0" y="0" width="1280" height="100" fill="#F5F7FA" /><rect x="0" y="0" width="10" height="100" fill="url(#headerGradient)" /><text x="40" y="60" font-family="Microsoft YaHei, Arial, sans-serif" font-size="32" font-weight="bold" fill="#1F2937">端到端流程把用户表达推进到控制、工单和运营沉淀</text><text x="1220" y="60" text-anchor="end" font-family="Microsoft YaHei, Arial, sans-serif" font-size="14" fill="#64748B">06 / 12</text><rect x="0" y="100" width="1280" height="3" fill="url(#accentGradient)" /></g>
+  <g id="takeaway"><path fill="#EAF5FB" stroke="#CBE6F3" d="M48,122 H1232 A8,8 0 0 1 1240,130 V164 A8,8 0 0 1 1232,172 H48 A8,8 0 0 1 40,164 V130 A8,8 0 0 1 48,122 Z" /><text x="65" y="154" font-family="Microsoft YaHei, Arial, sans-serif" font-size="16" font-weight="bold" fill="#0E2841">运营视角看闭环：输入被理解，判断有依据，动作受治理，结果能回流。</text></g>
+  <g id="swimlane-bg">
+    <path fill="#F8FAFC" stroke="#D8E0EA" d="M58,210 H1222 A8,8 0 0 1 1230,218 V522 A8,8 0 0 1 1222,530 H58 A8,8 0 0 1 50,522 V218 A8,8 0 0 1 58,210 Z" />
+    <line x1="50" y1="290" x2="1230" y2="290" stroke="#D8E0EA" />
+    <line x1="50" y1="370" x2="1230" y2="370" stroke="#D8E0EA" />
+    <line x1="50" y1="450" x2="1230" y2="450" stroke="#D8E0EA" />
+    <text x="75" y="258" font-family="Microsoft YaHei, Arial, sans-serif" font-size="16" font-weight="bold" fill="#0E2841">用户/终端</text>
+    <text x="75" y="338" font-family="Microsoft YaHei, Arial, sans-serif" font-size="16" font-weight="bold" fill="#0E2841">数据/消息</text>
+    <text x="75" y="418" font-family="Microsoft YaHei, Arial, sans-serif" font-size="16" font-weight="bold" fill="#0E2841">AI/知识</text>
+    <text x="75" y="498" font-family="Microsoft YaHei, Arial, sans-serif" font-size="16" font-weight="bold" fill="#0E2841">执行/运营</text>
+  </g>
+  <g id="steps">
+    <g id="step-1"><path fill="#FFFFFF" stroke="#D8E0EA" filter="url(#softShadow)" d="M188,232 H322 A8,8 0 0 1 330,240 V274 A8,8 0 0 1 322,282 H188 A8,8 0 0 1 180,274 V240 A8,8 0 0 1 188,232 Z" /><text x="255" y="263" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="16" font-weight="bold" fill="#0E2841">语音/触发</text></g>
+    <polygon points="350,257 372,245 372,269" fill="#CBD5E1" />
+    <g id="step-2"><path fill="#FFFFFF" stroke="#D8E0EA" filter="url(#softShadow)" d="M398,312 H532 A8,8 0 0 1 540,320 V354 A8,8 0 0 1 532,362 H398 A8,8 0 0 1 390,354 V320 A8,8 0 0 1 398,312 Z" /><text x="465" y="343" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="16" font-weight="bold" fill="#0E2841">设备遥测</text></g>
+    <polygon points="560,337 582,325 582,349" fill="#CBD5E1" />
+    <g id="step-3"><path fill="#FFFFFF" stroke="#D8E0EA" filter="url(#softShadow)" d="M608,392 H742 A8,8 0 0 1 750,400 V434 A8,8 0 0 1 742,442 H608 A8,8 0 0 1 600,434 V400 A8,8 0 0 1 608,392 Z" /><text x="675" y="423" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="16" font-weight="bold" fill="#0E2841">意图+检索</text></g>
+    <polygon points="770,417 792,405 792,429" fill="#CBD5E1" />
+    <g id="step-4"><path fill="#FFFFFF" stroke="#D8E0EA" filter="url(#softShadow)" d="M818,392 H952 A8,8 0 0 1 960,400 V434 A8,8 0 0 1 952,442 H818 A8,8 0 0 1 810,434 V400 A8,8 0 0 1 818,392 Z" /><text x="885" y="423" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="16" font-weight="bold" fill="#0E2841">诊断/编排</text></g>
+    <polygon points="980,417 1002,405 1002,429" fill="#CBD5E1" />
+    <g id="step-5"><path fill="#0E2841" stroke="#0E2841" filter="url(#softShadow)" d="M1028,472 H1162 A8,8 0 0 1 1170,480 V514 A8,8 0 0 1 1162,522 H1028 A8,8 0 0 1 1020,514 V480 A8,8 0 0 1 1028,472 Z" /><text x="1095" y="503" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="16" font-weight="bold" fill="#FFFFFF">执行/升级</text></g>
+  </g>
+  <g id="outcomes">
+    <path fill="#ECFDF5" stroke="#BBF7D0" d="M188,568 H482 A8,8 0 0 1 490,576 V610 A8,8 0 0 1 482,618 H188 A8,8 0 0 1 180,610 V576 A8,8 0 0 1 188,568 Z" />
+    <text x="335" y="599" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="16" font-weight="bold" fill="#065F46">自动回答：基于知识和设备状态</text>
+    <path fill="#EFF6FF" stroke="#BFDBFE" d="M513,568 H807 A8,8 0 0 1 815,576 V610 A8,8 0 0 1 807,618 H513 A8,8 0 0 1 505,610 V576 A8,8 0 0 1 513,568 Z" />
+    <text x="660" y="599" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="16" font-weight="bold" fill="#1D4ED8">自动执行：受策略约束的动作</text>
+    <path fill="#FFF4EC" stroke="#FED7AA" d="M838,568 H1132 A8,8 0 0 1 1140,576 V610 A8,8 0 0 1 1132,618 H838 A8,8 0 0 1 830,610 V576 A8,8 0 0 1 838,568 Z" />
+    <text x="985" y="599" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="16" font-weight="bold" fill="#9A3412">人工闭环：告警、工单、协作</text>
+  </g>
+  <g id="footer"><rect x="0" y="680" width="1280" height="40" fill="#F5F7FA" /><text x="40" y="705" font-family="Microsoft YaHei, Arial, sans-serif" font-size="12" fill="#64748B">Target Solution</text><text x="1220" y="705" text-anchor="end" font-family="Microsoft YaHei, Arial, sans-serif" font-size="12" fill="#64748B">Source: solution.end_to_end_process</text></g>
+</svg>

@@ -1,0 +1,1192 @@
+{
+  "title": "场景 2.8：接入-治理-存储-分析一条链",
+  "summary": "构建从全球IoT设备安全接入、Topic/Schema治理、实时消息预处理、时序分层存储、AI预测分析到工单和设备控制回写的一站式数据底座，减少后期重复补管道并形成业务闭环。",
+  "context": {
+    "industry": "全球智能终端/IoT设备运营与售后服务",
+    "scenario": "设备接入即完成数据标准化与治理，经时序分层存储直达AI分析与业务闭环。",
+    "workshop_goal": "为场景2.8产出可讲解、可落地的端到端解决方案、架构图和售前PPT。",
+    "pain_points": [
+      "多区域设备接入规范不一致，Topic、字段、单位和错误码口径分散",
+      "设备数据先接入后治理导致后期反复补管道",
+      "时序数据、告警、工单和供应链系统割裂",
+      "固定阈值告警误报多，预测性维护和备件规划滞后",
+      "AI分析结果缺少回写到消息流和业务系统的闭环"
+    ],
+    "desired_outcomes": [
+      "形成统一全球IoT数据底座",
+      "提升数据质量和可复用性",
+      "缩短故障发现到处置时间",
+      "提高备件预测和履约效率",
+      "支持自然语言运营分析和对话式终端控制"
+    ],
+    "existing_systems": [
+      "IoT设备与终端",
+      "设备消息流",
+      "工单/客服/供应链业务系统",
+      "BI看板与数据平台"
+    ],
+    "constraints": [
+      "不引入卡片之外的核心产品",
+      "敏感凭据和密钥不进入任何交付物",
+      "跨区域接入需满足安全、合规和可观测要求"
+    ]
+  },
+  "solution": {
+    "one_sentence_solution": "以EMQX/FlowMQ承载安全接入和实时消息流，以DataLayers、Microsoft Fabric和Power BI沉淀时序与运营分析，以Azure AI Foundry、Azure Machine Learning和Copilot能力完成预测诊断，并把工单、协作和控制指令回写至消息流。",
+    "business_problem": "全球设备运营需要在接入初期完成数据治理和分析闭环，否则后续每增加一个区域、产品线或业务场景都要重复补接入规范、清洗逻辑、数据管道和处置流程。",
+    "target_users": [
+      "设备平台架构师",
+      "IoT运维团队",
+      "数据分析与AI团队",
+      "售后客服团队",
+      "供应链与备件计划团队",
+      "区域业务运营团队"
+    ],
+    "business_goals": [
+      "全球接入标准化",
+      "数据质量前置治理",
+      "设备健康与客户经营可视化",
+      "异常检测和预测性维护",
+      "告警工单与供应链闭环",
+      "对话式终端控制可审计"
+    ],
+    "end_to_end_process": {
+      "business_scenarios": {
+        "purpose": "围绕全球客户运营、备件库存和履约效率定义业务价值闭环。",
+        "capabilities": [
+          "将设备活跃度、功能使用、故障频率、地域分布、订阅服务状态和售后记录转化为客户经营数据，支撑客户分群、流失预测、增购推荐、服务续费和区域市场策略。",
+          "基于设备故障码、使用时长、区域分布、维修次数和高风险部件状态，预测备件需求、区域维修负载和库存缺口，并联动供应链系统优化采购、仓储和履约计划。"
+        ],
+        "card_titles": [
+          "全球客户洞察与精细化运营",
+          "全球备件、库存与履约优化"
+        ],
+        "outputs": [
+          "客户分群与运营策略",
+          "备件需求预测",
+          "履约优化目标"
+        ]
+      },
+      "input_sensing": {
+        "purpose": "以安全接入、Topic/Schema治理和规则预处理建立统一可信的数据入口。",
+        "capabilities": [
+          "通过标准MQTT、TLS加密、认证授权、ACL 和连接治理，将海量设备安全、稳定地接入云端，为后续数据处理、AI分析和业务闭环提供统一入口。",
+          "通过Topic规范、设备身份、消息字段、时间戳、单位、错误码、事件类型和 Schema 验证，对输入消息进行结构校验和语义治理，让不同型号、区域和业务线的设备数据具备统一语义。",
+          "通过EMQX规则引擎对设备消息与生命周期事件进行规则触发、过滤、筛选、转换、富化和预处理，再集成到时序数据库、消息流、AI分析、告警或业务系统。"
+        ],
+        "card_titles": [
+          "设备安全接入",
+          "Topic、Schema与设备数据规范治理",
+          "规则引擎可与实时数据预处理"
+        ],
+        "outputs": [
+          "标准化设备消息",
+          "安全接入审计",
+          "可分流的实时事件"
+        ]
+      },
+      "understanding_analysis": {
+        "purpose": "沉淀时序数据并进行运营分析、异常检测和事件预测。",
+        "capabilities": [
+          "通过DataLayers承接设备遥测、日志、事件、告警和运行指标，提供面向loT的时序数据库能力，支持高吞吐写入、低延迟查询、时间窗口聚合、多维标签过滤、长期留存和运营分析，并按热、温、冷、知识数据分层服务实时控制、运营分析、合规追溯和AI助手。",
+          "基于EMQX实时消息、FlowMQKafka数据流、DataLayers时序历史和运行指标，结合机器学习识别异常模式、预测故障风险，并生成告警分级和维护建议。",
+          "使用AI根据历史数据预测未来场景和结果。"
+        ],
+        "card_titles": [
+          "时序数据沉淀与运营分析",
+          "实时异常检测与预测性维护",
+          "预测事件和结果"
+        ],
+        "outputs": [
+          "时序指标库",
+          "异常检测结果",
+          "预测性维护风险评分"
+        ]
+      },
+      "generation_interaction": {
+        "purpose": "用AI助手和自然语言分析把数据洞察转化为可理解、可协作的运维建议。",
+        "capabilities": [
+          "基于实时状态、历史趋势、设备知识库和工单上下文，由AI生成故障解释、处理建议、风险摘要和下一步动作。",
+          "让架构师、运维和业务人员使用自然语言查询设备在线率、故障率、能耗、区域分布、活跃度和健康趋势，降低数据分析门槛。"
+        ],
+        "card_titles": [
+          "AI诊断与运维助手",
+          "自然语言设备运营分析"
+        ],
+        "outputs": [
+          "故障解释和处置建议",
+          "自然语言分析结果",
+          "可视化运营洞察"
+        ]
+      },
+      "execution_closed_loop": {
+        "purpose": "将告警、工单、业务系统和设备控制串回消息流，形成可审计的处置闭环。",
+        "capabilities": [
+          "将认证链、ACL、Topic规范、规则、连接器、监控指标和告警阈值沉淀为区域模板，并持续监控连接数、吞吐、消息延迟、认证失败、重连风暴、消费者积压和桥接失败，支撑跨区域统一运维与自动化处置。",
+          "将设备异常、告警和运营事件从loT数据链路传递到工单、客服、运营或供应链系统，并将处理结果回写到消息流或设备控制链路。",
+          "将用户自然语言指令、设备实时状态、历史上下文和控制权限连接起来，形成从意图理解、权限校验、指令下发到执行反馈的闭环，让智能终端不只是“听懂指令”，而是能判断设备当前能不能执行、是否应该执行以及执行是否成功。"
+        ],
+        "card_titles": [
+          "全球统一运维与自动化处置",
+          "告警、工单与业务系统闭环",
+          "对话式智能终端闭环"
+        ],
+        "outputs": [
+          "自动化处置动作",
+          "工单和协作记录",
+          "控制指令与执行回执"
+        ]
+      }
+    },
+    "key_capabilities": [
+      "MQTT/TLS安全接入、认证授权和ACL治理",
+      "Topic、Schema、设备身份和消息语义统一",
+      "规则引擎过滤、转换、富化与多路分发",
+      "DataLayers时序热/温/冷分层存储和低延迟查询",
+      "Fabric/Power BI运营建模与自然语言分析",
+      "Azure Machine Learning异常检测、预测性维护、客户分群和备件预测",
+      "AI诊断助手生成故障解释、风险摘要和下一步动作",
+      "Dynamics 365、Teams和消息流联动形成工单与业务闭环",
+      "处理结果和控制指令回写至EMQX消息流"
+    ],
+    "implementation_plan": [
+      {
+        "name": "阶段1：接入标准与安全基线",
+        "objective": "统一全球设备接入、Topic命名、身份认证和安全监控。",
+        "key_tasks": [
+          "梳理产品线、区域、租户和设备身份模型",
+          "定义MQTT Topic、ACL、证书和Schema规范",
+          "建立接入成功率、在线率、认证失败和异常重连监控"
+        ],
+        "deliverables": [
+          "接入规范",
+          "安全策略模板",
+          "EMQX接入与监控基线"
+        ],
+        "dependencies": [
+          "设备端支持MQTT/TLS",
+          "现有设备身份与租户规则"
+        ]
+      },
+      {
+        "name": "阶段2：实时治理与时序底座",
+        "objective": "在入口完成数据质量治理并沉淀可复用时序数据。",
+        "key_tasks": [
+          "配置Schema验证、字段标准化和规则引擎",
+          "将正常遥测写入DataLayers",
+          "将异常事件分发至FlowMQ和告警链路",
+          "建立热/温/冷数据留存策略"
+        ],
+        "deliverables": [
+          "规则引擎配置",
+          "DataLayers时序库",
+          "实时事件流",
+          "数据质量报表"
+        ],
+        "dependencies": [
+          "阶段1接入规范",
+          "关键设备消息样本"
+        ]
+      },
+      {
+        "name": "阶段3：运营分析与预测模型",
+        "objective": "建立设备健康、客户运营和备件预测分析能力。",
+        "key_tasks": [
+          "将DataLayers聚合数据接入Microsoft Fabric",
+          "构建设备健康、区域、型号、客户和备件语义模型",
+          "训练异常检测、故障预测和备件需求模型",
+          "发布Power BI看板和Copilot问答"
+        ],
+        "deliverables": [
+          "Fabric数据模型",
+          "Power BI运营看板",
+          "Azure ML模型服务",
+          "自然语言分析入口"
+        ],
+        "dependencies": [
+          "稳定时序数据",
+          "历史维修/库存/工单数据"
+        ]
+      },
+      {
+        "name": "阶段4：AI诊断与业务闭环",
+        "objective": "把预测和诊断结果接入运维助手、工单系统和控制回写链路。",
+        "key_tasks": [
+          "在Azure AI Foundry编排诊断助手",
+          "通过Copilot Studio承接对话和工单入口",
+          "集成Dynamics 365、Teams和FlowMQ事件",
+          "将处置结果与控制指令回写EMQX"
+        ],
+        "deliverables": [
+          "AI诊断助手",
+          "告警到工单流程",
+          "Teams协作通知",
+          "控制指令回写链路"
+        ],
+        "dependencies": [
+          "模型服务",
+          "业务系统API",
+          "权限与审计规则"
+        ]
+      },
+      {
+        "name": "阶段5：全球复制与持续运营",
+        "objective": "将接入、治理、监控和处置模板复制到更多区域和产品线。",
+        "key_tasks": [
+          "沉淀区域模板和上线检查清单",
+          "监控跨区域吞吐、延迟和消费者积压",
+          "建立证书轮换、限流、扩容和回滚预案",
+          "持续复盘告警降噪和模型效果"
+        ],
+        "deliverables": [
+          "全球复制模板",
+          "运维SLO仪表盘",
+          "自动化处置预案",
+          "模型迭代机制"
+        ],
+        "dependencies": [
+          "前四阶段模板化交付",
+          "区域合规要求确认"
+        ]
+      }
+    ],
+    "success_metrics": [
+      "设备接入成功率和在线率提升",
+      "Schema校验通过率和消息质量提升",
+      "异常发现到工单创建时长下降",
+      "误报告警比例下降",
+      "预测性维护命中率提升",
+      "备件缺货和紧急调拨次数下降",
+      "AI助手采纳率和自然语言查询使用率提升",
+      "控制指令回写成功率和审计完整率达标"
+    ]
+  },
+  "recognized_cards": [
+    {
+      "title": "全球客户洞察与精细化运营",
+      "zone": "1业务场景区",
+      "category": "时序数据与AI数据底座",
+      "products": [
+        "Azure Machine Learning",
+        "Azure AI Foundry",
+        "DataLayers",
+        "EMQX",
+        "Dynamics 365 Supply Chain Management"
+      ],
+      "solution_role": "定义业务目标和价值衡量。"
+    },
+    {
+      "title": "全球备件、库存与履约优化",
+      "zone": "1业务场景区",
+      "category": "时序数据与AI数据底座",
+      "products": [
+        "Microsoft Fabric",
+        "Azure Machine Learning",
+        "DataLayers",
+        "EMQX",
+        "Dynamics 365 Supply Chain Management"
+      ],
+      "solution_role": "定义业务目标和价值衡量。"
+    },
+    {
+      "title": "设备安全接入",
+      "zone": "2输入感知区",
+      "category": "设备接入与数据治理",
+      "products": [
+        "DataLayers",
+        "Microsoft Sentinel",
+        "EMQX"
+      ],
+      "solution_role": "提供接入、治理和实时分流能力。"
+    },
+    {
+      "title": "Topic、Schema与设备数据规范治理",
+      "zone": "2输入感知区",
+      "category": "设备接入与数据治理",
+      "products": [
+        "Microsoft Fabric",
+        "DataLayers",
+        "EMQX"
+      ],
+      "solution_role": "提供接入、治理和实时分流能力。"
+    },
+    {
+      "title": "规则引擎可与实时数据预处理",
+      "zone": "2输入感知区",
+      "category": "设备接入与数据治理",
+      "products": [
+        "EMQX",
+        "FlowMQ",
+        "DataLayers",
+        "Microsoft Fabric"
+      ],
+      "solution_role": "提供接入、治理和实时分流能力。"
+    },
+    {
+      "title": "时序数据沉淀与运营分析",
+      "zone": "3理解分析区",
+      "category": "时序数据与AI数据底座",
+      "products": [
+        "DataLayers",
+        "Microsoft Fabric",
+        "Power BI"
+      ],
+      "solution_role": "提供时序存储、预测分析和AI判断。"
+    },
+    {
+      "title": "实时异常检测与预测性维护",
+      "zone": "3理解分析区",
+      "category": "时序数据与AI数据底座",
+      "products": [
+        "Azure Machine Learning",
+        "DataLayers",
+        "Azure AI Foundry",
+        "FlowMQ",
+        "EMQX"
+      ],
+      "solution_role": "提供时序存储、预测分析和AI判断。"
+    },
+    {
+      "title": "预测事件和结果",
+      "zone": "3理解分析区",
+      "category": "数据和预测分析",
+      "products": [
+        "Microsoft Fabric",
+        "Azure Machine Learning"
+      ],
+      "solution_role": "提供时序存储、预测分析和AI判断。"
+    },
+    {
+      "title": "AI诊断与运维助手",
+      "zone": "4生成交互区",
+      "category": "时序数据与AI数据底座",
+      "products": [
+        "EMQX",
+        "Azure AI Foundry",
+        "DataLayers",
+        "Microsoft Copilot Studio"
+      ],
+      "solution_role": "将分析结果转为自然语言洞察和运维建议。"
+    },
+    {
+      "title": "自然语言设备运营分析",
+      "zone": "4生成交互区",
+      "category": "时序数据与AI数据底座",
+      "products": [
+        "Copilot for Power BI",
+        "Power BI",
+        "Microsoft Fabric",
+        "DataLayers"
+      ],
+      "solution_role": "将分析结果转为自然语言洞察和运维建议。"
+    },
+    {
+      "title": "全球统一运维与自动化处置",
+      "zone": "5执行闭环区",
+      "category": "设备接入与数据治理",
+      "products": [
+        "FlowMQ",
+        "EMQX",
+        "DataLayers",
+        "Microsoft Security Copilt",
+        "Azure AI Foundry",
+        "Microsoft Sentinel"
+      ],
+      "solution_role": "完成告警、工单、业务联动和设备控制回写。"
+    },
+    {
+      "title": "告警、工单与业务系统闭环",
+      "zone": "5执行闭环区",
+      "category": "Kafka与实时消息流",
+      "products": [
+        "FlowMQ",
+        "EMQX",
+        "Dynamics 365",
+        "Microsoft Teams",
+        "Microsoft Copilot Studio"
+      ],
+      "solution_role": "完成告警、工单、业务联动和设备控制回写。"
+    },
+    {
+      "title": "对话式智能终端闭环",
+      "zone": "5执行闭环区",
+      "category": "设备接入与数据治理",
+      "products": [
+        "DataLayers",
+        "Azure AI Foundry",
+        "Azure AI Speech",
+        "Microsoft Copilot Studio",
+        "EMQX"
+      ],
+      "solution_role": "完成告警、工单、业务联动和设备控制回写。"
+    }
+  ],
+  "products": [
+    {
+      "name": "Azure Machine Learning",
+      "role": "训练异常检测、故障预测、客户分群和备件需求预测模型。",
+      "mapped_card_titles": [
+        "全球客户洞察与精细化运营",
+        "全球备件、库存与履约优化",
+        "实时异常检测与预测性维护",
+        "预测事件和结果"
+      ],
+      "layer": "ai_analytics"
+    },
+    {
+      "name": "Azure AI Foundry",
+      "role": "编排AI诊断助手、智能体、预测推理和终端控制意图处理。",
+      "mapped_card_titles": [
+        "全球客户洞察与精细化运营",
+        "实时异常检测与预测性维护",
+        "AI诊断与运维助手",
+        "全球统一运维与自动化处置",
+        "对话式智能终端闭环"
+      ],
+      "layer": "ai_analytics"
+    },
+    {
+      "name": "DataLayers",
+      "role": "沉淀高吞吐时序数据、历史指标、设备状态和AI上下文。",
+      "mapped_card_titles": [
+        "全球客户洞察与精细化运营",
+        "全球备件、库存与履约优化",
+        "设备安全接入",
+        "Topic、Schema与设备数据规范治理",
+        "规则引擎可与实时数据预处理",
+        "时序数据沉淀与运营分析",
+        "实时异常检测与预测性维护",
+        "AI诊断与运维助手",
+        "自然语言设备运营分析",
+        "全球统一运维与自动化处置",
+        "对话式智能终端闭环"
+      ],
+      "layer": "data_platform"
+    },
+    {
+      "name": "EMQX",
+      "role": "承载MQTT设备接入、Topic隔离、规则引擎、告警事件与控制指令回写。",
+      "mapped_card_titles": [
+        "全球客户洞察与精细化运营",
+        "全球备件、库存与履约优化",
+        "设备安全接入",
+        "Topic、Schema与设备数据规范治理",
+        "规则引擎可与实时数据预处理",
+        "实时异常检测与预测性维护",
+        "AI诊断与运维助手",
+        "全球统一运维与自动化处置",
+        "告警、工单与业务系统闭环",
+        "对话式智能终端闭环"
+      ],
+      "layer": "streaming"
+    },
+    {
+      "name": "Dynamics 365 Supply Chain Management",
+      "role": "联动备件库存、采购、仓储和履约计划。",
+      "mapped_card_titles": [
+        "全球客户洞察与精细化运营",
+        "全球备件、库存与履约优化"
+      ],
+      "layer": "business_application"
+    },
+    {
+      "name": "Microsoft Fabric",
+      "role": "构建设备运营与供应链分析模型，并与BI和机器学习联动。",
+      "mapped_card_titles": [
+        "全球备件、库存与履约优化",
+        "Topic、Schema与设备数据规范治理",
+        "规则引擎可与实时数据预处理",
+        "时序数据沉淀与运营分析",
+        "预测事件和结果",
+        "自然语言设备运营分析"
+      ],
+      "layer": "data_platform"
+    },
+    {
+      "name": "Microsoft Sentinel",
+      "role": "监控接入安全、认证失败、异常连接和安全事件。",
+      "mapped_card_titles": [
+        "设备安全接入",
+        "全球统一运维与自动化处置"
+      ],
+      "layer": "security_operations"
+    },
+    {
+      "name": "FlowMQ",
+      "role": "承接Kafka实时消息流和跨系统事件分发。",
+      "mapped_card_titles": [
+        "规则引擎可与实时数据预处理",
+        "实时异常检测与预测性维护",
+        "全球统一运维与自动化处置",
+        "告警、工单与业务系统闭环"
+      ],
+      "layer": "streaming"
+    },
+    {
+      "name": "Power BI",
+      "role": "呈现运营、健康、区域和产品线看板。",
+      "mapped_card_titles": [
+        "时序数据沉淀与运营分析",
+        "自然语言设备运营分析"
+      ],
+      "layer": "data_platform"
+    },
+    {
+      "name": "Microsoft Copilot Studio",
+      "role": "搭建运维助手、对话入口和业务系统协作交互。",
+      "mapped_card_titles": [
+        "AI诊断与运维助手",
+        "告警、工单与业务系统闭环",
+        "对话式智能终端闭环"
+      ],
+      "layer": "copilot_interaction"
+    },
+    {
+      "name": "Copilot for Power BI",
+      "role": "提供面向业务和运维人员的自然语言数据问答。",
+      "mapped_card_titles": [
+        "自然语言设备运营分析"
+      ],
+      "layer": "copilot_interaction"
+    },
+    {
+      "name": "Microsoft Security Copilt",
+      "role": "辅助安全运营研判、处置建议和跨区域治理。",
+      "mapped_card_titles": [
+        "全球统一运维与自动化处置"
+      ],
+      "layer": "security_operations",
+      "normalized_name": "Microsoft Security Copilot"
+    },
+    {
+      "name": "Dynamics 365",
+      "role": "承接工单、客服、运营和业务处理闭环。",
+      "mapped_card_titles": [
+        "告警、工单与业务系统闭环"
+      ],
+      "layer": "business_application"
+    },
+    {
+      "name": "Microsoft Teams",
+      "role": "推送告警协作、工单通知和跨团队处置沟通。",
+      "mapped_card_titles": [
+        "告警、工单与业务系统闭环"
+      ],
+      "layer": "business_application"
+    },
+    {
+      "name": "Azure AI Speech",
+      "role": "支持语音入口与对话式终端控制。",
+      "mapped_card_titles": [
+        "对话式智能终端闭环"
+      ],
+      "layer": "copilot_interaction"
+    }
+  ],
+  "architecture": {
+    "overview": "架构采用从设备接入、消息治理、时序存储、AI分析、生成交互到业务闭环的端到端链路，核心反馈回路是处理结果和控制指令经业务系统或智能体回写至EMQX消息流。",
+    "layers": [
+      {
+        "name": "设备与接入层",
+        "products": [
+          "智能终端/IoT设备",
+          "EMQX",
+          "Microsoft Sentinel"
+        ]
+      },
+      {
+        "name": "消息流与治理层",
+        "products": [
+          "EMQX",
+          "FlowMQ",
+          "Topic/Schema规范",
+          "规则引擎"
+        ]
+      },
+      {
+        "name": "时序数据与分析层",
+        "products": [
+          "DataLayers",
+          "Microsoft Fabric",
+          "Power BI"
+        ]
+      },
+      {
+        "name": "AI预测与智能体层",
+        "products": [
+          "Azure Machine Learning",
+          "Azure AI Foundry",
+          "Copilot for Power BI",
+          "Microsoft Copilot Studio",
+          "Azure AI Speech"
+        ]
+      },
+      {
+        "name": "业务闭环与协作层",
+        "products": [
+          "Dynamics 365",
+          "Dynamics 365 Supply Chain Management",
+          "Microsoft Teams"
+        ]
+      },
+      {
+        "name": "安全与统一运维层",
+        "products": [
+          "Microsoft Sentinel",
+          "Microsoft Security Copilot"
+        ]
+      }
+    ],
+    "data_flows": [
+      {
+        "source": "智能终端/IoT设备",
+        "target": "EMQX",
+        "data_type": "遥测、状态、事件、故障码、控制回执",
+        "protocol_or_integration": "MQTT over TLS, ACL, Topic隔离",
+        "purpose": "安全接入全球设备并统一身份与主题规范"
+      },
+      {
+        "source": "EMQX",
+        "target": "Topic/Schema规范",
+        "data_type": "设备消息字段、时间戳、单位、错误码、事件类型",
+        "protocol_or_integration": "Schema验证与消息规范",
+        "purpose": "在入口完成数据标准化与质量治理"
+      },
+      {
+        "source": "EMQX",
+        "target": "FlowMQ",
+        "data_type": "异常事件、生命周期事件、高价值运营事件",
+        "protocol_or_integration": "规则引擎转发与Kafka实时流",
+        "purpose": "将实时事件分发给分析、告警和业务系统"
+      },
+      {
+        "source": "EMQX",
+        "target": "DataLayers",
+        "data_type": "热时序数据、设备状态、日志、告警",
+        "protocol_or_integration": "规则引擎写入/连接器",
+        "purpose": "承接高吞吐设备数据并支持低延迟查询"
+      },
+      {
+        "source": "DataLayers",
+        "target": "Microsoft Fabric",
+        "data_type": "历史聚合、标签维度、长期留存数据",
+        "protocol_or_integration": "批流一体数据集成",
+        "purpose": "构建设备运营和供应链分析模型"
+      },
+      {
+        "source": "Microsoft Fabric",
+        "target": "Power BI",
+        "data_type": "运营指标、健康趋势、区域/产品线模型",
+        "protocol_or_integration": "语义模型与报表",
+        "purpose": "提供经营和运维看板"
+      },
+      {
+        "source": "DataLayers",
+        "target": "Azure Machine Learning",
+        "data_type": "历史时序、错误码、维修记录、使用强度",
+        "protocol_or_integration": "特征工程与模型训练/推理",
+        "purpose": "异常检测、故障预测、客户分群和备件预测"
+      },
+      {
+        "source": "Azure Machine Learning",
+        "target": "Azure AI Foundry",
+        "data_type": "风险评分、预测结果、异常标签",
+        "protocol_or_integration": "模型服务/API调用",
+        "purpose": "让智能体基于模型结果生成诊断和处置建议"
+      },
+      {
+        "source": "DataLayers",
+        "target": "Azure AI Foundry",
+        "data_type": "设备上下文、历史趋势、知识检索上下文",
+        "protocol_or_integration": "检索增强与工具调用",
+        "purpose": "支撑AI诊断与运维助手"
+      },
+      {
+        "source": "Power BI",
+        "target": "Copilot for Power BI",
+        "data_type": "BI语义模型和可视化指标",
+        "protocol_or_integration": "自然语言问答",
+        "purpose": "支持业务人员查询设备运营状态"
+      },
+      {
+        "source": "Azure AI Speech",
+        "target": "Microsoft Copilot Studio",
+        "data_type": "语音指令文本与用户意图",
+        "protocol_or_integration": "语音转文本与对话编排",
+        "purpose": "形成对话式终端控制入口"
+      },
+      {
+        "source": "Microsoft Copilot Studio",
+        "target": "Azure AI Foundry",
+        "data_type": "用户意图、权限上下文、设备状态查询",
+        "protocol_or_integration": "智能体编排/API调用",
+        "purpose": "判断是否允许并生成设备控制动作"
+      },
+      {
+        "source": "Azure AI Foundry",
+        "target": "EMQX",
+        "data_type": "控制指令、配置下发、处置动作",
+        "protocol_or_integration": "安全Topic发布与ACL校验",
+        "purpose": "将处理结果和控制指令回写至消息流"
+      },
+      {
+        "source": "FlowMQ",
+        "target": "Dynamics 365",
+        "data_type": "告警、工单、服务事件、备件需求",
+        "protocol_or_integration": "事件集成/API",
+        "purpose": "触发客服、售后和供应链闭环"
+      },
+      {
+        "source": "Dynamics 365",
+        "target": "EMQX",
+        "data_type": "处理结果、工单状态、控制授权",
+        "protocol_or_integration": "业务回写事件流",
+        "purpose": "把业务处理结果反馈到设备事件链路"
+      },
+      {
+        "source": "Microsoft Sentinel",
+        "target": "Microsoft Security Copilot",
+        "data_type": "认证失败、异常重连、ACL违规、安全事件",
+        "protocol_or_integration": "安全事件分析",
+        "purpose": "支撑安全研判和自动化治理建议"
+      },
+      {
+        "source": "Microsoft Teams",
+        "target": "运维/客服/供应链团队",
+        "data_type": "通知、协作消息、处置确认",
+        "protocol_or_integration": "协作通知",
+        "purpose": "把处置任务同步给相关团队"
+      }
+    ],
+    "integrations": [
+      "EMQX通过MQTT/TLS连接设备并通过规则引擎写入DataLayers或分发到FlowMQ",
+      "DataLayers与Microsoft Fabric集成形成运营分析模型",
+      "Fabric/Power BI与Copilot for Power BI提供自然语言分析",
+      "Azure Machine Learning模型结果被Azure AI Foundry和Copilot Studio调用",
+      "FlowMQ/EMQX事件触发Dynamics 365工单、Teams通知和业务回写",
+      "Microsoft Sentinel与Microsoft Security Copilot覆盖认证、ACL、连接和安全事件治理"
+    ],
+    "security_and_governance": [
+      "设备身份认证、TLS加密、ACL和Topic隔离",
+      "Schema验证、字段标准化、单位和时间戳治理",
+      "跨区域模板化策略、监控指标和告警阈值",
+      "控制指令权限校验、执行回执和审计留痕",
+      "Sentinel监控认证失败、异常重连和安全事件"
+    ],
+    "success_metrics": [
+      "接入成功率",
+      "消息Schema合规率",
+      "端到端消息延迟",
+      "时序查询延迟",
+      "异常检测准确率",
+      "工单闭环时长",
+      "控制回写成功率"
+    ]
+  },
+  "ppt_brief": {
+    "slide_count": 8,
+    "slides": [
+      {
+        "slide_no": 1,
+        "title": "封面",
+        "key_message": "场景2.8构建全球IoT数据底座的一站式闭环链路。",
+        "content_points": [
+          "接入-治理-存储-分析一条链",
+          "从设备消息到AI诊断和业务处置",
+          "面向全球设备运营、售后和供应链协同"
+        ],
+        "visual_suggestion": "标题页叠加五段链路图标",
+        "speaker_notes": "开场强调这是把设备接入、数据治理、AI分析和业务闭环一次性打通的方案。"
+      },
+      {
+        "slide_no": 2,
+        "title": "输入卡片与需求摘要",
+        "key_message": "13张卡片覆盖业务目标、输入治理、理解分析、生成交互和执行闭环。",
+        "content_points": [
+          "全球客户洞察与精细化运营",
+          "全球备件、库存与履约优化",
+          "设备安全接入",
+          "Topic、Schema与设备数据规范治理",
+          "规则引擎可与实时数据预处理",
+          "时序数据沉淀与运营分析",
+          "实时异常检测与预测性维护",
+          "预测事件和结果",
+          "AI诊断与运维助手",
+          "自然语言设备运营分析",
+          "全球统一运维与自动化处置",
+          "告警、工单与业务系统闭环",
+          "对话式智能终端闭环"
+        ],
+        "visual_suggestion": "五区分组卡片矩阵",
+        "speaker_notes": "按五个区说明本方案不是单点AI，而是端到端数据和业务流。"
+      },
+      {
+        "slide_no": 3,
+        "title": "业务痛点与目标",
+        "key_message": "前置治理和闭环回写是降低全球复制成本的关键。",
+        "content_points": [
+          "接入后补治理导致管道反复建设",
+          "时序数据、告警、工单和供应链割裂",
+          "预测维护和备件计划缺少统一数据底座",
+          "AI建议需要能落到工单、协作和控制链路"
+        ],
+        "visual_suggestion": "痛点到目标对照表",
+        "speaker_notes": "把客户痛点落到可衡量的运维和经营指标。"
+      },
+      {
+        "slide_no": 4,
+        "title": "方案总览",
+        "key_message": "以统一消息入口和时序数据底座承接AI分析与业务闭环。",
+        "content_points": [
+          "EMQX/FlowMQ负责接入和实时流",
+          "DataLayers/Fabric/Power BI负责时序沉淀和分析",
+          "Azure AI Foundry/Azure ML/Copilot负责诊断、预测和交互",
+          "Dynamics 365/Teams负责工单和协作闭环"
+        ],
+        "visual_suggestion": "端到端链路总览",
+        "speaker_notes": "突出每个产品在链路中的位置和边界。"
+      },
+      {
+        "slide_no": 5,
+        "title": "产品与能力映射",
+        "key_message": "每张卡片能力都映射到明确产品层。",
+        "content_points": [
+          "设备接入与治理：EMQX、DataLayers、Sentinel",
+          "消息流：FlowMQ、EMQX",
+          "数据平台：DataLayers、Fabric、Power BI",
+          "AI与交互：Azure AI Foundry、Azure ML、Copilot Studio",
+          "业务闭环：Dynamics 365、Teams"
+        ],
+        "visual_suggestion": "产品层级泳道表",
+        "speaker_notes": "说明没有引入卡片外核心产品，便于售前范围控制。"
+      },
+      {
+        "slide_no": 6,
+        "title": "技术架构图",
+        "key_message": "处理结果和控制指令回写消息流，形成可审计闭环。",
+        "content_points": [
+          "设备消息进入EMQX并完成治理",
+          "时序数据进入DataLayers和Fabric",
+          "AI分析结果进入助手和业务系统",
+          "处置结果、工单状态和控制指令回写EMQX"
+        ],
+        "visual_suggestion": "插入architecture.png",
+        "speaker_notes": "本页使用03.1生成的架构图，重点讲主链路和反馈回路。"
+      },
+      {
+        "slide_no": 7,
+        "title": "实施路径",
+        "key_message": "五阶段从接入基线走向全球复制和持续运营。",
+        "content_points": [
+          "接入标准与安全基线",
+          "实时治理与时序底座",
+          "运营分析与预测模型",
+          "AI诊断与业务闭环",
+          "全球复制与持续运营"
+        ],
+        "visual_suggestion": "阶段路线图",
+        "speaker_notes": "强调先治理入口，再放大AI和闭环价值。"
+      },
+      {
+        "slide_no": 8,
+        "title": "价值总结与下一步",
+        "key_message": "方案把数据质量、AI分析和业务处置统一在同一条可运营链路中。",
+        "content_points": [
+          "减少重复补管道和区域复制成本",
+          "提升异常预测、备件计划和售后响应",
+          "增强自然语言分析和对话式终端闭环",
+          "下一步建议选择一个区域和产品线做PoC"
+        ],
+        "visual_suggestion": "价值指标与PoC建议",
+        "speaker_notes": "收束到可落地试点，建议用明确指标验收。"
+      }
+    ]
+  },
+  "architecture_diagram_brief": {
+    "diagram_type": "end_to_end_product_architecture",
+    "products": [
+      "Azure Machine Learning",
+      "Azure AI Foundry",
+      "DataLayers",
+      "EMQX",
+      "Dynamics 365 Supply Chain Management",
+      "Microsoft Fabric",
+      "Microsoft Sentinel",
+      "FlowMQ",
+      "Power BI",
+      "Microsoft Copilot Studio",
+      "Copilot for Power BI",
+      "Microsoft Security Copilt",
+      "Dynamics 365",
+      "Microsoft Teams",
+      "Azure AI Speech"
+    ],
+    "layers": [
+      {
+        "name": "设备与接入层",
+        "products": [
+          "智能终端/IoT设备",
+          "EMQX",
+          "Microsoft Sentinel"
+        ]
+      },
+      {
+        "name": "消息流与治理层",
+        "products": [
+          "EMQX",
+          "FlowMQ",
+          "Topic/Schema规范",
+          "规则引擎"
+        ]
+      },
+      {
+        "name": "时序数据与分析层",
+        "products": [
+          "DataLayers",
+          "Microsoft Fabric",
+          "Power BI"
+        ]
+      },
+      {
+        "name": "AI预测与智能体层",
+        "products": [
+          "Azure Machine Learning",
+          "Azure AI Foundry",
+          "Copilot for Power BI",
+          "Microsoft Copilot Studio",
+          "Azure AI Speech"
+        ]
+      },
+      {
+        "name": "业务闭环与协作层",
+        "products": [
+          "Dynamics 365",
+          "Dynamics 365 Supply Chain Management",
+          "Microsoft Teams"
+        ]
+      },
+      {
+        "name": "安全与统一运维层",
+        "products": [
+          "Microsoft Sentinel",
+          "Microsoft Security Copilot"
+        ]
+      }
+    ],
+    "nodes": [
+      "运维/客服/供应链团队",
+      "智能终端/IoT设备",
+      "EMQX",
+      "Topic/Schema规范",
+      "规则引擎",
+      "FlowMQ",
+      "DataLayers",
+      "Microsoft Fabric",
+      "Power BI",
+      "Copilot for Power BI",
+      "Azure Machine Learning",
+      "Azure AI Foundry",
+      "Azure AI Speech",
+      "Microsoft Copilot Studio",
+      "Dynamics 365",
+      "Dynamics 365 Supply Chain Management",
+      "Microsoft Teams",
+      "Microsoft Sentinel",
+      "Microsoft Security Copilot"
+    ],
+    "edges": [
+      {
+        "source": "智能终端/IoT设备",
+        "target": "EMQX",
+        "data_type": "遥测、状态、事件、故障码、控制回执",
+        "protocol_or_integration": "MQTT over TLS, ACL, Topic隔离",
+        "purpose": "安全接入全球设备并统一身份与主题规范"
+      },
+      {
+        "source": "EMQX",
+        "target": "Topic/Schema规范",
+        "data_type": "设备消息字段、时间戳、单位、错误码、事件类型",
+        "protocol_or_integration": "Schema验证与消息规范",
+        "purpose": "在入口完成数据标准化与质量治理"
+      },
+      {
+        "source": "EMQX",
+        "target": "FlowMQ",
+        "data_type": "异常事件、生命周期事件、高价值运营事件",
+        "protocol_or_integration": "规则引擎转发与Kafka实时流",
+        "purpose": "将实时事件分发给分析、告警和业务系统"
+      },
+      {
+        "source": "EMQX",
+        "target": "DataLayers",
+        "data_type": "热时序数据、设备状态、日志、告警",
+        "protocol_or_integration": "规则引擎写入/连接器",
+        "purpose": "承接高吞吐设备数据并支持低延迟查询"
+      },
+      {
+        "source": "DataLayers",
+        "target": "Microsoft Fabric",
+        "data_type": "历史聚合、标签维度、长期留存数据",
+        "protocol_or_integration": "批流一体数据集成",
+        "purpose": "构建设备运营和供应链分析模型"
+      },
+      {
+        "source": "Microsoft Fabric",
+        "target": "Power BI",
+        "data_type": "运营指标、健康趋势、区域/产品线模型",
+        "protocol_or_integration": "语义模型与报表",
+        "purpose": "提供经营和运维看板"
+      },
+      {
+        "source": "DataLayers",
+        "target": "Azure Machine Learning",
+        "data_type": "历史时序、错误码、维修记录、使用强度",
+        "protocol_or_integration": "特征工程与模型训练/推理",
+        "purpose": "异常检测、故障预测、客户分群和备件预测"
+      },
+      {
+        "source": "Azure Machine Learning",
+        "target": "Azure AI Foundry",
+        "data_type": "风险评分、预测结果、异常标签",
+        "protocol_or_integration": "模型服务/API调用",
+        "purpose": "让智能体基于模型结果生成诊断和处置建议"
+      },
+      {
+        "source": "DataLayers",
+        "target": "Azure AI Foundry",
+        "data_type": "设备上下文、历史趋势、知识检索上下文",
+        "protocol_or_integration": "检索增强与工具调用",
+        "purpose": "支撑AI诊断与运维助手"
+      },
+      {
+        "source": "Power BI",
+        "target": "Copilot for Power BI",
+        "data_type": "BI语义模型和可视化指标",
+        "protocol_or_integration": "自然语言问答",
+        "purpose": "支持业务人员查询设备运营状态"
+      },
+      {
+        "source": "Azure AI Speech",
+        "target": "Microsoft Copilot Studio",
+        "data_type": "语音指令文本与用户意图",
+        "protocol_or_integration": "语音转文本与对话编排",
+        "purpose": "形成对话式终端控制入口"
+      },
+      {
+        "source": "Microsoft Copilot Studio",
+        "target": "Azure AI Foundry",
+        "data_type": "用户意图、权限上下文、设备状态查询",
+        "protocol_or_integration": "智能体编排/API调用",
+        "purpose": "判断是否允许并生成设备控制动作"
+      },
+      {
+        "source": "Azure AI Foundry",
+        "target": "EMQX",
+        "data_type": "控制指令、配置下发、处置动作",
+        "protocol_or_integration": "安全Topic发布与ACL校验",
+        "purpose": "将处理结果和控制指令回写至消息流"
+      },
+      {
+        "source": "FlowMQ",
+        "target": "Dynamics 365",
+        "data_type": "告警、工单、服务事件、备件需求",
+        "protocol_or_integration": "事件集成/API",
+        "purpose": "触发客服、售后和供应链闭环"
+      },
+      {
+        "source": "Dynamics 365",
+        "target": "EMQX",
+        "data_type": "处理结果、工单状态、控制授权",
+        "protocol_or_integration": "业务回写事件流",
+        "purpose": "把业务处理结果反馈到设备事件链路"
+      },
+      {
+        "source": "Microsoft Sentinel",
+        "target": "Microsoft Security Copilot",
+        "data_type": "认证失败、异常重连、ACL违规、安全事件",
+        "protocol_or_integration": "安全事件分析",
+        "purpose": "支撑安全研判和自动化治理建议"
+      },
+      {
+        "source": "Microsoft Teams",
+        "target": "运维/客服/供应链团队",
+        "data_type": "通知、协作消息、处置确认",
+        "protocol_or_integration": "协作通知",
+        "purpose": "把处置任务同步给相关团队"
+      }
+    ],
+    "external_systems": [
+      "智能终端/IoT设备",
+      "运维/客服/供应链团队",
+      "区域业务系统边界"
+    ],
+    "security_and_governance_boundaries": [
+      "设备身份、TLS、ACL和Topic隔离边界",
+      "Topic/Schema数据质量治理边界",
+      "AI控制权限校验与审计边界",
+      "Sentinel安全监控和Security Copilot研判边界"
+    ],
+    "legend": {
+      "solid_arrow": "实时数据、事件或API调用",
+      "dashed_arrow": "反馈回路、控制回写或审计回写",
+      "blue_nodes": "Azure/Microsoft产品",
+      "green_nodes": "EMQ/DataLayers消息与时序能力",
+      "gray_boundary": "安全与治理范围"
+    },
+    "must_include_card_titles": [
+      "全球客户洞察与精细化运营",
+      "全球备件、库存与履约优化",
+      "设备安全接入",
+      "Topic、Schema与设备数据规范治理",
+      "规则引擎可与实时数据预处理",
+      "时序数据沉淀与运营分析",
+      "实时异常检测与预测性维护",
+      "预测事件和结果",
+      "AI诊断与运维助手",
+      "自然语言设备运营分析",
+      "全球统一运维与自动化处置",
+      "告警、工单与业务系统闭环",
+      "对话式智能终端闭环"
+    ],
+    "split_recommendation": "single_diagram：当前卡片链路聚焦一条从接入到闭环的主链路，适合单张16:9技术架构图表达。"
+  },
+  "risks": [
+    {
+      "risk": "不同区域和产品线消息字段不一致，影响后续分析复用。",
+      "mitigation": "先落Topic、Schema、单位、时间戳和错误码规范，并用EMQX规则引擎做入口校验。"
+    },
+    {
+      "risk": "全球设备接入规模扩大后出现连接抖动、重连风暴或消费者积压。",
+      "mitigation": "建立连接数、吞吐、延迟、重连、桥接和积压监控，并配置限流、扩容和回滚预案。"
+    },
+    {
+      "risk": "AI异常检测和预测性维护初期准确率不足。",
+      "mitigation": "用历史维修、故障码和人工确认结果持续标注，分阶段上线从建议模式过渡到自动化处置。"
+    },
+    {
+      "risk": "告警、工单和供应链系统集成复杂，闭环断点难排查。",
+      "mitigation": "通过FlowMQ/EMQX事件链路定义统一事件ID和状态回写协议，保留端到端审计日志。"
+    },
+    {
+      "risk": "对话式控制涉及权限和安全责任。",
+      "mitigation": "控制指令必须经过用户身份、设备状态、ACL和策略校验，所有执行回执写回DataLayers和审计链路。"
+    },
+    {
+      "risk": "跨区域数据合规和安全运营要求差异较大。",
+      "mitigation": "按区域模板化安全策略和数据留存规则，使用Microsoft Sentinel监控安全事件并持续复盘。"
+    }
+  ],
+  "assumptions": [
+    "场景行业按全球智能终端/IoT设备运营、售后和供应链协同理解。",
+    "原图中的反馈回路“处理结果/控制指令回写至消息流”作为架构主闭环表达。",
+    "卡片产品名中的“Microsoft Security Copilt”按目录原文保留，并在产品映射中规范为Microsoft Security Copilot用于图示标签。",
+    "卡片产品名中的“Azure loT/loT”疑似大小写OCR问题，本场景未直接选中相关Azure IoT Operations卡片，因此不纳入核心产品。",
+    "未提供具体设备规模、区域、SLA和现有系统API细节，实施计划按可复制售前方案假设。",
+    "用户要求Deck默认8页，因此ppt_brief采用8页结构。"
+  ],
+  "open_questions": [
+    "目标PoC应优先选择哪个区域、产品线和设备类型？",
+    "现有工单、客服和供应链系统是否已使用Dynamics 365，还是需要适配第三方系统？",
+    "设备数据跨境留存、脱敏和区域隔离要求是什么？"
+  ]
+}

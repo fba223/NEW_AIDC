@@ -1,0 +1,88 @@
+{
+  "cards": [
+    {
+      "zone": "1业务场景区",
+      "title_text": "预测风险或欺诈",
+      "visual_order": 1,
+      "confidence": "high"
+    },
+    {
+      "zone": "1业务场景区",
+      "title_text": "安全运营",
+      "visual_order": 2,
+      "confidence": "high"
+    },
+    {
+      "zone": "2输入感知区",
+      "title_text": "IoT 接入安全审计与风险治理",
+      "visual_order": 1,
+      "confidence": "high"
+    },
+    {
+      "zone": "2输入感知区",
+      "title_text": "设备安全接入",
+      "visual_order": 2,
+      "confidence": "high"
+    },
+    {
+      "zone": "2输入感知区",
+      "title_text": "规则引擎与实时数据预处理",
+      "visual_order": 3,
+      "confidence": "high"
+    },
+    {
+      "zone": "3理解分析区",
+      "title_text": "实时异常检测与预测性维护",
+      "visual_order": 1,
+      "confidence": "high"
+    },
+    {
+      "zone": "3理解分析区",
+      "title_text": "时序数据聚合与流量分析",
+      "visual_order": 2,
+      "confidence": "medium"
+    },
+    {
+      "zone": "3理解分析区",
+      "title_text": "识别预测模式",
+      "visual_order": 3,
+      "confidence": "high"
+    },
+    {
+      "zone": "4生成交互区",
+      "title_text": "AI 诊断与运维助手",
+      "visual_order": 1,
+      "confidence": "high"
+    },
+    {
+      "zone": "4生成交互区",
+      "title_text": "生成上下文文本",
+      "visual_order": 2,
+      "confidence": "high"
+    },
+    {
+      "zone": "4生成交互区",
+      "title_text": "自然语言设备流量分析",
+      "visual_order": 3,
+      "confidence": "medium"
+    },
+    {
+      "zone": "5执行闭环区",
+      "title_text": "全域统一运维与自动化处理",
+      "visual_order": 1,
+      "confidence": "high"
+    },
+    {
+      "zone": "5执行闭环区",
+      "title_text": "告警、工单与业务系统闭环",
+      "visual_order": 2,
+      "confidence": "high"
+    },
+    {
+      "zone": "5执行闭环区",
+      "title_text": "对话式智能终端闭环",
+      "visual_order": 3,
+      "confidence": "high"
+    }
+  ]
+}

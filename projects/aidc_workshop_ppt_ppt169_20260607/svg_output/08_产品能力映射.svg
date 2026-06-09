@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <linearGradient id="headerGradient" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#0E2841"/><stop offset="100%" stop-color="#156082"/></linearGradient>
+    <linearGradient id="accentGradient" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#E97132"/><stop offset="100%" stop-color="#F39C12"/></linearGradient>
+    <filter id="softShadow" x="-15%" y="-15%" width="140%" height="140%"><feGaussianBlur in="SourceAlpha" stdDeviation="8"/><feOffset dx="0" dy="4" result="offsetBlur"/><feFlood flood-color="#0E2841" flood-opacity="0.12" result="shadowColor"/><feComposite in="shadowColor" in2="offsetBlur" operator="in" result="shadow"/><feMerge><feMergeNode in="shadow"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <rect x="0" y="0" width="1280" height="720" fill="#FFFFFF"/>
+  <g id="header"><rect x="0" y="0" width="1280" height="100" fill="#F5F7FA"/><rect x="0" y="0" width="10" height="100" fill="url(#headerGradient)"/><text x="40" y="60" font-family="Microsoft YaHei, Arial, sans-serif" font-size="32" font-weight="bold" fill="#1F2937">产品组合按能力层映射，避免堆产品名</text><text x="1220" y="60" text-anchor="end" font-family="Microsoft YaHei, Arial, sans-serif" font-size="14" fill="#64748B">08 / 12</text><rect x="0" y="100" width="1280" height="3" fill="url(#accentGradient)"/></g>
+  <g id="takeaway"><rect x="40" y="122" width="1200" height="50" rx="8" fill="#EAF5FB" stroke="#CBE6F3"/><text x="65" y="154" font-family="Microsoft YaHei, Arial, sans-serif" font-size="16" font-weight="bold" fill="#0E2841">选型逻辑：先定义闭环责任，再把 Azure、EMQX、DataLayers、FlowMQ、Dynamics 放到对应位置。</text></g>
+  <g id="matrix">
+    <rect x="60" y="205" width="1160" height="400" rx="8" fill="#FFFFFF" stroke="#D8E0EA" filter="url(#softShadow)"/>
+    <rect x="60" y="205" width="1160" height="54" rx="8" fill="#0E2841"/>
+    <text x="90" y="239" font-family="Microsoft YaHei, Arial, sans-serif" font-size="17" font-weight="bold" fill="#FFFFFF">能力层</text>
+    <text x="295" y="239" font-family="Microsoft YaHei, Arial, sans-serif" font-size="17" font-weight="bold" fill="#FFFFFF">核心职责</text>
+    <text x="650" y="239" font-family="Microsoft YaHei, Arial, sans-serif" font-size="17" font-weight="bold" fill="#FFFFFF">产品组合</text>
+    <text x="1050" y="239" font-family="Microsoft YaHei, Arial, sans-serif" font-size="17" font-weight="bold" fill="#FFFFFF">输出</text>
+    <line x1="250" y1="205" x2="250" y2="605" stroke="#D8E0EA"/>
+    <line x1="600" y1="205" x2="600" y2="605" stroke="#D8E0EA"/>
+    <line x1="1010" y1="205" x2="1010" y2="605" stroke="#D8E0EA"/>
+    <line x1="60" y1="328" x2="1220" y2="328" stroke="#D8E0EA"/>
+    <line x1="60" y1="397" x2="1220" y2="397" stroke="#D8E0EA"/>
+    <line x1="60" y1="466" x2="1220" y2="466" stroke="#D8E0EA"/>
+    <line x1="60" y1="535" x2="1220" y2="535" stroke="#D8E0EA"/>
+    <text x="90" y="301" font-family="Microsoft YaHei, Arial, sans-serif" font-size="17" font-weight="bold" fill="#0E2841">语音交互</text><text x="295" y="301" font-family="Microsoft YaHei, Arial, sans-serif" font-size="15" fill="#1F2937">识别、理解、对话承接</text><text x="650" y="301" font-family="Microsoft YaHei, Arial, sans-serif" font-size="15" fill="#0078D4">Azure AI Speech · Language · Bot Service</text><text x="1050" y="301" font-family="Microsoft YaHei, Arial, sans-serif" font-size="15" fill="#64748B">意图</text>
+    <text x="90" y="370" font-family="Microsoft YaHei, Arial, sans-serif" font-size="17" font-weight="bold" fill="#0E2841">接入治理</text><text x="295" y="370" font-family="Microsoft YaHei, Arial, sans-serif" font-size="15" fill="#1F2937">设备接入、实时事件、规则预处理</text><text x="650" y="370" font-family="Microsoft YaHei, Arial, sans-serif" font-size="15" fill="#0078D4">EMQX · FlowMQ · DataLayers · Fabric</text><text x="1050" y="370" font-family="Microsoft YaHei, Arial, sans-serif" font-size="15" fill="#64748B">事件</text>
+    <text x="90" y="439" font-family="Microsoft YaHei, Arial, sans-serif" font-size="17" font-weight="bold" fill="#0E2841">数据分析</text><text x="295" y="439" font-family="Microsoft YaHei, Arial, sans-serif" font-size="15" fill="#1F2937">时序沉淀、知识索引、异常识别</text><text x="650" y="439" font-family="Microsoft YaHei, Arial, sans-serif" font-size="15" fill="#0078D4">DataLayers · AI Search · ML · Power BI</text><text x="1050" y="439" font-family="Microsoft YaHei, Arial, sans-serif" font-size="15" fill="#64748B">判断</text>
+    <text x="90" y="508" font-family="Microsoft YaHei, Arial, sans-serif" font-size="17" font-weight="bold" fill="#0E2841">智能体编排</text><text x="295" y="508" font-family="Microsoft YaHei, Arial, sans-serif" font-size="15" fill="#1F2937">回答生成、诊断建议、动作计划</text><text x="650" y="508" font-family="Microsoft YaHei, Arial, sans-serif" font-size="15" fill="#0078D4">Azure AI Foundry · Copilot Studio · Agents SDK</text><text x="1050" y="508" font-family="Microsoft YaHei, Arial, sans-serif" font-size="15" fill="#64748B">计划</text>
+    <text x="90" y="577" font-family="Microsoft YaHei, Arial, sans-serif" font-size="17" font-weight="bold" fill="#0E2841">执行闭环</text><text x="295" y="577" font-family="Microsoft YaHei, Arial, sans-serif" font-size="15" fill="#1F2937">设备控制、工单、协作、安全处置</text><text x="650" y="577" font-family="Microsoft YaHei, Arial, sans-serif" font-size="15" fill="#0078D4">IoT Operations · Dynamics 365 · Teams · Sentinel</text><text x="1050" y="577" font-family="Microsoft YaHei, Arial, sans-serif" font-size="15" fill="#64748B">结果</text>
+  </g>
+  <g id="footer"><rect x="0" y="680" width="1280" height="40" fill="#F5F7FA"/><text x="40" y="705" font-family="Microsoft YaHei, Arial, sans-serif" font-size="12" fill="#64748B">Target Solution</text><text x="1220" y="705" text-anchor="end" font-family="Microsoft YaHei, Arial, sans-serif" font-size="12" fill="#64748B">Source: solution.products / recognized_cards</text></g>
+</svg>

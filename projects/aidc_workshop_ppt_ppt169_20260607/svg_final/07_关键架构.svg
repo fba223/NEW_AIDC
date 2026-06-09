@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <linearGradient id="headerGradient" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#0E2841" /><stop offset="100%" stop-color="#156082" /></linearGradient>
+    <linearGradient id="accentGradient" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#E97132" /><stop offset="100%" stop-color="#F39C12" /></linearGradient>
+    <filter id="softShadow" x="-15%" y="-15%" width="140%" height="140%"><feGaussianBlur in="SourceAlpha" stdDeviation="8" /><feOffset dx="0" dy="4" result="offsetBlur" /><feFlood flood-color="#0E2841" flood-opacity="0.12" result="shadowColor" /><feComposite in="shadowColor" in2="offsetBlur" operator="in" result="shadow" /><feMerge><feMergeNode in="shadow" /><feMergeNode in="SourceGraphic" /></feMerge></filter>
+  </defs>
+  <rect x="0" y="0" width="1280" height="720" fill="#FFFFFF" />
+  <g id="header"><rect x="0" y="0" width="1280" height="100" fill="#F5F7FA" /><rect x="0" y="0" width="10" height="100" fill="url(#headerGradient)" /><text x="40" y="60" font-family="Microsoft YaHei, Arial, sans-serif" font-size="32" font-weight="bold" fill="#1F2937">架构分五层承接从终端到业务闭环的职责</text><text x="1220" y="60" text-anchor="end" font-family="Microsoft YaHei, Arial, sans-serif" font-size="14" fill="#64748B">07 / 12</text><rect x="0" y="100" width="1280" height="3" fill="url(#accentGradient)" /></g>
+  <g id="takeaway"><path fill="#EAF5FB" stroke="#CBE6F3" d="M48,122 H1232 A8,8 0 0 1 1240,130 V164 A8,8 0 0 1 1232,172 H48 A8,8 0 0 1 40,164 V130 A8,8 0 0 1 48,122 Z" />
+  <g transform="translate(58.0, 133.0) scale(1.75)" fill="#156082">
+    <path d="M1 5V3L8 0L15 3V5L8 8L1 5Z" />
+    <path d="M8 16L1 13V11L8 14L15 11V13L8 16Z" />
+    <path d="M1 9L8 12L15 9V7L8 10L1 7V9Z" />
+  </g><text x="100" y="154" font-family="Microsoft YaHei, Arial, sans-serif" font-size="16" font-weight="bold" fill="#0E2841">架构原则：分层治理、跨层追踪，把“AI 判断”变成“业务可执行”。</text></g>
+  <g id="architecture">
+    <g id="layer-1"><path fill="#F8FAFC" stroke="#D8E0EA" filter="url(#softShadow)" d="M78,208 H1202 A8,8 0 0 1 1210,216 V266 A8,8 0 0 1 1202,274 H78 A8,8 0 0 1 70,266 V216 A8,8 0 0 1 78,208 Z" />
+  <g transform="translate(94.0, 225.0) scale(2.0)" fill="#156082">
+    <path d="M5 3C5 1.34315 6.34315 0 8 0C9.65685 0 11 1.34315 11 3V7C11 8.65685 9.65685 10 8 10C6.34315 10 5 8.65685 5 7V3Z" />
+    <path d="M9 13.9291V16H7V13.9291C3.60771 13.4439 1 10.5265 1 7V6H3V7C3 9.76142 5.23858 12 8 12C10.7614 12 13 9.76142 13 7V6H15V7C15 10.5265 12.3923 13.4439 9 13.9291Z" />
+  </g><text x="145" y="236" font-family="Microsoft YaHei, Arial, sans-serif" font-size="20" font-weight="bold" fill="#0E2841">用户与智能终端层</text><text x="420" y="236" font-family="Microsoft YaHei, Arial, sans-serif" font-size="15" fill="#64748B">语音命令、终端事件、设备状态、执行反馈</text><text x="960" y="236" font-family="Microsoft YaHei, Arial, sans-serif" font-size="14" fill="#0078D4">Speech · Language · Digital Twins</text></g>
+    <g id="layer-2"><path fill="#FFFFFF" stroke="#D8E0EA" filter="url(#softShadow)" d="M78,292 H1202 A8,8 0 0 1 1210,300 V350 A8,8 0 0 1 1202,358 H78 A8,8 0 0 1 70,350 V300 A8,8 0 0 1 78,292 Z" />
+  <g transform="translate(94.0, 309.0) scale(2.0)" fill="#10B981">
+    <path fill-rule="evenodd" clip-rule="evenodd" d="M8 16L4.35009 13.3929C2.24773 11.8912 1 9.46667 1 6.88306V3L8 0L15 3V6.88306C15 9.46667 13.7523 11.8912 11.6499 13.3929L8 16ZM12.2071 5.70711L10.7929 4.29289L7 8.08579L5.20711 6.29289L3.79289 7.70711L7 10.9142L12.2071 5.70711Z" />
+  </g><text x="145" y="320" font-family="Microsoft YaHei, Arial, sans-serif" font-size="20" font-weight="bold" fill="#0E2841">设备接入与消息流层</text><text x="420" y="320" font-family="Microsoft YaHei, Arial, sans-serif" font-size="15" fill="#64748B">安全接入、实时事件、规则处理、流式数据</text><text x="960" y="320" font-family="Microsoft YaHei, Arial, sans-serif" font-size="14" fill="#0078D4">EMQX · FlowMQ · Fabric</text></g>
+    <g id="layer-3"><path fill="#F8FAFC" stroke="#D8E0EA" filter="url(#softShadow)" d="M78,376 H1202 A8,8 0 0 1 1210,384 V434 A8,8 0 0 1 1202,442 H78 A8,8 0 0 1 70,434 V384 A8,8 0 0 1 78,376 Z" />
+  <g transform="translate(94.0, 393.0) scale(2.0)" fill="#156082">
+    <path d="M13.1371 6.91018C13.4184 6.7695 13.7123 6.59981 14 6.40001V8C14 9.65685 11.3137 11 8 11C4.68629 11 2 9.65685 2 8V6.40001C2.28772 6.59981 2.58158 6.7695 2.86293 6.91018C4.28096 7.61919 6.09998 8 8 8C9.90002 8 11.719 7.61919 13.1371 6.91018Z" />
+    <path d="M2 11.4V13C2 14.6569 4.68629 16 8 16C11.3137 16 14 14.6569 14 13V11.4C13.7123 11.5998 13.4184 11.7695 13.1371 11.9102C11.719 12.6192 9.90002 13 8 13C6.09998 13 4.28096 12.6192 2.86293 11.9102C2.58158 11.7695 2.28772 11.5998 2 11.4Z" />
+    <path d="M8 0C11.3137 0 14 1.34315 14 3C14 4.65685 11.3137 6 8 6C4.68629 6 2 4.65685 2 3C2 1.34315 4.68629 0 8 0Z" />
+  </g><text x="145" y="404" font-family="Microsoft YaHei, Arial, sans-serif" font-size="20" font-weight="bold" fill="#0E2841">数据与分析层</text><text x="420" y="404" font-family="Microsoft YaHei, Arial, sans-serif" font-size="15" fill="#64748B">时序数据、知识索引、运营看板、检索结果</text><text x="960" y="404" font-family="Microsoft YaHei, Arial, sans-serif" font-size="14" fill="#0078D4">DataLayers · Power BI · AI Search</text></g>
+    <g id="layer-4"><path fill="#FFFFFF" stroke="#D8E0EA" filter="url(#softShadow)" d="M78,460 H1202 A8,8 0 0 1 1210,468 V518 A8,8 0 0 1 1202,526 H78 A8,8 0 0 1 70,518 V468 A8,8 0 0 1 78,460 Z" />
+  <g transform="translate(94.0, 477.0) scale(2.0)" fill="#0078D4">
+    <path fill-rule="evenodd" clip-rule="evenodd" d="M9 0V2H13L16 8.5L13 15H3L0 8.5L3 2H7V0H9ZM4.59794 11.7384L8 12.2618L11.4021 11.7384L11.0979 9.76163L8 10.2382L4.90206 9.76163L4.59794 11.7384ZM7 6.75C7 7.44036 6.44036 8 5.75 8C5.05964 8 4.5 7.44036 4.5 6.75C4.5 6.05964 5.05964 5.5 5.75 5.5C6.44036 5.5 7 6.05964 7 6.75ZM10.25 8C10.9404 8 11.5 7.44036 11.5 6.75C11.5 6.05964 10.9404 5.5 10.25 5.5C9.55964 5.5 9 6.05964 9 6.75C9 7.44036 9.55964 8 10.25 8Z" />
+  </g><text x="145" y="488" font-family="Microsoft YaHei, Arial, sans-serif" font-size="20" font-weight="bold" fill="#0E2841">AI 理解与智能体层</text><text x="420" y="488" font-family="Microsoft YaHei, Arial, sans-serif" font-size="15" fill="#64748B">意图理解、异常检测、诊断推理、回答生成、动作编排</text><text x="960" y="488" font-family="Microsoft YaHei, Arial, sans-serif" font-size="14" fill="#0078D4">Foundry · ML · Bot · Copilot Studio</text></g>
+    <g id="layer-5"><path fill="#0E2841" stroke="#0E2841" filter="url(#softShadow)" d="M78,544 H1202 A8,8 0 0 1 1210,552 V602 A8,8 0 0 1 1202,610 H78 A8,8 0 0 1 70,602 V552 A8,8 0 0 1 78,544 Z" />
+  <g transform="translate(94.0, 561.0) scale(2.0)" fill="#E97132">
+    <path d="M9 7L10 0H8L2 7V9H7L6 16H8L14 9L14 7H9Z" />
+  </g><text x="145" y="572" font-family="Microsoft YaHei, Arial, sans-serif" font-size="20" font-weight="bold" fill="#FFFFFF">执行闭环与业务系统层</text><text x="420" y="572" font-family="Microsoft YaHei, Arial, sans-serif" font-size="15" fill="#D8EAF7">设备控制、自动化动作、工单、协作、安全处置</text><text x="960" y="572" font-family="Microsoft YaHei, Arial, sans-serif" font-size="14" fill="#A8D9F0">IoT Operations · Dynamics · Teams · Sentinel</text></g>
+  </g>
+  <g id="footer"><rect x="0" y="680" width="1280" height="40" fill="#F5F7FA" /><text x="40" y="705" font-family="Microsoft YaHei, Arial, sans-serif" font-size="12" fill="#64748B">Target Solution</text><text x="1220" y="705" text-anchor="end" font-family="Microsoft YaHei, Arial, sans-serif" font-size="12" fill="#64748B">Source: solution.architecture.layers</text></g>
+</svg>

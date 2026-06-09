@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <linearGradient id="headerGradient" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#0E2841" /><stop offset="100%" stop-color="#156082" /></linearGradient>
+    <linearGradient id="accentGradient" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#E97132" /><stop offset="100%" stop-color="#F39C12" /></linearGradient>
+    <filter id="softShadow" x="-15%" y="-15%" width="140%" height="140%"><feGaussianBlur in="SourceAlpha" stdDeviation="9" /><feOffset dx="0" dy="5" result="offsetBlur" /><feFlood flood-color="#0E2841" flood-opacity="0.13" result="shadowColor" /><feComposite in="shadowColor" in2="offsetBlur" operator="in" result="shadow" /><feMerge><feMergeNode in="shadow" /><feMergeNode in="SourceGraphic" /></feMerge></filter>
+  </defs>
+  <rect x="0" y="0" width="1280" height="720" fill="#FFFFFF" />
+  <g id="header"><rect x="0" y="0" width="1280" height="100" fill="#F5F7FA" /><rect x="0" y="0" width="10" height="100" fill="url(#headerGradient)" /><text x="40" y="60" font-family="Microsoft YaHei, Arial, sans-serif" font-size="32" font-weight="bold" fill="#1F2937">成功指标要覆盖体验、响应、执行和运营四类结果</text><text x="1220" y="60" text-anchor="end" font-family="Microsoft YaHei, Arial, sans-serif" font-size="14" fill="#64748B">11 / 12</text><rect x="0" y="100" width="1280" height="3" fill="url(#accentGradient)" /></g>
+  <g id="takeaway"><path fill="#ECFDF5" stroke="#BBF7D0" d="M48,122 H1232 A8,8 0 0 1 1240,130 V164 A8,8 0 0 1 1232,172 H48 A8,8 0 0 1 40,164 V130 A8,8 0 0 1 48,122 Z" />
+  <g transform="translate(58.0, 133.0) scale(1.75)" fill="#10B981">
+    <path d="M1 1V15H15V13H3V1H1Z" />
+    <path d="M5 7L7 5L10 8L15 3V11H5V7Z" />
+  </g><text x="100" y="154" font-family="Microsoft YaHei, Arial, sans-serif" font-size="16" font-weight="bold" fill="#065F46">不要只看模型准确率，要看闭环是否更快、更稳、更少人工依赖。</text></g>
+  <g id="kpi-cards">
+    <g id="kpi-1"><path fill="#FFFFFF" stroke="#D8E0EA" filter="url(#softShadow)" d="M78,225 H322 A8,8 0 0 1 330,233 V387 A8,8 0 0 1 322,395 H78 A8,8 0 0 1 70,387 V233 A8,8 0 0 1 78,225 Z" />
+  <g transform="translate(100.0, 250.0) scale(2.125)" fill="#156082">
+    <path d="M5 3C5 1.34315 6.34315 0 8 0C9.65685 0 11 1.34315 11 3V7C11 8.65685 9.65685 10 8 10C6.34315 10 5 8.65685 5 7V3Z" />
+    <path d="M9 13.9291V16H7V13.9291C3.60771 13.4439 1 10.5265 1 7V6H3V7C3 9.76142 5.23858 12 8 12C10.7614 12 13 9.76142 13 7V6H15V7C15 10.5265 12.3923 13.4439 9 13.9291Z" />
+  </g><text x="100" y="315" font-family="Microsoft YaHei, Arial, sans-serif" font-size="15" fill="#64748B">体验</text><text x="100" y="354" font-family="Microsoft YaHei, Arial, sans-serif" font-size="28" font-weight="bold" fill="#0E2841">一次解决率</text><text x="100" y="382" font-family="Microsoft YaHei, Arial, sans-serif" font-size="14" fill="#10B981">语音意图准确率 · 自动回答满意度</text></g>
+    <g id="kpi-2"><path fill="#FFFFFF" stroke="#D8E0EA" filter="url(#softShadow)" d="M373,225 H617 A8,8 0 0 1 625,233 V387 A8,8 0 0 1 617,395 H373 A8,8 0 0 1 365,387 V233 A8,8 0 0 1 373,225 Z" />
+  <g transform="translate(395.0, 250.0) scale(2.125)" fill="#0078D4">
+    <path fill-rule="evenodd" clip-rule="evenodd" d="M8 16C12.4183 16 16 12.4183 16 8C16 3.58172 12.4183 0 8 0C3.58172 0 0 3.58172 0 8C0 12.4183 3.58172 16 8 16ZM7 3V8.41421L10.2929 11.7071L11.7071 10.2929L9 7.58579V3H7Z" />
+  </g><text x="395" y="315" font-family="Microsoft YaHei, Arial, sans-serif" font-size="15" fill="#64748B">响应</text><text x="395" y="354" font-family="Microsoft YaHei, Arial, sans-serif" font-size="28" font-weight="bold" fill="#0E2841">告警到工单</text><text x="395" y="382" font-family="Microsoft YaHei, Arial, sans-serif" font-size="14" fill="#10B981">发现提前量 · 诊断耗时 · MTTR</text></g>
+    <g id="kpi-3"><path fill="#FFFFFF" stroke="#D8E0EA" filter="url(#softShadow)" d="M668,225 H912 A8,8 0 0 1 920,233 V387 A8,8 0 0 1 912,395 H668 A8,8 0 0 1 660,387 V233 A8,8 0 0 1 668,225 Z" />
+  <g transform="translate(690.0, 250.0) scale(2.125)" fill="#E97132">
+    <path d="M9 7L10 0H8L2 7V9H7L6 16H8L14 9L14 7H9Z" />
+  </g><text x="690" y="315" font-family="Microsoft YaHei, Arial, sans-serif" font-size="15" fill="#64748B">执行</text><text x="690" y="354" font-family="Microsoft YaHei, Arial, sans-serif" font-size="28" font-weight="bold" fill="#0E2841">动作成功率</text><text x="690" y="382" font-family="Microsoft YaHei, Arial, sans-serif" font-size="14" fill="#10B981">自动执行成功 · 人审触发合理性</text></g>
+    <g id="kpi-4"><path fill="#0E2841" stroke="#0E2841" filter="url(#softShadow)" d="M963,225 H1207 A8,8 0 0 1 1215,233 V387 A8,8 0 0 1 1207,395 H963 A8,8 0 0 1 955,387 V233 A8,8 0 0 1 963,225 Z" />
+  <g transform="translate(985.0, 250.0) scale(2.125)" fill="#2BC4F3">
+    <path d="M1.51967 3.30803C0.748393 4.37143 0.232465 5.63209 0.0618896 7L15.9381 7C15.7675 5.63208 15.2516 4.37142 14.4803 3.30801C14.4387 3.3313 14.3965 3.3546 14.3538 3.3779C12.8684 4.1881 10.7045 5 7.99997 5C5.29547 5 3.13149 4.1881 1.64611 3.3779C1.60342 3.35461 1.56127 3.33131 1.51967 3.30803Z" />
+    <path d="M13.0562 1.80011C11.8114 2.42548 10.0975 3 7.99997 3C5.90247 3 4.18861 2.42549 2.94376 1.80013C4.32185 0.674887 6.08211 0 8 0C9.91787 0 11.6781 0.674881 13.0562 1.80011Z" />
+    <path d="M0.0618896 9C0.232466 10.3679 0.748398 11.6286 1.51968 12.692C1.56128 12.6687 1.60344 12.6454 1.64614 12.6221C3.13152 11.8119 5.2955 11 8 11C10.7045 11 12.8685 11.8119 14.3538 12.6221C14.3966 12.6454 14.4387 12.6687 14.4803 12.692C15.2516 11.6286 15.7675 10.3679 15.9381 9L0.0618896 9Z" />
+    <path d="M8 16C6.08212 16 4.32186 15.3251 2.94377 14.1999C4.18862 13.5745 5.90249 13 8 13C10.0975 13 11.8114 13.5745 13.0562 14.1999C11.6781 15.3251 9.91788 16 8 16Z" />
+  </g><text x="985" y="315" font-family="Microsoft YaHei, Arial, sans-serif" font-size="15" fill="#BBD7E8">运营</text><text x="985" y="354" font-family="Microsoft YaHei, Arial, sans-serif" font-size="28" font-weight="bold" fill="#FFFFFF">人工介入下降</text><text x="985" y="382" font-family="Microsoft YaHei, Arial, sans-serif" font-size="14" fill="#A7F3D0">多区域复制 · 统一安全运维</text></g>
+  </g>
+  <g id="metric-list">
+    <path fill="#F8FAFC" stroke="#D8E0EA" d="M118,460 H1162 A8,8 0 0 1 1170,468 V552 A8,8 0 0 1 1162,560 H118 A8,8 0 0 1 110,552 V468 A8,8 0 0 1 118,460 Z" />
+    
+  <g transform="translate(145.0, 492.0) scale(1.75)" fill="#10B981">
+    <path fill-rule="evenodd" clip-rule="evenodd" d="M8 16C12.4183 16 16 12.4183 16 8C16 3.58172 12.4183 0 8 0C3.58172 0 0 3.58172 0 8C0 12.4183 3.58172 16 8 16ZM12.7071 5.70711L11.2929 4.29289L6.5 9.08579L4.70711 7.29289L3.29289 8.70711L6.5 11.9142L12.7071 5.70711Z" />
+  </g>
+    <text x="190" y="514" font-family="Microsoft YaHei, Arial, sans-serif" font-size="17" fill="#1F2937">建议仪表盘：语音到动作闭环成功率、异常检测准确率、自动回答命中率、平均修复时间、人工介入比例。</text>
+    <text x="190" y="545" font-family="Microsoft YaHei, Arial, sans-serif" font-size="15" fill="#64748B">Workshop 讨论：哪些指标是业务真正认可的“成功”？哪些只能作为技术过程指标？</text>
+  </g>
+  <g id="footer"><rect x="0" y="680" width="1280" height="40" fill="#F5F7FA" /><text x="40" y="705" font-family="Microsoft YaHei, Arial, sans-serif" font-size="12" fill="#64748B">Value and Measurement</text><text x="1220" y="705" text-anchor="end" font-family="Microsoft YaHei, Arial, sans-serif" font-size="12" fill="#64748B">Source: solution.success_metrics</text></g>
+</svg>

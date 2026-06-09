@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <linearGradient id="headerGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0E2841" />
+      <stop offset="100%" stop-color="#156082" />
+    </linearGradient>
+    <linearGradient id="accentGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#E97132" />
+      <stop offset="100%" stop-color="#F39C12" />
+    </linearGradient>
+    <filter id="softShadow" x="-15%" y="-15%" width="140%" height="140%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="10" />
+      <feOffset dx="0" dy="5" result="offsetBlur" />
+      <feFlood flood-color="#0E2841" flood-opacity="0.14" result="shadowColor" />
+      <feComposite in="shadowColor" in2="offsetBlur" operator="in" result="shadow" />
+      <feMerge>
+        <feMergeNode in="shadow" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+  <rect x="0" y="0" width="1280" height="720" fill="#FFFFFF" />
+  <g id="header">
+    <rect x="0" y="0" width="1280" height="100" fill="#F5F7FA" />
+    <rect x="0" y="0" width="10" height="100" fill="url(#headerGradient)" />
+    <text x="40" y="60" font-family="Microsoft YaHei, Arial, sans-serif" font-size="32" font-weight="bold" fill="#1F2937">今天要对齐三件事，而不是只看产品清单</text>
+    <text x="1220" y="60" text-anchor="end" font-family="Microsoft YaHei, Arial, sans-serif" font-size="14" fill="#64748B">02 / 12</text>
+    <rect x="0" y="100" width="1280" height="3" fill="url(#accentGradient)" />
+  </g>
+  <g id="takeaway">
+    <path fill="#EAF5FB" stroke="#CBE6F3" d="M48,122 H1232 A8,8 0 0 1 1240,130 V164 A8,8 0 0 1 1232,172 H48 A8,8 0 0 1 40,164 V130 A8,8 0 0 1 48,122 Z" />
+    
+  <g transform="translate(58.0, 133.0) scale(1.75)" fill="#156082">
+    <path fill-rule="evenodd" clip-rule="evenodd" d="M8 4C5.79086 4 4 5.79086 4 8C4 10.2091 5.79086 12 8 12C10.2091 12 12 10.2091 12 8C12 5.79086 10.2091 4 8 4ZM6 8C6 6.89543 6.89543 6 8 6C9.10457 6 10 6.89543 10 8C10 9.10457 9.10457 10 8 10C6.89543 10 6 9.10457 6 8Z" />
+    <path fill-rule="evenodd" clip-rule="evenodd" d="M8 0C3.58172 0 0 3.58172 0 8C0 12.4183 3.58172 16 8 16C12.4183 16 16 12.4183 16 8C16 3.58172 12.4183 0 8 0ZM2 8C2 4.68629 4.68629 2 8 2C11.3137 2 14 4.68629 14 8C14 11.3137 11.3137 14 8 14C4.68629 14 2 11.3137 2 8Z" />
+  </g>
+    <text x="100" y="154" font-family="Microsoft YaHei, Arial, sans-serif" font-size="16" font-weight="bold" fill="#0E2841">产出目标：带走一个可讲清、可验证、可分阶段落地的智能终端闭环方案。</text>
+  </g>
+  <g id="agenda-cards">
+    <g id="agenda-1">
+      <path fill="#FFFFFF" stroke="#D8E0EA" filter="url(#softShadow)" d="M78,214 H412 A8,8 0 0 1 420,222 V476 A8,8 0 0 1 412,484 H78 A8,8 0 0 1 70,476 V222 A8,8 0 0 1 78,214 Z" />
+      <circle cx="110" cy="260" r="24" fill="#156082" />
+      <text x="110" y="269" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="bold" fill="#FFFFFF">1</text>
+      <text x="150" y="256" font-family="Microsoft YaHei, Arial, sans-serif" font-size="24" font-weight="bold" fill="#0E2841">场景和痛点</text>
+      <text x="150" y="292" font-family="Microsoft YaHei, Arial, sans-serif" font-size="18" fill="#64748B">从“语音入口”转成“业务闭环”</text>
+      <line x1="100" y1="330" x2="390" y2="330" stroke="#D8E0EA" />
+      <text x="105" y="368" font-family="Microsoft YaHei, Arial, sans-serif" font-size="17" fill="#1F2937">· 哪些问题只靠听写解决不了</text>
+      <text x="105" y="405" font-family="Microsoft YaHei, Arial, sans-serif" font-size="17" fill="#1F2937">· 哪些断点影响体验和运营</text>
+      <text x="105" y="442" font-family="Microsoft YaHei, Arial, sans-serif" font-size="17" fill="#1F2937">· 现场选择一个共创场景</text>
+    </g>
+    <g id="agenda-2">
+      <path fill="#FFFFFF" stroke="#D8E0EA" filter="url(#softShadow)" d="M473,214 H807 A8,8 0 0 1 815,222 V476 A8,8 0 0 1 807,484 H473 A8,8 0 0 1 465,476 V222 A8,8 0 0 1 473,214 Z" />
+      <circle cx="505" cy="260" r="24" fill="#0078D4" />
+      <text x="505" y="269" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="bold" fill="#FFFFFF">2</text>
+      <text x="545" y="256" font-family="Microsoft YaHei, Arial, sans-serif" font-size="24" font-weight="bold" fill="#0E2841">方案和架构</text>
+      <text x="545" y="292" font-family="Microsoft YaHei, Arial, sans-serif" font-size="18" fill="#64748B">把能力放进正确层次</text>
+      <line x1="495" y1="330" x2="785" y2="330" stroke="#D8E0EA" />
+      <text x="500" y="368" font-family="Microsoft YaHei, Arial, sans-serif" font-size="17" fill="#1F2937">· 语音、数据、AI、执行四段闭环</text>
+      <text x="500" y="405" font-family="Microsoft YaHei, Arial, sans-serif" font-size="17" fill="#1F2937">· 五层架构与六条核心数据流</text>
+      <text x="500" y="442" font-family="Microsoft YaHei, Arial, sans-serif" font-size="17" fill="#1F2937">· Azure 与伙伴产品能力映射</text>
+    </g>
+    <g id="agenda-3">
+      <path fill="#FFFFFF" stroke="#D8E0EA" filter="url(#softShadow)" d="M868,214 H1202 A8,8 0 0 1 1210,222 V476 A8,8 0 0 1 1202,484 H868 A8,8 0 0 1 860,476 V222 A8,8 0 0 1 868,214 Z" />
+      <circle cx="900" cy="260" r="24" fill="#E97132" />
+      <text x="900" y="269" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="bold" fill="#FFFFFF">3</text>
+      <text x="940" y="256" font-family="Microsoft YaHei, Arial, sans-serif" font-size="24" font-weight="bold" fill="#0E2841">练习和落地</text>
+      <text x="940" y="292" font-family="Microsoft YaHei, Arial, sans-serif" font-size="18" fill="#64748B">从 MVP 到规模化运营</text>
+      <line x1="890" y1="330" x2="1180" y2="330" stroke="#D8E0EA" />
+      <text x="895" y="368" font-family="Microsoft YaHei, Arial, sans-serif" font-size="17" fill="#1F2937">· 分组补齐一个端到端闭环</text>
+      <text x="895" y="405" font-family="Microsoft YaHei, Arial, sans-serif" font-size="17" fill="#1F2937">· 定义 MVP 边界和安全策略</text>
+      <text x="895" y="442" font-family="Microsoft YaHei, Arial, sans-serif" font-size="17" fill="#1F2937">· 对齐成功指标和下一步动作</text>
+    </g>
+  </g>
+  <g id="footer">
+    <rect x="0" y="680" width="1280" height="40" fill="#F5F7FA" />
+    <text x="40" y="705" font-family="Microsoft YaHei, Arial, sans-serif" font-size="12" fill="#64748B">Workshop Setup</text>
+    <text x="1220" y="705" text-anchor="end" font-family="Microsoft YaHei, Arial, sans-serif" font-size="12" fill="#64748B">Source: solution.json / cards_llm_api.json</text>
+  </g>
+</svg>

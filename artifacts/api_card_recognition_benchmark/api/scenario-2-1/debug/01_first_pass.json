@@ -1,0 +1,94 @@
+{
+  "cards": [
+    {
+      "zone": "1业务场景区",
+      "title_text": "全球客户洞察与精细化运营",
+      "visual_order": 1,
+      "confidence": "high"
+    },
+    {
+      "zone": "1业务场景区",
+      "title_text": "全球备件、库存与履约优化",
+      "visual_order": 2,
+      "confidence": "high"
+    },
+    {
+      "zone": "1业务场景区",
+      "title_text": "获得市场洞察",
+      "visual_order": 3,
+      "confidence": "high"
+    },
+    {
+      "zone": "2输入感知区",
+      "title_text": "设备安全接入",
+      "visual_order": 1,
+      "confidence": "high"
+    },
+    {
+      "zone": "2输入感知区",
+      "title_text": "跨地域集群与主题级数据互通",
+      "visual_order": 2,
+      "confidence": "high"
+    },
+    {
+      "zone": "2输入感知区",
+      "title_text": "Topic、Schema与设备数据规范治理",
+      "visual_order": 3,
+      "confidence": "high"
+    },
+    {
+      "zone": "2输入感知区",
+      "title_text": "规则引擎与实时数据预处理",
+      "visual_order": 4,
+      "confidence": "high"
+    },
+    {
+      "zone": "3理解分析区",
+      "title_text": "时序数据汇总与追溯分析",
+      "visual_order": 1,
+      "confidence": "high"
+    },
+    {
+      "zone": "3理解分析区",
+      "title_text": "实时异常检测与预测性维护",
+      "visual_order": 2,
+      "confidence": "high"
+    },
+    {
+      "zone": "3理解分析区",
+      "title_text": "简化数据分析",
+      "visual_order": 3,
+      "confidence": "high"
+    },
+    {
+      "zone": "4生成交互区",
+      "title_text": "AI 诊断与运维助手",
+      "visual_order": 1,
+      "confidence": "high"
+    },
+    {
+      "zone": "4生成交互区",
+      "title_text": "自然语言设备运营分析",
+      "visual_order": 2,
+      "confidence": "high"
+    },
+    {
+      "zone": "4生成交互区",
+      "title_text": "生成上下文文本",
+      "visual_order": 3,
+      "confidence": "high"
+    },
+    {
+      "zone": "5执行闭环区",
+      "title_text": "全景统一运维与自动化处置",
+      "visual_order": 1,
+      "confidence": "high"
+    },
+    {
+      "zone": "5执行闭环区",
+      "title_text": "告警、工单与业务系统闭环",
+      "visual_order": 2,
+      "confidence": "high"
+    }
+  ]
+}

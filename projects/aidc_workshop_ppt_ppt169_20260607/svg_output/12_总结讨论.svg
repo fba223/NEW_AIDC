@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <linearGradient id="coverGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0E2841"/>
+      <stop offset="52%" stop-color="#156082"/>
+      <stop offset="100%" stop-color="#0E2841"/>
+    </linearGradient>
+    <linearGradient id="accentGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#E97132"/>
+      <stop offset="100%" stop-color="#F39C12"/>
+    </linearGradient>
+    <filter id="softShadow" x="-15%" y="-15%" width="140%" height="140%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="10"/>
+      <feOffset dx="0" dy="5" result="offsetBlur"/>
+      <feFlood flood-color="#000000" flood-opacity="0.18" result="shadowColor"/>
+      <feComposite in="shadowColor" in2="offsetBlur" operator="in" result="shadow"/>
+      <feMerge><feMergeNode in="shadow"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect x="0" y="0" width="1280" height="720" fill="url(#coverGradient)"/>
+  <g id="template-geometry">
+    <polygon points="0,0 220,0 0,220" fill="#FFFFFF" fill-opacity="0.08"/>
+    <polygon points="1280,720 1060,720 1280,500" fill="#FFFFFF" fill-opacity="0.08"/>
+    <rect x="0" y="0" width="8" height="720" fill="url(#accentGradient)"/>
+    <path d="M0,680 Q320,622 640,660 T1280,620 L1280,720 L0,720 Z" fill="#FFFFFF" fill-opacity="0.05"/>
+  </g>
+  <g id="title">
+    <text x="70" y="145" font-family="Microsoft YaHei, Arial, sans-serif" font-size="24" fill="#4CA1E7">下一步共创</text>
+    <text x="70" y="215" font-family="Microsoft YaHei, Arial, sans-serif" font-size="50" font-weight="bold" fill="#FFFFFF">选场景、定边界、做闭环验证</text>
+    <rect x="70" y="245" width="130" height="4" rx="2" fill="url(#accentGradient)"/>
+  </g>
+  <g id="questions">
+    <g id="q1"><rect x="80" y="330" width="350" height="150" rx="8" fill="#FFFFFF" fill-opacity="0.12" stroke="#FFFFFF" stroke-opacity="0.22" filter="url(#softShadow)"/><use data-icon="chunk/target" x="110" y="360" width="34" height="34" fill="#2BC4F3"/><text x="160" y="382" font-family="Microsoft YaHei, Arial, sans-serif" font-size="21" font-weight="bold" fill="#FFFFFF">先选哪个场景？</text><text x="110" y="430" font-family="Microsoft YaHei, Arial, sans-serif" font-size="16" fill="#D8EAF7">高频、低风险、能体现端到端闭环。</text></g>
+    <g id="q2"><rect x="465" y="330" width="350" height="150" rx="8" fill="#FFFFFF" fill-opacity="0.12" stroke="#FFFFFF" stroke-opacity="0.22" filter="url(#softShadow)"/><use data-icon="chunk/shield-check" x="495" y="360" width="34" height="34" fill="#10B981"/><text x="545" y="382" font-family="Microsoft YaHei, Arial, sans-serif" font-size="21" font-weight="bold" fill="#FFFFFF">自动边界在哪里？</text><text x="495" y="430" font-family="Microsoft YaHei, Arial, sans-serif" font-size="16" fill="#D8EAF7">哪些动作可自动，哪些动作必须人审。</text></g>
+    <g id="q3"><rect x="850" y="330" width="350" height="150" rx="8" fill="#FFFFFF" fill-opacity="0.12" stroke="#FFFFFF" stroke-opacity="0.22" filter="url(#softShadow)"/><use data-icon="chunk/circle-checkmark" x="880" y="360" width="34" height="34" fill="#E97132"/><text x="930" y="382" font-family="Microsoft YaHei, Arial, sans-serif" font-size="21" font-weight="bold" fill="#FFFFFF">怎么验证成功？</text><text x="880" y="430" font-family="Microsoft YaHei, Arial, sans-serif" font-size="16" fill="#D8EAF7">用体验、响应、执行、运营四类指标衡量。</text></g>
+  </g>
+  <g id="closing-line">
+    <rect x="310" y="555" width="660" height="56" rx="28" fill="#FFFFFF" fill-opacity="0.12" stroke="#FFFFFF" stroke-opacity="0.2"/>
+    <text x="640" y="590" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="18" font-weight="bold" fill="#FFFFFF">从一个可验证闭环开始，让终端能力进入持续运营。</text>
+  </g>
+  <text x="640" y="700" font-family="Microsoft YaHei, Arial, sans-serif" font-size="12" fill="#FFFFFF" fill-opacity="0.55" text-anchor="middle">EDENSOFT | 企业级AI解决方案</text>
+</svg>

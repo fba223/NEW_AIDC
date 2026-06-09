@@ -1,0 +1,516 @@
+{
+  "schema_version": "aidc.deck_spec.v1",
+  "scenario": {
+    "id": "scenario-1-3",
+    "title": "场景 1.3：多语言智能客服与售后知识助手",
+    "summary": "将产品手册、FAQ、工单和售后经验沉淀为可复用的多语言智能客服知识底座，帮助出海品牌降低海外客服成本、统一服务质量、快速复用国内售后知识。",
+    "audience": "客户管理层、业务负责人、IT/数据/AI 团队",
+    "presentation_goal": "基于识别卡片设计从设备与知识输入、理解分析、生成交互到执行闭环的端到端售前方案。",
+    "duration_minutes": 20
+  },
+  "deck": {
+    "format": "ppt169",
+    "language": "zh-CN",
+    "slide_count": 8,
+    "style": "clean enterprise consulting / presales",
+    "theme": {
+      "primary": "14213D",
+      "secondary": "0F766E",
+      "accent": "F59E0B",
+      "light": "E0F2F1",
+      "bg": "F8FAFC"
+    },
+    "fonts": {
+      "zh": "Microsoft YaHei",
+      "en": "Arial"
+    }
+  },
+  "assets": {
+    "architecture_image_path": "/Users/zhangpeng/Projects/NEW_AIDC/projects/e2e_01_03_2_20260607_235716/scenario-1-3/artifacts/architecture.png",
+    "architecture_image": {
+      "exists": true,
+      "width": 1792,
+      "height": 1008,
+      "aspect_ratio": 1.7778
+    },
+    "logo_path": null,
+    "brand_assets": []
+  },
+  "slides": [
+    {
+      "slide_no": 1,
+      "type": "cover",
+      "title": "场景 1.3：多语言智能客服与售后知识助手",
+      "key_message": "建设以 EMQX/FlowMQ/DataLayers 为实时数据与知识输入、Azure AI Foundry/Azure AI Search/Copilot Studio 为智能客服核心、Dynamics 365/Teams 为执行闭环的多语言售后知识助手。",
+      "content_points": [
+        "场景 1.3：多语言智能客服与售后知识助手",
+        "将产品手册、FAQ、工单和售后经验沉淀为可复用的多语言智能客服知识底座，帮助出海品牌降低海外客服成本、统一服务质量、快速复用国内售后知识。",
+        "基于识别卡片设计从设备与知识输入、理解分析、生成交互到执行闭环的端到端售前方案。"
+      ],
+      "visual": {
+        "type": "title_system",
+        "data_ref": "scenario"
+      },
+      "speaker_notes": "开场先对齐场景和目标：将产品手册、FAQ、工单、设备日志与售后经验沉淀为多语言知识底座，通过意图理解、翻译、检索增强回答和工单闭环，帮助出海品牌降低海外客服成本、统一服务质量，并把告警/工单结果回写至消息流。"
+    },
+    {
+      "slide_no": 2,
+      "type": "demand_summary",
+      "title": "输入卡片与需求摘要",
+      "key_message": "12 张卡片共同构成从业务牵引到执行闭环的 AI workflow。",
+      "content_points": [
+        "业务牵引: 客户服务",
+        "输入感知: 设备安全接入, 规则引擎可与实时数据预处理, 设备日志、故障码与AI数据检索",
+        "理解分析: 了解用户意图, 汇总文本, 时序数据沉淀与运营分析",
+        "生成交互: 翻译文本, 自动回答, AI诊断与运维助手",
+        "执行闭环: 告警、工单与业务系统闭环, 对话式智能终端闭环"
+      ],
+      "visual": {
+        "type": "zone_cards",
+        "data_ref": "recognized_cards_by_zone",
+        "items": [
+          {
+            "zone": "1业务场景区",
+            "label": "业务牵引",
+            "count": 1,
+            "card_titles": [
+              "客户服务"
+            ]
+          },
+          {
+            "zone": "2输入感知区",
+            "label": "输入感知",
+            "count": 3,
+            "card_titles": [
+              "设备安全接入",
+              "规则引擎可与实时数据预处理",
+              "设备日志、故障码与AI数据检索"
+            ]
+          },
+          {
+            "zone": "3理解分析区",
+            "label": "理解分析",
+            "count": 3,
+            "card_titles": [
+              "了解用户意图",
+              "汇总文本",
+              "时序数据沉淀与运营分析"
+            ]
+          },
+          {
+            "zone": "4生成交互区",
+            "label": "生成交互",
+            "count": 3,
+            "card_titles": [
+              "翻译文本",
+              "自动回答",
+              "AI诊断与运维助手"
+            ]
+          },
+          {
+            "zone": "5执行闭环区",
+            "label": "执行闭环",
+            "count": 2,
+            "card_titles": [
+              "告警、工单与业务系统闭环",
+              "对话式智能终端闭环"
+            ]
+          }
+        ]
+      },
+      "speaker_notes": "这一页不逐张解释卡片，而是说明卡片组合出来的业务路径。"
+    },
+    {
+      "slide_no": 3,
+      "type": "pain_goals",
+      "title": "当前痛点与转型目标",
+      "key_message": "出海品牌面对多地区、多语言、多设备型号的售后服务，需要在降低客服成本的同时保持一致回答质量，并把设备告警、故障码与工单经验持续沉淀。",
+      "content_points": [
+        "海外客服成本高且语言覆盖难",
+        "国内售后知识难以快速复用到海外市场",
+        "产品手册、FAQ、工单、设备日志分散",
+        "告警与工单处理结果未形成统一反馈回路",
+        "多语言自动问答与翻译"
+      ],
+      "visual": {
+        "type": "pain_goal_split",
+        "data_ref": "context",
+        "pain_points": [
+          "海外客服成本高且语言覆盖难",
+          "国内售后知识难以快速复用到海外市场",
+          "产品手册、FAQ、工单、设备日志分散",
+          "告警与工单处理结果未形成统一反馈回路"
+        ],
+        "desired_outcomes": [
+          "多语言自动问答与翻译",
+          "统一客服知识底座",
+          "更快的故障诊断和工单处理",
+          "告警/工单回写消息流以持续优化知识库"
+        ]
+      },
+      "speaker_notes": "用业务现状解释为什么需要这套 workflow，而不是直接进入产品堆叠。"
+    },
+    {
+      "slide_no": 4,
+      "type": "solution_overview",
+      "title": "方案总览",
+      "key_message": "建设以 EMQX/FlowMQ/DataLayers 为实时数据与知识输入、Azure AI Foundry/Azure AI Search/Copilot Studio 为智能客服核心、Dynamics 365/Teams 为执行闭环的多语言售后知识助手。",
+      "content_points": [
+        "设备与消息安全接入",
+        "实时规则预处理与 Kafka 流集成",
+        "产品手册/FAQ/工单/故障码知识检索",
+        "用户意图识别和文本汇总",
+        "多语言翻译与自动回答"
+      ],
+      "visual": {
+        "type": "process_flow",
+        "data_ref": "solution.end_to_end_process",
+        "items": [
+          {
+            "zone": "1业务场景区",
+            "label": "业务牵引",
+            "purpose": "明确出海品牌多语言客户服务与售后知识复用的业务目标。",
+            "card_titles": [
+              "客户服务"
+            ],
+            "outputs": [
+              "客服知识助手目标画像",
+              "服务质量与成本指标"
+            ]
+          },
+          {
+            "zone": "2输入感知区",
+            "label": "输入感知",
+            "purpose": "接入设备、日志、故障码、规则预处理与实时消息，形成可治理输入。",
+            "card_titles": [
+              "设备安全接入",
+              "规则引擎可与实时数据预处理",
+              "设备日志、故障码与AI数据检索"
+            ],
+            "outputs": [
+              "安全接入的设备与消息数据",
+              "预处理后的日志、故障码和知识素材"
+            ]
+          },
+          {
+            "zone": "3理解分析区",
+            "label": "理解分析",
+            "purpose": "理解客户意图、汇总工单文本并沉淀时序运营洞察。",
+            "card_titles": [
+              "了解用户意图",
+              "汇总文本",
+              "时序数据沉淀与运营分析"
+            ],
+            "outputs": [
+              "用户意图标签",
+              "摘要后的工单和知识条目",
+              "运营分析洞察"
+            ]
+          },
+          {
+            "zone": "4生成交互区",
+            "label": "生成交互",
+            "purpose": "完成翻译、自动问答、诊断建议和多语言客服交互。",
+            "card_titles": [
+              "翻译文本",
+              "自动回答",
+              "AI诊断与运维助手"
+            ],
+            "outputs": [
+              "多语言回答",
+              "翻译文本",
+              "诊断建议与下一步处置方案"
+            ]
+          },
+          {
+            "zone": "5执行闭环区",
+            "label": "执行闭环",
+            "purpose": "将告警、工单和对话式终端处置结果回写消息流和业务系统。",
+            "card_titles": [
+              "告警、工单与业务系统闭环",
+              "对话式智能终端闭环"
+            ],
+            "outputs": [
+              "工单状态回写",
+              "消息流告警事件",
+              "Teams/Dynamics 365 协同记录"
+            ]
+          }
+        ]
+      },
+      "speaker_notes": "按五个使用区讲清从输入到闭环的端到端流向。"
+    },
+    {
+      "slide_no": 5,
+      "type": "product_mapping",
+      "title": "产品与能力映射",
+      "key_message": "每个产品承担明确层次职责，让方案围绕业务闭环展开，而不是泛化堆叠。",
+      "content_points": [
+        "设备接入: DataLayers, EMQX",
+        "实时消息: FlowMQ",
+        "数据底座: Microsoft Fabric, Power BI",
+        "AI 与分析: Azure AI Bot Service, Azure AI Foundry, Azure AI Language, Azure AI Search",
+        "Copilot 交互: Microsoft 365 Agents SDK, Microsoft 365 Copilot, Microsoft Copilot Studio, Microsoft Teams Premium"
+      ],
+      "visual": {
+        "type": "product_layer_matrix",
+        "data_ref": "products",
+        "items": [
+          {
+            "layer": "device_connectivity",
+            "label": "设备接入",
+            "products": [
+              "DataLayers",
+              "EMQX"
+            ],
+            "role": "沉淀设备日志、故障码、售后经验和时序数据，形成可检索数据底座。；连接海外设备、客服系统和消息主题，承载实时消息流。"
+          },
+          {
+            "layer": "streaming",
+            "label": "实时消息",
+            "products": [
+              "FlowMQ"
+            ],
+            "role": "提供 Kafka 生态实时流集成和告警/工单回写通道。"
+          },
+          {
+            "layer": "data_platform",
+            "label": "数据底座",
+            "products": [
+              "Microsoft Fabric",
+              "Power BI"
+            ],
+            "role": "汇聚消息流、工单和知识数据，支持分析与治理。；支撑多语言客服与售后知识助手中的相关能力。"
+          },
+          {
+            "layer": "ai_analytics",
+            "label": "AI 与分析",
+            "products": [
+              "Azure AI Bot Service",
+              "Azure AI Foundry",
+              "Azure AI Language",
+              "Azure AI Search",
+              "Azure AI Speech",
+              "Azure AI Translator"
+            ],
+            "role": "提供客服机器人会话承载和渠道接入能力。；承载多语言客服智能体、意图理解、知识问答和运维助手编排。"
+          },
+          {
+            "layer": "copilot_interaction",
+            "label": "Copilot 交互",
+            "products": [
+              "Microsoft 365 Agents SDK",
+              "Microsoft 365 Copilot",
+              "Microsoft Copilot Studio",
+              "Microsoft Teams Premium"
+            ],
+            "role": "扩展客服智能体能力并接入企业应用上下文。；为客服、售后和运营团队提供办公侧知识复用与协同入口。"
+          },
+          {
+            "layer": "business_application",
+            "label": "业务应用",
+            "products": [
+              "Dynamics 365",
+              "Microsoft Teams"
+            ],
+            "role": "承载客户、工单、服务流程和业务系统闭环。；作为工单告警、升级协同和人工接管通知通道。"
+          },
+          {
+            "layer": "security_operations",
+            "label": "安全运营",
+            "products": [
+              "Microsoft Sentinel"
+            ],
+            "role": "监控设备接入与消息流风险，支持安全告警闭环。"
+          },
+          {
+            "layer": "other",
+            "label": "其他能力",
+            "products": [
+              "Agent Service"
+            ],
+            "role": "支撑客户服务场景中的智能体生命周期与任务分派。"
+          }
+        ]
+      },
+      "speaker_notes": "把产品映射到职责层，强调保留卡片产品和实际落地角色。"
+    },
+    {
+      "slide_no": 6,
+      "type": "architecture",
+      "title": "技术架构图",
+      "key_message": "海外设备与客服渠道通过 EMQX、FlowMQ 和 Bot Service 接入，DataLayers/Fabric/Azure AI Search 构成数据与知识底座，Azure AI Foundry、Language、Translator 和 Copilot Studio 提供多语言问答、诊断和智能体编排，Dynamics 365、Teams 与消息流完成工单反馈闭环。",
+      "content_points": [
+        "方案标题：场景 1.3：多语言智能客服与售后知识助手",
+        "业务场景：多语言智能客服与售后知识助手",
+        "图类型：end_to_end_product_architecture",
+        "图像输出：`/Users/zhangpeng/Projects/NEW_AIDC/projects/e2e_01_03_2_20260607_235716/scenario-1-3/artifacts/architecture.png`"
+      ],
+      "visual": {
+        "type": "architecture_image",
+        "image_path": "/Users/zhangpeng/Projects/NEW_AIDC/projects/e2e_01_03_2_20260607_235716/scenario-1-3/artifacts/architecture.png",
+        "data_ref": "architecture.png"
+      },
+      "speaker_notes": "架构图页只讲关键连接、边界和反馈回路，避免逐节点朗读。"
+    },
+    {
+      "slide_no": 7,
+      "type": "roadmap",
+      "title": "实施路径",
+      "key_message": "从 MVP 验证到规模化推广，分阶段降低集成和运营风险。",
+      "content_points": [
+        "阶段 1：知识与数据盘点: 明确客服知识来源、设备数据主题和工单闭环边界。",
+        "阶段 2：接入与知识底座建设: 搭建设备消息、工单数据和知识检索底座。",
+        "阶段 3：智能体与多语言交互: 实现意图理解、翻译、自动回答和诊断助手。",
+        "阶段 4：业务闭环与运营优化: 将告警、工单和人工协同结果回写消息流并持续评估。"
+      ],
+      "visual": {
+        "type": "roadmap",
+        "data_ref": "solution.implementation_plan",
+        "items": [
+          {
+            "phase_no": 1,
+            "name": "阶段 1：知识与数据盘点",
+            "objective": "明确客服知识来源、设备数据主题和工单闭环边界。",
+            "deliverables": [
+              "知识源清单",
+              "数据主题与 Schema 设计",
+              "试点范围与指标定义"
+            ]
+          },
+          {
+            "phase_no": 2,
+            "name": "阶段 2：接入与知识底座建设",
+            "objective": "搭建设备消息、工单数据和知识检索底座。",
+            "deliverables": [
+              "实时消息通道",
+              "知识索引",
+              "数据治理规则"
+            ]
+          },
+          {
+            "phase_no": 3,
+            "name": "阶段 3：智能体与多语言交互",
+            "objective": "实现意图理解、翻译、自动回答和诊断助手。",
+            "deliverables": [
+              "多语言客服智能体",
+              "自动回答流程",
+              "诊断建议模板"
+            ]
+          },
+          {
+            "phase_no": 4,
+            "name": "阶段 4：业务闭环与运营优化",
+            "objective": "将告警、工单和人工协同结果回写消息流并持续评估。",
+            "deliverables": [
+              "工单闭环集成",
+              "反馈回路事件流",
+              "服务质量看板"
+            ]
+          }
+        ]
+      },
+      "speaker_notes": "强调每个阶段的可验证交付物和依赖关系。"
+    },
+    {
+      "slide_no": 8,
+      "type": "summary_next_steps",
+      "title": "价值总结与下一步",
+      "key_message": "把 AI workflow 从一次共创结果推进到可验证、可部署、可运营的闭环方案。",
+      "content_points": [
+        "自动回答解决率",
+        "人工转接率",
+        "平均首次响应时间",
+        "平均工单处理时长",
+        "多语言知识复用率"
+      ],
+      "visual": {
+        "type": "value_next_steps",
+        "data_ref": "success_metrics_and_open_questions",
+        "metrics": [
+          "自动回答解决率",
+          "人工转接率",
+          "平均首次响应时间",
+          "平均工单处理时长",
+          "多语言知识复用率"
+        ],
+        "next_steps": [
+          "首批试点覆盖哪些国家/语言和客服渠道？",
+          "现有 CRM/工单系统是否为 Dynamics 365，还是需要适配其他系统？",
+          "设备消息主题、故障码和 FAQ 是否已有标准 Schema？",
+          "哪些问题类型允许自动闭环，哪些必须人工确认？"
+        ]
+      },
+      "speaker_notes": "用指标和下一步收束，明确后续需要确认的业务与技术边界。"
+    }
+  ],
+  "coverage": {
+    "card_titles": [
+      "客户服务",
+      "设备安全接入",
+      "规则引擎可与实时数据预处理",
+      "设备日志、故障码与AI数据检索",
+      "了解用户意图",
+      "汇总文本",
+      "时序数据沉淀与运营分析",
+      "翻译文本",
+      "自动回答",
+      "AI诊断与运维助手",
+      "告警、工单与业务系统闭环",
+      "对话式智能终端闭环"
+    ],
+    "product_names": [
+      "Agent Service",
+      "Azure AI Bot Service",
+      "Azure AI Foundry",
+      "Azure AI Language",
+      "Azure AI Search",
+      "Azure AI Speech",
+      "Azure AI Translator",
+      "DataLayers",
+      "Dynamics 365",
+      "EMQX",
+      "FlowMQ",
+      "Microsoft 365 Agents SDK",
+      "Microsoft 365 Copilot",
+      "Microsoft Copilot Studio",
+      "Microsoft Fabric",
+      "Microsoft Sentinel",
+      "Microsoft Teams",
+      "Microsoft Teams Premium",
+      "Power BI"
+    ],
+    "business_value": [
+      "自动回答解决率",
+      "人工转接率",
+      "平均首次响应时间",
+      "平均工单处理时长",
+      "多语言知识复用率"
+    ],
+    "risks": [
+      "{\"risk\": \"知识源质量参差导致回答不一致\", \"mitigation\": \"建立文档清洗、版本管理、引用来源和人工审核流程。\"}",
+      "{\"risk\": \"海外设备接入和消息链路不稳定\", \"mitigation\": \"通过 EMQX/FlowMQ 设计重试、缓存、主题监控和多区域容量策略。\"}",
+      "{\"risk\": \"多语言翻译误差影响服务体验\", \"mitigation\": \"对高频问题建立术语表和人工复核样本，持续评测 Translator 与回答质量。\"}",
+      "{\"risk\": \"AI 诊断建议被误用为自动处置\", \"mitigation\": \"把诊断建议分级，关键操作需人工确认并记录审计。\"}",
+      "{\"risk\": \"Dynamics 365/Teams/消息流集成复杂\", \"mitigation\": \"先选择单一产品线和关键工单状态做 PoC，再扩展字段和流程。\"}"
+    ],
+    "next_steps": [
+      "首批试点覆盖哪些国家/语言和客服渠道？",
+      "现有 CRM/工单系统是否为 Dynamics 365，还是需要适配其他系统？",
+      "设备消息主题、故障码和 FAQ 是否已有标准 Schema？",
+      "哪些问题类型允许自动闭环，哪些必须人工确认？"
+    ]
+  },
+  "source_files": {
+    "cards": "/Users/zhangpeng/Projects/NEW_AIDC/projects/e2e_01_03_2_20260607_235716/scenario-1-3/artifacts/cards.json",
+    "solution": "/Users/zhangpeng/Projects/NEW_AIDC/projects/e2e_01_03_2_20260607_235716/scenario-1-3/artifacts/solution.json",
+    "workflow_context": "/Users/zhangpeng/Projects/NEW_AIDC/projects/e2e_01_03_2_20260607_235716/scenario-1-3/artifacts/workflow_context.md",
+    "architecture_spec": "/Users/zhangpeng/Projects/NEW_AIDC/projects/e2e_01_03_2_20260607_235716/scenario-1-3/artifacts/architecture_spec.md",
+    "architecture_image": "/Users/zhangpeng/Projects/NEW_AIDC/projects/e2e_01_03_2_20260607_235716/scenario-1-3/artifacts/architecture.png"
+  },
+  "generation_notes": [
+    "deck_spec is the canonical slide-ready contract for Stage 03.2.",
+    "Renderer should letterbox non-16:9 architecture images rather than stretching them.",
+    "Coverage lists preserve all recognized cards and products; slides use representative summaries to avoid text overflow."
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "pptx": "/Users/zhangpeng/Projects/NEW_AIDC/projects/e2e_01_03_2_20260607_235716/scenario-1-4/artifacts/deck.pptx",
+  "deck_spec": "/Users/zhangpeng/Projects/NEW_AIDC/projects/e2e_01_03_2_20260607_235716/scenario-1-4/artifacts/deck_spec.json",
+  "slide_count": 8,
+  "media_count": 2,
+  "text_chars": 2516,
+  "coverage": {
+    "cards": 12,
+    "products": 20,
+    "expected_cards": 12,
+    "expected_products": 20
+  },
+  "failures": [],
+  "warnings": []
+}
