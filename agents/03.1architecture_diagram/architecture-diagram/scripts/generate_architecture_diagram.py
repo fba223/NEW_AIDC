@@ -24,7 +24,9 @@ from dataclasses import dataclass, field
 from typing import Any
 
 
-DEFAULT_SIZE = "1920x1080"
+DEFAULT_WIDTH = 2048
+DEFAULT_HEIGHT = 1152
+DEFAULT_SIZE = f"{DEFAULT_WIDTH}x{DEFAULT_HEIGHT}"
 
 OCR_CORRECTIONS = {
     "Azure loT Operations": "Azure IoT Operations",
@@ -120,6 +122,18 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--image2-timeout", type=int, default=300)
     parser.add_argument("--no-image2", action="store_true")
     return parser.parse_args()
+
+
+def parse_size(size: str) -> tuple[int, int]:
+    try:
+        width_text, height_text = size.lower().split("x", 1)
+        width = int(width_text)
+        height = int(height_text)
+        if width <= 0 or height <= 0:
+            raise ValueError
+        return width, height
+    except (AttributeError, ValueError):
+        return DEFAULT_WIDTH, DEFAULT_HEIGHT
 
 
 def read_json(path: Path) -> Any:
@@ -825,14 +839,15 @@ def render_fallback_png(
     zones: list[dict[str, Any]],
     service_nodes: dict[str, ServiceNode],
     edges: list[DiagramEdge],
+    size: str = DEFAULT_SIZE,
 ) -> str:
+    width, height = parse_size(size)
     try:
         from PIL import Image, ImageDraw
     except Exception as exc:
-        write_minimal_png(image_output)
+        write_minimal_png(image_output, width, height)
         return f"Pillow unavailable; wrote minimal PNG fallback ({exc})."
 
-    width, height = 1920, 1080
     image = Image.new("RGB", (width, height), "white")
     draw = ImageDraw.Draw(image)
     title_font = load_font(42)
@@ -944,7 +959,9 @@ def render_fallback_png(
     return "image2 not used; rendered deterministic local PNG fallback."
 
 
-def write_minimal_png(path: Path, width: int = 1920, height: int = 1080) -> None:
+def write_minimal_png(
+    path: Path, width: int = DEFAULT_WIDTH, height: int = DEFAULT_HEIGHT
+) -> None:
     ensure_parent(path)
     row = b"\x00" + bytes([245, 248, 252]) * width
     raw = row * height
@@ -974,12 +991,16 @@ def run_image2_or_fallback(
     image_output: Path,
 ) -> tuple[str, str]:
     if args.no_image2:
-        note = render_fallback_png(image_output, solution, zones, service_nodes, edges)
+        note = render_fallback_png(
+            image_output, solution, zones, service_nodes, edges, args.size
+        )
         return "fallback", note
 
     command_template = (args.image2_command or "").strip()
     if not command_template:
-        note = render_fallback_png(image_output, solution, zones, service_nodes, edges)
+        note = render_fallback_png(
+            image_output, solution, zones, service_nodes, edges, args.size
+        )
         return "fallback", "IMAGE2_COMMAND not configured. " + note
 
     try:
@@ -989,7 +1010,9 @@ def run_image2_or_fallback(
             size=args.size,
         )
     except KeyError as exc:
-        note = render_fallback_png(image_output, solution, zones, service_nodes, edges)
+        note = render_fallback_png(
+            image_output, solution, zones, service_nodes, edges, args.size
+        )
         return "fallback", f"image2 command template missing placeholder {exc}. {note}"
 
     try:
@@ -1003,13 +1026,17 @@ def run_image2_or_fallback(
             check=False,
         )
     except Exception as exc:
-        note = render_fallback_png(image_output, solution, zones, service_nodes, edges)
+        note = render_fallback_png(
+            image_output, solution, zones, service_nodes, edges, args.size
+        )
         return "fallback", f"image2 command failed before completion: {exc}. {note}"
 
     if completed.returncode == 0 and image_output.exists() and image_output.stat().st_size > 1024:
         return "image2", "image2 command completed and produced a non-empty PNG target."
 
-    note = render_fallback_png(image_output, solution, zones, service_nodes, edges)
+    note = render_fallback_png(
+        image_output, solution, zones, service_nodes, edges, args.size
+    )
     return (
         "fallback",
         f"image2 returned code {completed.returncode} or empty output. {note}",

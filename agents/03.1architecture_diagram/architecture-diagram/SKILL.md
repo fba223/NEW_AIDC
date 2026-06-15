@@ -71,7 +71,7 @@ Bundled OpenAI-compatible wrapper:
 set -a
 source ./.env
 set +a
-IMAGE2_COMMAND='python3 agents/03.1architecture_diagram/architecture-diagram/scripts/image2_openai.py --prompt-file {prompt_file} --output {output_file} --size 1024x1024' \
+IMAGE2_COMMAND='python3 agents/03.1architecture_diagram/architecture-diagram/scripts/image2_openai.py --prompt-file {prompt_file} --output {output_file} --size {size}' \
 python3 agents/03.1architecture_diagram/architecture-diagram/scripts/generate_architecture_diagram.py
 ```
 
@@ -81,7 +81,7 @@ The command template supports:
 
 - `{prompt_file}`: generated prompt path
 - `{output_file}`: target PNG path
-- `{size}`: requested image size, default `1920x1080`
+- `{size}`: requested image size, default `2048x1152`
 
 If image2 is unavailable, disabled, fails, or returns an empty file, the script must generate a deterministic PNG fallback and document the fallback in `architecture_spec.md`.
 

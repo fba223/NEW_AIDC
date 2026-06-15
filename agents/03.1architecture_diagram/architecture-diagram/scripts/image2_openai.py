@@ -22,7 +22,7 @@ def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Generate one PNG from a prompt file.")
     parser.add_argument("--prompt-file", required=True)
     parser.add_argument("--output", required=True)
-    parser.add_argument("--size", default="1920x1080")
+    parser.add_argument("--size", default="2048x1152")
     parser.add_argument(
         "--model",
         default=os.environ.get("AZURE_OPENAI_IMAGE_DEPLOYMENT")
